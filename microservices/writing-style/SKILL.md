@@ -53,18 +53,9 @@ Victor's house style. It holds rules, not a template, so apply them to whatever 
 
 ## Replies
 
-- Lead with the answer. Say what Victor must do in the second sentence, even when it is nothing. Then give the evidence.
-- Frame the impact for the person who uses the work before any detail of how it was built.
-- Reply to Victor in Chinese. Write what goes in a repo in English, and keep names he must type in English.
-- When the work is something Victor can look at, give a link he can click to see it: the page, the preview, or the running app. A pull request link does not count.
-- Keep a reply within one screen. For more, publish a page and reply with the conclusion and the link.
-- Explain a term the first time it appears, and use at most three new terms in one reply. Leave out commit hashes, branch names, and names an agent made up, unless Victor must type them.
-- Give each abstract claim one example with real names and real numbers.
-- For a fix, write three sentences: what was wrong, what changed, and whether it works now.
-- For a choice, put each option's consequence side by side, then recommend one.
+The rules for a reply to Victor live in the Writing the reply section of vstack-mode (`~/.claude/skills/vstack-mode/SKILL.md`), which every session reads. Apply them with the rules above. Two shape rules apply to every reply as well.
+
 - A table cell holds one item per line, never a paragraph.
-- Lay the same kind of thing out the same way every time. Order a flow the way a message moves through it.
-- Show a flow, a structure, or data as a diagram or a page.
-- After long work, end with four lines: the result, the evidence, the current state, and the one thing he must do.
+- Lay the same kind of thing out the same way every time. Order a flow the way a message moves through it, and show a flow, a structure, or data as a diagram or a page.
 
 Before you hand text over, reread it once against the punctuation and cut lists. Fix what you find in place.
