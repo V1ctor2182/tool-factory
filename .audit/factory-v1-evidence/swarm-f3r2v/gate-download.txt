@@ -1,0 +1,2 @@
+PASS download
+sh $t  1.90s user 0.26s system 50% cpu 4.243 total

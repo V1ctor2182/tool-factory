@@ -1,0 +1,32 @@
+Lane 12 (kinds table), F1 round 2. Head dc4041605c93cef0941457b3ca207152f609e473. Worktree /private/tmp/lanes/f1r2-12.
+Verdict: ISSUES (2 real defects, 4 doc/notes). All round-1 lane-12 Fix items 8-12 are fixed.
+
+Test runs (captures test-*.txt): captions PASS, download PASS, transcribe PASS, kit pytest 4 passed. All exit 0.
+
+Kind and manifest
+- kind=transform for captions, download, transcribe (manifest.json:4 each). OK.
+- Fields name, description, type, kind, status, runtime, entry, contract, verbs[], needs, adapters all present; uses/model correctly absent. needs.models in transcribe/manifest.json:43 is a key the ARCHITECTURE manifest table does not name (needs = bin, secrets, paid). Note.
+
+Caching
+- transcribe key = sha256-whispercpp-model-language (transcribe.py:78). OK. Decode params / whisper.cpp version not in key (note).
+- download key = extractor-id-kind (download.py:65,88,105), size check _intact (download.py:50-52), bytes stored (103). OK.
+- captions get key = extractor-id-lang (captions.py:82,102,111); parse key = json3-sha256-lang (captions.py:119). Probe: fr and en make 2 entries. OK.
+DEFECT 1: `transcribe file X --language auto` records language "auto" and writes the same cache key as the omitted case (transcribe.py:66,78 `language or detected`, `language or 'auto'`). Next plain run returns cacheHit true with language "auto" instead of "en". Capture probe-language-auto.txt.
+DEFECT 2 (small): captions parse on valid JSON of the wrong shape returns code internal ("AttributeError: 'list'...", "KeyError: 'tStartMs'") at captions.py:59-62, while SKILL.md:25 says invalid_source covers an unreadable file. Capture probe-captions-parse.txt.
+
+Tests literal: captions parse full diff (test.sh:20-27); download literal record + path + cmp + bytes + truncation miss (test.sh:32-47); transcribe full JSON diff + byte srt + srt field + language keys (test.sh:20-38). captions get has no offline literal test (network only), note.
+
+Contracts: media bytes required (media.schema.json:18-19); transcript srt optional, srt verb only (transcript.schema.json:28, transcribe.py:100). Schema-validated in tests.
+
+Decision file 0001 traceability
+- Round 1/2 medians, ranges, cached ranges: /private/tmp/f1-bench/run1,run2/results.tsv, all recomputed match.
+- Word match 93.1/87.9/93.1/93.9 and autojunk=True 92.7/87.3/93.8: committed score.py on f1-bench/ref.txt reproduces exactly (decision-scores.txt). 1607 source words OK.
+- 261.6 user / 73.4 real, 4.8/30.7: f1r1/bench/times.tsv. 5.5/16.5: f1-bench/t.err (time -l). 4.8/30.5: f1-bench/wc-turbo.err (30.46, time -p). Load 4.0-4.9: f1r1/bench-uptime.txt (just outside f1r1/bench). 3.9-6.7: f1-bench/run*/uptime-*.txt.
+- Stability "two cold runs same transcript": run2/transcript-2, wc-turbo, f1r1 whisper-cpp-1 identical (3 identical).
+- 574 MB: HF blob 574041195 bytes. OK.
+DOC 1: line 25 "26836868 bytes ... 86 segments ... 94.0 %" had no raw capture in f1-bench or f1r1/bench (fixture only at /private/tmp/swarm-f1-self/ten.aiff). I reran: 86 segments, 94.0 (decision-stability.txt). Claim true, but untraceable at head.
+DOC 2: line 45 says limiters are "from /usr/bin/time -l"; only the whisper.cpp small run (t.err) is -l. faster-whisper and turbo figures come from -p (bench.sh:18,20 uses -p).
+DOC 3: line 23 "first 1656 words": the head -n 1656 output has one empty line, so 1655 words (wc -w ref.txt = 1655).
+DOC 4: line 71 "repeats round 2": committed bench.sh runs faster_whisper_small.py directly, not the atom variant (481fa3d via /private/tmp/f1-fw) that produced rounds 1-2, measures no cached runs, and its one round gave 73.4 s, outside round 2's 65.2-66.8 s range. The doc reports 73.4 but does not say it falls outside or why. Claims "twice as fast" (2.1x), "four times" (3.9x), "five points" (5.2) follow from the numbers.
+
+Round-1 Fix items: 8 fixed (download test.sh:32-34). 9 fixed (download.py:50-52, test.sh:44-47). 10 fixed (captions.py:119-128, test.sh:25-27). 11 fixed (transcribe test.sh:34-38, a CLI test, not a unit test). 12 fixed: score.py+bench.sh+faster_whisper_small.py committed, settings named line 43, 30.5 line 48, 264.8 replaced by captured 261.6, thread probe and "three cold srt runs" dropped, say instability stated line 25, bench runs faster-whisper itself.

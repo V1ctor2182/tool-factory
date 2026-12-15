@@ -1,0 +1,12 @@
+help diff base vs head:
+captions-get same
+captions-parse same
+download-get same
+transcribe-file same
+transcribe-srt same
+stdout error diff:
+same
+run log base:
+{"type":"atom","name":"captions","verb":"parse","kind":"transform","startedAt":"2026-10-25T22:11:39Z","ms":0,"ok":false,"cacheHit":false,"error":"invalid_source"}
+run log head:
+{"type":"atom","name":"captions","verb":"parse","kind":"transform","startedAt":"2026-10-25T22:11:40Z","ms":0,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_source","caller":null}

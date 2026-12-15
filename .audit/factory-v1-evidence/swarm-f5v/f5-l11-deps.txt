@@ -1,0 +1,65 @@
+F5 lane 11, dependency rules. SHA e4c03b076007331c578b4e3dafbf93636e11e977, base 6d0d3ee17612aea876aa2155b57d0825317bba61.
+Worktree /private/tmp/lanes/f5-11 (removed after). Data homes /private/tmp/lanes/f5-11-home, -home2 (removed after).
+
+VERDICT: ISSUES (one real defect, the exit-code trust in atom(); everything else passes)
+
+1. Files touched. PASS.
+   git diff --name-status 6d0d3ee e4c03b0 lists docs/plans/factory-v1-trail.tsv plus 11 new files under tools/meeting-notes, tools/podcast, tools/writing-style.
+   git diff --name-only over atoms kit factory contracts ARCHITECTURE.md CLAUDE.md is empty. Capture f5-l11-static.txt.
+
+2. uses equals calls. PASS.
+   meeting-notes uses [transcribe, digest]. Calls: run:51 atom("transcribe"), run:71 bin_of("digest"), run:72 atom("digest").
+   podcast uses [find-url, download, transcribe, digest]. Calls: run:52 download, run:54 transcribe, run:70-71 digest, run:95 find-url.
+   factory test --rules PASS. Planted captions call in a copy fails tools-call-only-uses at run:51 (f5-l11-planted.txt).
+   Gap. A planted extra uses entry (podcast uses += captions) still PASSES rules. Only test.sh catches it at runtime.
+   meeting-notes/test/test.sh:277 compares the run log. podcast/test/test.sh:700 compares the stub log. The trail row says the same.
+
+3. No imports of atom code, kit, or tools. PASS.
+   Both run files import only stdlib (run:6-14). They have no factory_kit, src/, or tools/ references.
+   Atoms are reached by path ATOMS/<name>/bin/<name> as CLIs (run:35-36 meeting-notes, run:38-39 podcast).
+
+4. Runtime data. PASS.
+   meeting-notes writes HOME/meeting-notes/transcripts/<sha>.json (run:20 HOME, run:54-60 save).
+   podcast writes HOME/podcast/transcripts/<sha>.json (run:20, run:57-63).
+   HOME is $TOOL_FACTORY_HOME, else ~/.local/share/tool-factory.
+   Observed /private/tmp/lanes/f5-11-home/meeting-notes/transcripts/4496e366....json. git status --porcelain --ignored was empty after the runs and both test.sh (f5-l11-contract.txt, f5-l11-tests.txt).
+
+5. CLI contract. PASS for --json.
+   Every error case printed one {"error":{code,message}} and exited 1.
+   meeting-notes cases were invalid_source, get with no path giving invalid_args, and --bogus giving invalid_args.
+   podcast cases were no args giving invalid_args, --limit abc giving invalid_args, and ftp giving invalid_source.
+   The internal boundary is main() run:115-129 / podcast run:163-177, which catches Exception and prints internal with the traceback on stderr. test.sh exercises it with the data home as a file.
+   Minor. The non-JSON get path passes digest's raw exit code through: meeting-notes run:70-71, podcast run:71-74. A stub digest exiting 3 made `meeting-notes get` exit 3 (stub capture case G). This is the same as youtube's stream_digest. Rule 6 binds the --json form, so this is informational.
+
+6. Outputs match contracts. PASS.
+   contracts/check transcript on mn-transcript.json gave exit 0. contracts/check digest on mn-get.json gave exit 0 with a stub claude and no paid call.
+   Both test.sh PASS. They check transcript, digest, and the podcast search digest-list against the manifest-named contracts.
+
+7. Skill forms skip digest. PASS.
+   meeting-notes SKILL.md:9 and podcast SKILL.md:9 tell the agent to use `run transcript` and not to call digest. The paid get/search forms are labelled for Victor only.
+   Soft spot. allowed-tools `Bash(*meeting-notes/run *)` also matches `run get`, so the skip is instructional only. The budget guard still applies.
+
+8. writing-style is a pure skill. PASS.
+   The tree holds only SKILL.md and manifest.json. kind skill, uses [], adapters [skill], no entry, no contract. factory list shows it with no uses.
+
+9. Copied runner code. Acceptable for F5, follow-up recommended.
+   An AST hash over the three run files shows AtomFailed, Parser, atom, bin_of, flag_of, log, main, and timed_lines identical in youtube, meeting-notes, and podcast, 39 lines each. save is identical in the two new tools. parser and verb_args are near copies.
+   The CLAUDE.md rule "Code enters factory/ or kit/ only when a second atom needs it" is about atoms. Tools have no sanctioned shared home: rules.mjs:170 fails a tool that imports the kit, and tools may not import tools.
+   So the copies follow the rules as written. The cost is real, though. The defect in item 10 now lives in three places.
+   Recommendation. Take an ARCHITECTURE decision before a fourth pipeline tool. Either allow tools to import one narrow kit module (factory_kit.tool: atom(), manifest argparse, error boundary) and scope rule tools-call-only-uses to permit it, or route tool-to-atom calls through `factory run <atom>`. Until then, fix atom() identically in all three copies.
+
+10. Owner risk: atom() trusts JSON on stdout over a nonzero exit. CONFIRMED.
+    Code at meeting-notes/run:38-46, podcast/run:39-47, youtube/run:42-50 (identical). It parses stdout and raises only when the parsed object has "error". returncode is used only in the no-JSON message.
+    Stub atoms (f5-l11-exitcode-stub.txt):
+      A  transcribe prints a valid transcript, exit 1. meeting-notes transcript --json exits 0 and prints the transcript.
+      A2 the same, then kill -9 self. The tool exits 0 and prints success.
+      A3 the same, with "transcribe: internal: disk full" on stderr. The tool exits 0 and prints success.
+      F  podcast: download prints media, exit 1. podcast transcript --json exits 0.
+      H  digest prints a valid digest, exit 1. meeting-notes get --json exits 0.
+      Controls are correct. Exit 0 with an error object gives exit 1 and that error. Exit 1 with no stdout gives internal. JSON null or a string gives internal through the TypeError boundary.
+    Real-world reach is low. kit/py/src/factory_kit/cli.py:84-112 prints success JSON only as the last step, after runs.append. A kit atom exits nonzero after success JSON only on a stdout flush failure or a signal.
+    It still breaks rule 6 for the tool, because the tool reports success for an atom that reported failure.
+    Fix sketch: `if done.returncode != 0 and "error" not in result: result = {"error": {"code": "internal", "message": f"{name} exited {done.returncode}"}}`. Also check isinstance(result, dict). Add a test.sh case with a stub atom that prints JSON and exits 1.
+
+Captures in /private/tmp/swarm-f5v/worker-11/:
+  f5-l11-static.txt, f5-l11-planted.txt, f5-l11-exitcode-stub.txt, f5-l11-contract.txt, mn-transcript.json, mn-get.json, f5-l11-tests.txt, f5-l11-copies.txt.

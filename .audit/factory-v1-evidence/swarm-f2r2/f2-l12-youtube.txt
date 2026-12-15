@@ -1,0 +1,41 @@
+$ run transcript URL --json
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+exit=0
+{"method":"captions","source":"https://www.youtube.com/watch?v=jNQXAC9IVRw","n":6,"cacheHit":false}
+ok -- validation done
+transcript schema ok
+$ run transcript URL (text)
+[0:01] All right, so here we are, in front of the elephants
+[0:05] the cool thing about these guys is that they have really...
+[0:07] really really long trunks
+$ run get URL --json (stub claude)
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: digest make --transcript /private/tmp/lanes/f2r2-12/home-c/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+exit=0
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2r2-12/home-c/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "Atoms and tools.", "chapters": [{"start": 0, "title": "Intro"}], "keyPoints": ["Tools call atoms."], "costUsd": 0.013, "cacheHit": false}
+ok -- validation done
+digest schema ok
+$ run URL (text, cached)
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: digest make --transcript /private/tmp/lanes/f2r2-12/home-c/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+Atoms and tools.
+
+Chapters
+  0:00  Intro
+
+Key points
+  - Tools call atoms.
+
+Transcript: /private/tmp/lanes/f2r2-12/home-c/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+exit=0
+$ run transcript URL --no-digest
+{"error": {"code": "invalid_args", "message": "unrecognized arguments: --no-digest"}}
+exit=1
+stub calls:        1
+runs.jsonl:
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:10:22Z","ms":1115,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:10:23Z","ms":36,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:10:24Z","ms":35,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:10:24Z","ms":4,"ok":true,"cacheHit":false,"costUsd":0.013,"caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:10:24Z","ms":37,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:10:24Z","ms":1,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}

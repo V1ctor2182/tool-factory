@@ -1,0 +1,94 @@
+=== C0-control-import: exit=1 DETECTED
+FAIL rule atoms-import-only-kit: atoms/digest/src/digest.py:93: atom digest imports atom captions. Atoms import the kit, never each other.
+
+=== C1-semicolon-import: exit=1 DETECTED
+FAIL rule atoms-import-only-kit: atoms/digest/src/digest.py:93: atom digest imports atom captions. Atoms import the kit, never each other.
+
+=== C2-inline-if-import: exit=1 DETECTED
+FAIL rule atoms-import-only-kit: atoms/digest/src/digest.py:93: atom digest imports atom captions. Atoms import the kit, never each other.
+
+=== C3-importlib-underscore: exit=0 UNDETECTED
+PASS rules
+
+=== C4-relative-bin-path: exit=1 DETECTED
+FAIL rule atoms-import-only-kit: atoms/digest/src/digest.py:94: atom digest calls atom captions. Atoms import the kit, never each other.
+
+=== C5-name-in-list: exit=0 UNDETECTED
+PASS rules
+
+=== C6-skipped-dir-prompts: exit=1 DETECTED
+FAIL rule atoms-import-only-kit: atoms/digest/src/prompts/helper.py:2: atom digest imports atom captions. Atoms import the kit, never each other.
+
+=== C6b-skipped-dir-test: exit=1 DETECTED
+FAIL rule atoms-import-only-kit: atoms/digest/src/test/helper.py:2: atom digest imports atom captions. Atoms import the kit, never each other.
+
+=== C7-shell-entry-call: exit=1 DETECTED
+FAIL rule atoms-import-only-kit: atoms/digest/bin/digest:5: atom digest calls atom captions. Atoms import the kit, never each other.
+
+=== T0-control-drop-see: exit=1 DETECTED
+FAIL rule tools-call-only-uses: tools/youtube/run:101: tool youtube calls atom see, which its uses does not list.
+
+=== T1-drop-see-name-var: exit=1 DETECTED
+FAIL rule tools-call-only-uses: tools/youtube/run:22: tool youtube calls atom see, which its uses does not list.
+
+=== T2-tool-imports-kit-importlib: exit=0 UNDETECTED
+PASS rules
+
+=== T2c-control-tool-imports-kit: exit=1 DETECTED
+FAIL rule tools-call-only-uses: tools/youtube/run:246: tool youtube imports the kit. Tools call atom CLIs.
+
+=== B0-control-drop-ffmpeg: exit=1 DETECTED
+FAIL rule declare-binaries: atoms/frames/src/frames.py:22: frames runs ffmpeg, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== B1a-control-ffprobe: exit=1 DETECTED
+FAIL rule declare-binaries: atoms/frames/src/frames.py:73: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== B1b-from-subprocess-import-run: exit=1 DETECTED
+FAIL rule declare-binaries: atoms/frames/src/frames.py:74: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== B1c-subprocess-alias: exit=1 DETECTED
+FAIL rule declare-binaries: atoms/frames/src/frames.py:74: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== B1d-os-execvp: exit=0 UNDETECTED
+PASS rules
+
+=== B1e-constant-name: exit=0 UNDETECTED
+PASS rules
+
+=== B1f-splat-list: exit=1 DETECTED
+FAIL rule declare-binaries: atoms/frames/src/frames.py:73: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== B1g-shell-entry-jq: exit=1 DETECTED
+FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs jq, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== B1h-args-kw: exit=1 DETECTED
+FAIL rule declare-binaries: atoms/frames/src/frames.py:73: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== B1i-os-spawnlp: exit=0 UNDETECTED
+PASS rules
+
+=== B1j-bare-name-no-args: exit=1 DETECTED
+FAIL rule declare-binaries: atoms/frames/src/frames.py:73: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== K0-control-observe-cache: exit=1 DETECTED
+FAIL rule kind-decides-caching: atoms/find-url/src/find-url.py:129: find-url is an observe atom, which is never cached, but it builds a Cache.
+
+=== K1-observe-assign-alias: exit=0 UNDETECTED
+PASS rules
+
+=== K2-observe-getattr: exit=0 UNDETECTED
+PASS rules
+
+=== K3-transform-no-cache-comment: exit=1 DETECTED
+FAIL rule kind-decides-caching: atoms/frames: frames is a transform atom, cached by content, but no source builds a Cache.
+
+=== K3c-control-transform-no-cache: exit=1 DETECTED
+FAIL rule kind-decides-caching: atoms/frames: frames is a transform atom, cached by content, but no source builds a Cache.
+
+=== P1-observe-runs-claude: exit=1 DETECTED
+FAIL rule kind-decides-cost: atoms/find-url/manifest.json: find-url is an observe atom, which is free, but needs.bin lists the paid backend claude.
+FAIL rule kind-decides-cost: atoms/find-url/src/find-url.py:129: find-url is an observe atom, which is free, but it runs the paid backend claude.
+
+=== P2-observe-importlib-model: exit=0 UNDETECTED
+PASS rules
+

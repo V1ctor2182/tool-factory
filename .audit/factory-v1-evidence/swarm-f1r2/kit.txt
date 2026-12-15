@@ -1,0 +1,14 @@
+$ uv run --with pytest pytest kit/py/test -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0 -- /Users/victor/.cache/uv/builds-v0/.tmpUVGE7e/bin/python
+rootdir: /private/tmp/lanes/f1r2-0/kit/py
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+kit/py/test/test_cache.py::test_put_then_get_returns_the_value_marked_as_a_hit PASSED [ 25%]
+kit/py/test/test_cache.py::test_missing_key_returns_none PASSED          [ 50%]
+kit/py/test/test_cache.py::test_write_that_fails_before_rename_leaves_no_entry PASSED [ 75%]
+kit/py/test/test_cache.py::test_process_killed_mid_write_leaves_no_entry_and_a_rerun_converges PASSED [100%]
+
+============================== 4 passed in 0.04s ===============================
+exit=0

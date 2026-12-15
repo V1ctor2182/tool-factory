@@ -1,0 +1,3 @@
+$ factory link writing-style --into proj
+linked /private/tmp/lanes/f5-5-proj/.claude/skills/writing-style -> /private/tmp/lanes/f5-5/tools/writing-style
+exit 0

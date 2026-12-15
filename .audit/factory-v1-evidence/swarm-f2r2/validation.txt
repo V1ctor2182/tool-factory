@@ -1,0 +1,7 @@
+digest schema errors: 0 []
+transcript schema errors: 0 []
+duration 131.982222 method whisper
+max seg end 131.98 all<=dur True
+seg starts monotonic True start<end True
+chapter starts [0, 15, 42, 62, 98] sorted True strict True inside True
+chapter starts match a segment start [True, False, False, False, False]

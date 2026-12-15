@@ -1,0 +1,66 @@
+$ factory doctor
+ok  youtube
+ok  captions
+ok  digest      paid: claude
+ok  download
+ok  find-url
+ok  frames
+ok  see         paid: claude
+ok  transcribe  downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+ok  budget      spent $0.0000 of the $3.00 daily cap today
+exit=0
+--- path prep
+total 0
+lrwxr-xr-x@ 1 victor  wheel  13 Oct 25 19:11 curl -> /usr/bin/curl
+lrwxr-xr-x@ 1 victor  wheel  11 Oct 25 19:11 jq -> /usr/bin/jq
+lrwxr-xr-x@ 1 victor  wheel  34 Oct 25 19:11 node -> /opt/homebrew/opt/node@24/bin/node
+lrwxr-xr-x@ 1 victor  wheel  20 Oct 25 19:11 uv -> /opt/homebrew/bin/uv
+which ffmpeg in pathbin PATH:
+which-exit=1
+$ PATH=pathbin:/usr/bin:/bin factory doctor
+warn  youtube     uses frames, which is red. uses see, which is red. uses digest, which is red
+ok    captions
+red   digest      claude is not on PATH. paid: claude
+ok    download
+ok    find-url
+red   frames      ffmpeg is not on PATH
+red   see         claude is not on PATH. paid: claude
+ok    transcribe  downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+ok    budget      spent $0.0000 of the $3.00 daily cap today
+exit=1
+--- retry: pathbin now has node uv jq curl claude, no ffmpeg
+claude
+curl
+jq
+node
+uv
+PATH=pathbin:/usr/bin:/bin which ffmpeg:
+which-exit=1
+/private/tmp/lanes/f4r2-1/pathbin/claude
+/private/tmp/lanes/f4r2-1/pathbin/uv
+/private/tmp/lanes/f4r2-1/pathbin/jq
+/private/tmp/lanes/f4r2-1/pathbin/node
+$ doctor (no ffmpeg)
+warn  youtube     uses frames, which is red
+ok    captions
+ok    digest      paid: claude
+ok    download
+ok    find-url
+red   frames      ffmpeg is not on PATH
+ok    see         paid: claude
+ok    transcribe  downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+ok    budget      spent $0.0000 of the $3.00 daily cap today
+exit=1
+--- model rows, HF cache present (default)
+ok  transcribe  downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+--- HF_HOME=empty dir
+ok    youtube
+ok    captions
+ok    digest      paid: claude
+ok    download
+ok    find-url
+ok    frames
+ok    see         paid: claude
+warn  transcribe  huggingface.co/ggerganov/whisper.cpp ggml-large-v3-turbo-q5_0.bin is not in the Hugging Face cache, so it downloads on first use. downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+ok    budget      spent $0.0000 of the $3.00 daily cap today
+exit=0

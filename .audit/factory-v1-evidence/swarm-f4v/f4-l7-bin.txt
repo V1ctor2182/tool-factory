@@ -1,0 +1,23 @@
+$ node factory/bin/factory.mjs link youtube --bin
+linked /private/tmp/lanes/f4-7-bin/youtube -> /private/tmp/lanes/f4-7w/tools/youtube/run
+exit=0
+--- ls bin
+total 0
+drwxr-xr-x@   3 victor  wheel    96 Oct 25 18:47 .
+drwxr-xr-x@ 104 victor  wheel  3328 Oct 25 18:47 ..
+lrwxr-xr-x@   1 victor  wheel    42 Oct 25 18:47 youtube -> /private/tmp/lanes/f4-7w/tools/youtube/run
+$ /private/tmp/lanes/f4-7-bin/youtube URL --no-digest --json  (cwd=/private/tmp)
+exit=0
+--- stderr
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+--- stdout
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to say", "segments": [{"start": 1.2, "end": 3.36, "text": "All right, so here we are, in front of the elephants"}, {"start": 5.32, "end": 7.97, "text": "the cool thing about these guys is that they have really..."}, {"start": 7.97, "end": 12.62, "text": "really really long trunks"}, {"start": 12.62, "end": 14.37, "text": "and that's cool"}, {"start": 14.42, "end": 15.73, "text": "(baaaaaaaaaaahhh!!)"}, {"start": 16.88, "end": 18.88, "text": "and that's pretty much all there is to say"}], "cacheHit": false}
+factory validate errors: []
+{ req: true, extra: [], segok: true, method: 'captions', n: 6 }
+LOCALBIN_UNCHANGED
+$ factory unlink youtube --bin
+unlinked /private/tmp/lanes/f4-7-bin/youtube
+exit=0
+total 0
+drwxr-xr-x@   2 victor  wheel    64 Oct 25 18:48 .
+drwxr-xr-x@ 104 victor  wheel  3328 Oct 25 18:48 ..

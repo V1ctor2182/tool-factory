@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin: 0; height: 3000px; }
+  #bar { position: fixed; top: 0; left: 0; width: 100px; height: 20px; background: rgb(29, 78, 216); transform-origin: left;
+    animation: grow linear both; animation-timeline: scroll(root); }
+  #end { position: absolute; top: 2500px; }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="end">end</div>
+</body>
+</html>

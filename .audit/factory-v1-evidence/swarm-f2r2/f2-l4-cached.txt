@@ -1,0 +1,27 @@
+SHA e2e88915ae3c67044f22b1931da69a2a6c403863; TOOL_FACTORY_HOME=/private/tmp/lanes/f2r2-4/home
+## cmd1: tools/youtube/run 'https://www.youtube.com/watch?v=jNQXAC9IVRw' --json   (warm) exit 0
+stdout:
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2r2-4/home/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and says the cool thing about them is their really, really long trunks. An elephant call is heard, and the speaker then says that is pretty much all there is to say.", "chapters": [{"start": 1, "title": "In front of the elephants"}, {"start": 14, "title": "Elephant call and wrap-up"}], "keyPoints": ["The speaker is in front of the elephants.", "The speaker thinks the cool thing about elephants is their really, really long trunks.", "An elephant call is heard near the end.", "The speaker says that is pretty much all there is to say."], "costUsd": 0.0063552, "cacheHit": false}
+stderr:
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: digest make --transcript /private/tmp/lanes/f2r2-4/home/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+
+## cmd2: /usr/bin/time -p tools/youtube/run <same url> --json   (second) exit 0
+stdout:
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2r2-4/home/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and says the cool thing about them is their really, really long trunks. An elephant call is heard, and the speaker then says that is pretty much all there is to say.", "chapters": [{"start": 1, "title": "In front of the elephants"}, {"start": 14, "title": "Elephant call and wrap-up"}], "keyPoints": ["The speaker is in front of the elephants.", "The speaker thinks the cool thing about elephants is their really, really long trunks.", "An elephant call is heard near the end.", "The speaker says that is pretty much all there is to say."], "costUsd": 0.0, "cacheHit": true}
+stderr+time:
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: digest make --transcript /private/tmp/lanes/f2r2-4/home/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 0.52
+user 0.41
+sys 0.06
+
+## runs.jsonl, second run lines (last 2)
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:09:20Z","ms":40,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:20Z","ms":1,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+
+## runs.jsonl full
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:09:14Z","ms":1780,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:17Z","ms":3151,"ok":true,"cacheHit":false,"costUsd":0.0063552,"caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:09:20Z","ms":40,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:20Z","ms":1,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}

@@ -1,0 +1,7 @@
+$ tools/podcast/run transcript "http://127.0.0.1:48712/hello.aiff"
+podcast: download get http://127.0.0.1:48712/hello.aiff --audio
+podcast: transcribe file /private/tmp/lanes/f5-12-home/download/files/Generic-hello-audio.aiff
+[0:00] Hello from the Tool Factory.
+exit 0
+$ tools/podcast/run transcript URL --json > p.json; contracts/check transcript p.json
+exit 0

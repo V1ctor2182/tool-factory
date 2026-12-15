@@ -1,0 +1,14 @@
+$ PATH=/private/tmp/lanes/f1-6/pathbin:/usr/bin:/bin which ffmpeg; echo which-exit=$?
+ffmpeg not found
+which-exit=1
+$ PATH=... atoms/transcribe/bin/transcribe file atoms/transcribe/test/fixtures/hello.aiff --json
+--- stdout
+{"source": "/private/tmp/lanes/f1-6/atoms/transcribe/test/fixtures/hello.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "Hello from the Tool Factory.", "segments": [{"start": 0.0, "end": 1.24, "text": "Hello from the Tool Factory."}], "cacheHit": false}
+--- stderr
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999759)
+ggml_metal_free: deallocating
+exit=0
+--- extra: /usr/bin/which ffmpeg under same PATH
+which-exit=1

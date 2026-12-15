@@ -1,0 +1,2 @@
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:44Z","ms":3008,"ok":true,"cacheHit":false,"costUsd":0.0054713999999999995,"caller":null}
+{"type":"atom","name":"digest","verb":null,"kind":"model","startedAt":"2026-10-25T22:09:51Z","ms":0,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_args","caller":null}

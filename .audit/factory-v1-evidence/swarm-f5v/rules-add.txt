@@ -1,0 +1,3 @@
+$ (add) factory test --rules
+PASS rules
+exit 0

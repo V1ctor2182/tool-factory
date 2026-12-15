@@ -1,0 +1,17 @@
+$ grep -c lanes/f2-11 ~/.claude.json (before)
+0
+$ ls ~/.claude/projects | grep f2-11 (before)
+$ TOOL_FACTORY_CALLER=l11 atoms/digest/bin/digest make --transcript atoms/digest/test/fixtures/factory.json --json
+{"source": "fixtures/factory.json", "transcriptPath": "/private/tmp/lanes/f2-11/atoms/digest/test/fixtures/factory.json", "model": "sonnet", "summary": "The repo is described as a tool factory made of two kinds of parts, atoms and tools. An atom is a single building block that does one job, such as download, transcribe, or digest. A tool is something Victor uses, such as the YouTube tool. Tools call atoms through their command line and never call other tools, while atoms import the shared kit and never import each other.", "chapters": [{"start": 0, "title": "The repo as a tool factory"}, {"start": 8, "title": "Atoms and tools defined"}, {"start": 18, "title": "Rules for how parts connect"}], "keyPoints": ["The repo is a tool factory holding two kinds of parts: atoms and tools.", "An atom is one building block that does one job, such as download, transcribe, or digest.", "A tool is something Victor uses, such as the YouTube tool.", "Tools call atoms through their command line.", "Tools never call other tools.", "Atoms import the shared kit.", "Atoms never import each other."], "costUsd": 0.0075152, "cacheHit": false}
+exit=0
+stderr:
+$ grep -c lanes/f2-11 ~/.claude.json (after)
+0
+$ ls ~/.claude/projects | grep f2-11 (after)
+$ find ~/.claude -newer marker -type f (excluding other sessions noise shown in full)
+/Users/victor/.claude/backups/.claude.json.backup.1792964734050
+$ find home
+/private/tmp/lanes/f2-11/home/runs.jsonl
+/private/tmp/lanes/f2-11/home/digest/cache/d7540e9e6b5685c3a8bf44a96d5a2c179b892d492cbd6f30c352ef1e59554bf9-sonnet-a48114f0e8f5136b.json
+$ runs.jsonl
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:45:33Z","ms":3628,"ok":true,"cacheHit":false,"costUsd":0.0075152,"caller":"l11"}

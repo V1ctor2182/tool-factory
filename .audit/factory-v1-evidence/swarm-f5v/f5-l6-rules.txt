@@ -1,0 +1,28 @@
+$ node factory/bin/factory.mjs test
+PASS rules
+PASS atoms/captions/test/test.sh in 6.0 s
+PASS factory/test in 9.0 s
+PASS atoms/download/test/test.sh in 6.5 s
+PASS atoms/digest/test/test.sh in 11.5 s
+PASS tools/youtube/test/test.sh in 17.9 s
+PASS atoms/frames/test/test.sh in 1.1 s
+PASS atoms/find-url/test/test.sh in 3.4 s
+PASS atoms/see/test/test.sh in 3.0 s
+PASS tools/meeting-notes/test/test.sh in 30.0 s
+PASS tools/podcast/test/test.sh in 33.8 s
+PASS atoms/transcribe/test/test.sh in 16.8 s
+exit 0
+$ factory list
+name           type  kind       status  uses
+meeting-notes  tool  pipeline   alpha   transcribe digest
+podcast        tool  pipeline   alpha   find-url download transcribe digest
+writing-style  tool  skill      alpha
+youtube        tool  pipeline   alpha   find-url captions download transcribe frames see digest
+captions       atom  transform  alpha
+digest         atom  model      alpha
+download       atom  transform  alpha
+find-url       atom  observe    alpha
+frames         atom  transform  alpha
+see            atom  model      alpha
+transcribe     atom  transform  alpha
+exit 0

@@ -1,0 +1,42 @@
+=== PLANT: clean tree
+--- plant command: :
+--- run: node factory/bin/factory.mjs test --rules
+PASS rules
+--- exit code: 0
+
+=== PLANT: import captions
+--- plant command: printf 'import captions
+' >> atoms/digest/src/digest.py
+--- run: node factory/bin/factory.mjs test --rules
+FAIL rule atoms-import-only-kit: atoms/digest/src/digest.py:92: atom digest imports atom captions. Atoms import the kit, never each other.
+--- exit code: 1
+
+=== PLANT: from atoms.captions.src import captions
+--- plant command: printf 'from atoms.captions.src import captions
+' >> atoms/digest/src/digest.py
+--- run: node factory/bin/factory.mjs test --rules
+FAIL rule atoms-import-only-kit: atoms/digest/src/digest.py:92: atom digest imports atom captions. Atoms import the kit, never each other.
+--- exit code: 1
+
+=== PLANT: import os; import captions
+--- plant command: printf 'import os; import captions
+' >> atoms/digest/src/digest.py
+--- run: node factory/bin/factory.mjs test --rules
+FAIL rule atoms-import-only-kit: atoms/digest/src/digest.py:92: atom digest imports atom captions. Atoms import the kit, never each other.
+--- exit code: 1
+
+=== PLANT: indented if True: import captions
+--- plant command: printf 'if True:
+    import captions
+' >> atoms/digest/src/digest.py
+--- run: node factory/bin/factory.mjs test --rules
+FAIL rule atoms-import-only-kit: atoms/digest/src/digest.py:93: atom digest imports atom captions. Atoms import the kit, never each other.
+--- exit code: 1
+
+=== PLANT: import captions in src/prompts/helper.py
+--- plant command: mkdir -p atoms/digest/src/prompts; printf 'import captions
+' > atoms/digest/src/prompts/helper.py
+--- run: node factory/bin/factory.mjs test --rules
+FAIL rule atoms-import-only-kit: atoms/digest/src/prompts/helper.py:1: atom digest imports atom captions. Atoms import the kit, never each other.
+--- exit code: 1
+

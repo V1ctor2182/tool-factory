@@ -1,0 +1,5 @@
+$ atoms/transcribe/bin/transcribe file /nonexistent.wav
+--- stdout
+--- stderr
+transcribe: invalid_source: No such file: /nonexistent.wav
+--- exit 1

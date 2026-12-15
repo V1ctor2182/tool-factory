@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helix Portfolio</title>
+<style>
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(fonts/instrument-sans-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --bg: #ececec;
+  --ink: #111112;
+  --ink-soft: #6f6f72;
+  --ink-faint: #b6b6b8;
+  --accent: #2b59ff;
+  --count-a: #a3b8ff;
+  --count-b: #d3ddff;
+  --haze: 236, 236, 239;
+  --pad: 28px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Instrument Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px; line-height: 1.45; letter-spacing: -.01em;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; border: 0; background: none; cursor: pointer; color: inherit; }
+
+#stage { position: fixed; inset: 0; }
+.coil {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 22%, #000 80%, transparent 96%);
+  mask-image: linear-gradient(to bottom, transparent 4%, #000 22%, #000 80%, transparent 96%);
+}
+
+.w-meta {
+  position: absolute; left: var(--pad); top: 50%; transform: translateY(-50%);
+  width: 296px; display: grid; gap: 34px;
+  font-size: 16px; line-height: 1.38; letter-spacing: -.015em;
+  transition: opacity .35s var(--ease), transform .35s var(--ease);
+}
+.w-meta.swap { opacity: 0; transform: translateY(calc(-50% + 6px)); }
+.w-meta-row { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start; }
+.w-meta-row > span { color: var(--ink-faint); }
+.w-meta-row > div { white-space: pre-line; }
+
+.w-list { position: absolute; right: 40px; top: 50%; width: 348px; text-align: center; }
+.w-item { position: absolute; left: 0; right: 0; top: 0; cursor: pointer; color: var(--ink-faint); will-change: transform, opacity; }
+.w-cat { display: block; font-size: 11px; color: var(--ink-soft); margin-bottom: 4px; }
+.w-title {
+  font-weight: calc(420 + var(--f, 0) * 180);
+  font-size: calc(22px + var(--f, 0) * 16px);
+  line-height: 1; letter-spacing: -.045em; text-transform: uppercase; text-wrap: balance;
+}
+.w-rule { display: block; width: 16px; height: 1px; background: currentColor; margin: 11px auto; opacity: .5; }
+.w-desc { font-size: 12px; line-height: 1.4; max-width: 27ch; margin-inline: auto; }
+.w-item.is-active { color: var(--ink); }
+
+.w-counter {
+  position: absolute; left: var(--pad); bottom: 62px;
+  display: flex; align-items: center; color: var(--ink-soft); font-size: 12px;
+}
+.w-counter .big {
+  font-size: 92px; line-height: .78; font-weight: 600; letter-spacing: -.06em;
+  padding: .16em .14em .12em .1em; margin: -.16em calc(2px - .14em) -.12em calc(14px - .1em);
+  background: linear-gradient(180deg, var(--count-a), var(--count-b));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.w-services {
+  position: absolute; left: 50%; bottom: 42px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 16px;
+}
+.ws-pill { padding: 4px 0; display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+.ws-pill.is-active { color: var(--accent); font-weight: 600; }
+.ws-pill svg { width: 9px; height: 9px; }
+
+.cta-work {
+  position: absolute; right: calc(40px + 348px / 2); transform: translateX(50%); bottom: 48px;
+  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px;
+  background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; letter-spacing: -.01em;
+}
+
+.ofx { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; overflow: hidden; pointer-events: none; }
+.ofx-grid { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--cols), var(--size)); grid-auto-rows: var(--size); }
+.ofx-grid i { background: var(--accent); transform: scale(0); }
+.ofx.in .ofx-grid i { animation: pixIn .3s calc(var(--r) * .4s) steps(3) forwards; }
+.ofx.out .ofx-grid i { transform: scale(1.02); animation: pixOut .3s calc(var(--r) * .4s) steps(3) forwards; }
+@keyframes pixIn { from { transform: scale(0); } to { transform: scale(1.02); } }
+@keyframes pixOut { from { transform: scale(1.02); } to { transform: scale(0); } }
+.ofx-label { position: relative; z-index: 2; display: grid; justify-items: center; gap: 10px; text-align: center; opacity: 0; }
+.ofx.in .ofx-label { opacity: 1; }
+.ofx.out .ofx-label { opacity: 0; transition: opacity .25s; }
+.ofx-cat { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .75); }
+.ofx.in .ofx-cat { animation: rise .5s var(--ease) .35s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+.ofx-name {
+  --d: .45s;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0 .28em;
+  overflow: hidden; padding: 0 .05em .06em;
+  font-size: clamp(44px, 8.5vw, 140px); font-weight: 700; line-height: .9; letter-spacing: -.05em;
+  color: #fff;
+}
+.ofx-light .ofx-cat { color: rgba(0, 0, 0, .6); }
+.ofx-light .ofx-name { color: #111; }
+.reel-word { display: inline-flex; white-space: nowrap; }
+.reel { display: inline-block; height: 1em; line-height: 1; overflow: hidden; vertical-align: top; }
+.reel-in {
+  display: flex; flex-direction: column;
+  animation: reelSpin calc(.45s + min(var(--i), 12) * 12ms) cubic-bezier(.3, 0, 0, 1) calc(var(--d, 0s) + min(var(--i), 12) * 18ms) both;
+}
+.reel-in > span { display: block; height: 1em; }
+.reel-in > span:not(:last-child) { width: 0; align-self: center; display: flex; justify-content: center; }
+@keyframes reelSpin { from { transform: translateY(0); } to { transform: translateY(calc(var(--n) * -1em)); } }
+
+#detail { position: fixed; inset: 0; overflow-y: auto; z-index: 10; visibility: hidden; background: var(--bg); }
+#detail.on { visibility: visible; }
+.back { position: fixed; left: 20vw; top: 32px; z-index: 11; font-size: 13px; color: #888; }
+.dmeta { position: fixed; left: var(--pad); top: 50%; transform: translateY(-50%); display: grid; grid-template-columns: 70px 1fr; row-gap: 16px; font-size: 13px; width: 300px; }
+.dmeta dt { color: var(--ink-faint); }
+.dmeta dd { white-space: pre-line; }
+.page { width: min(720px, 92vw); margin: 0 auto; padding: 70px 0 160px; display: grid; gap: 36px; }
+.page img { width: 100%; display: block; box-shadow: 0 20px 60px rgba(0,0,0,.06); }
+
+@media (max-width: 900px) {
+  .w-meta, .w-list, .w-services, .dmeta { display: none; }
+  .cta-work { right: 50%; bottom: 24px; }
+}
+</style>
+</head>
+<body>
+
+<main id="stage">
+  <canvas class="coil" id="coil"></canvas>
+  <div class="w-meta" id="wMeta"></div>
+  <div class="w-services">
+    <button class="ws-pill is-active"><svg viewBox="0 0 12 12" fill="currentColor"><rect x=".5" y=".5" width="4.5" height="4.5"/><rect x="7" y=".5" width="4.5" height="4.5"/><rect x=".5" y="7" width="4.5" height="4.5"/><rect x="7" y="7" width="4.5" height="4.5"/></svg>All</button>
+    <button class="ws-pill">Web design</button><button class="ws-pill">Branding</button><button class="ws-pill">Mobile app design</button>
+  </div>
+  <div class="w-list" id="wList"></div>
+  <div class="w-counter"><span>Selected work</span><b class="big" id="wNum">01</b><span id="wTot"></span></div>
+  <button class="cta-work">Book a call ↗</button>
+</main>
+
+<section id="detail">
+  <button class="back" id="back">← Back</button>
+  <dl class="dmeta" id="dmeta"></dl>
+  <div class="page" id="page"></div>
+</section>
+
+<script>
+const PROJECTS = [
+  { title: "Lumen AI", kind: "web", category: "Product & Web Design", desc: "Landing page design for Lumen AI.", role: "UI/UX Designer\nLumen AI", year: 2025, tags: "Landing Page\nUI/UX\nWeb Design\nFigma", colors: ["#7b6cf6", "#231d5c", "#e9e6ff"] },
+  { title: "Vanta Brand Guideline Design", kind: "brand", category: "Branding", desc: "Brand designer for Vanta.", role: "Brand Designer\nVanta", year: 2026, tags: "Branding design", colors: ["#9a9a9a", "#141414", "#f0f0f0"] },
+  { title: "Finch VC Landing Page", kind: "web", category: "Product & Web Design", desc: "A pitch site for a seed fund.", role: "UI/UX Designer\nFinch VC", year: 2025, tags: "Landing Page\nWeb Design", colors: ["#3f7cf2", "#0f2350", "#e3edff"] },
+  { title: "Moss AI Brand Identity Design", kind: "brand", category: "Branding", desc: "Brand designer for Moss AI.", role: "Brand Designer\nMoss AI", year: 2026, tags: "Branding", colors: ["#b6e36a", "#173010", "#eef8de"] },
+  { title: "Greenleaf", kind: "web", category: "Product & Web Design", desc: "Landing page design for Greenleaf.", role: "UI/UX Designer\nGreenleaf", year: 2025, tags: "Landing Page\nUI/UX\nWeb Design\nFigma", colors: ["#5fcf6a", "#17702a", "#dff5e2"] },
+  { title: "Ferro Brand Design", kind: "brand", category: "Branding", desc: "Brand designer for Ferro.", role: "Brand Designer\nFerro", year: 2026, tags: "Branding", colors: ["#d8c7a6", "#3a3328", "#faf8f3"] },
+  { title: "Pulse Brand Design", kind: "brand", category: "Branding", desc: "Logo and identity for Pulse.", role: "Brand Designer\nPulse", year: 2026, tags: "Logo Design", colors: ["#ff2d6f", "#8a0a33", "#ffe0ea"] },
+  { title: "Glow Skincare Branding Design", kind: "brand", category: "Branding", desc: "Packaging and identity for Glow.", role: "Brand Designer\nGlow", year: 2026, tags: "Logo Design\nPackaging", colors: ["#f2a9bb", "#6b3542", "#fff0f3"] },
+  { title: "Kettle Cafe", kind: "brand", category: "Branding", desc: "Visual identity for Kettle Cafe.", role: "Brand Designer\nKettle", year: 2025, tags: "Branding\nIllustration", colors: ["#7d7a36", "#22210d", "#efeedd"] },
+  { title: "Nook Brand Design Project", kind: "app", category: "Branding", desc: "Brand designer for a focus app.", role: "Brand Designer\nNook", year: 2025, tags: "Mobile App\nBranding", colors: ["#6fdc8c", "#0f4a22", "#e2f8e8"] },
+  { title: "Pixel Game Studio Branding Design", kind: "brand", category: "Branding", desc: "Brand designer for a game studio.", role: "Brand designer\nPixel Studio", year: 2025, tags: "Branding design\nGraphic design", colors: ["#e8c46a", "#101010", "#f6edd2"] },
+  { title: "Swift — Brand Identity", kind: "brand", category: "Branding", desc: "Brand identity and logo for Swift.", role: "Brand Designer\nSwift", year: 2026, tags: "Branding\nVisual Identity\nLogo Design", colors: ["#ff7a2f", "#1b2a6b", "#ffe7d6"] },
+  { title: "Echo Messenger", kind: "app", category: "Mobile App Design", desc: "Chat app for small teams.", role: "Product Designer\nEcho", year: 2025, tags: "Mobile App\nUI/UX", colors: ["#28c2c9", "#0b3f45", "#dcf6f7"] },
+  { title: "Orbit Analytics", kind: "web", category: "Product & Web Design", desc: "Dashboard for product teams.", role: "UI/UX Designer\nOrbit", year: 2025, tags: "Web App\nDesign System", colors: ["#f2a93b", "#3d2606", "#fff1dc"] },
+];
+
+const $ = (id) => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const pad2 = (n) => String(n).padStart(2, "0");
+const rand = Math.random;
+const N = PROJECTS.length;
+const wrap = (i) => ((i % N) + N) % N;
+const shortest = (v) => { const m = wrap(v); return m > N / 2 ? m - N : m; };
+
+function grain(g, w, h, amount) {
+  const img = g.getImageData(0, 0, w, h);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const n = (rand() - .5) * amount;
+    img.data[i] += n; img.data[i + 1] += n; img.data[i + 2] += n;
+  }
+  g.putImageData(img, 0, 0);
+}
+
+function paintCover(p) {
+  const w = 800, h = 600;
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  const [accent, deep, pale] = p.colors;
+  const word = p.title.split(/[\s—]+/)[0].toLowerCase();
+  if (p.kind === "brand") {
+    const bg = g.createLinearGradient(0, h, w, 0);
+    bg.addColorStop(0, deep); bg.addColorStop(.6, accent); bg.addColorStop(1, pale);
+    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    const glow = g.createRadialGradient(w * .7, h * .25, 10, w * .7, h * .25, w * .6);
+    glow.addColorStop(0, "rgba(255,255,255,.55)"); glow.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = glow; g.fillRect(0, 0, w, h);
+    g.save(); g.translate(w / 2, h / 2 + 10); g.rotate(.09);
+    g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = "600 128px 'Instrument Sans'";
+    const tw = g.measureText(word).width;
+    g.fillText(word, 34, 0);
+    g.beginPath(); g.ellipse(-tw / 2 - 20, -18, 26, 40, -.5, 0, Math.PI * 2); g.fill();
+    g.restore();
+  } else if (p.kind === "app") {
+    g.fillStyle = accent; g.fillRect(0, 0, w, h);
+    [[150, 120, -.12], [400, 70, 0], [650, 120, .12]].forEach(([x, y, r]) => {
+      g.save(); g.translate(x, y + 230); g.rotate(r);
+      g.fillStyle = "#111"; g.beginPath(); g.roundRect(-105, -230, 210, 440, 34); g.fill();
+      g.fillStyle = "#fff"; g.beginPath(); g.roundRect(-95, -220, 190, 420, 26); g.fill();
+      g.fillStyle = deep; g.font = "700 30px 'Instrument Sans'"; g.textAlign = "center"; g.fillText(word, 0, -150);
+      g.fillStyle = pale; for (let k = 0; k < 4; k++) g.fillRect(-75, -110 + k * 70, 150, 54);
+      g.restore();
+    });
+  } else {
+    g.fillStyle = "#f4f4f2"; g.fillRect(0, 0, w, h);
+    const page = (x, y, pw) => {
+      g.fillStyle = "#fff"; g.fillRect(x, y, pw, h - y + 40);
+      g.fillStyle = "#222"; g.font = "600 13px 'Instrument Sans'"; g.textAlign = "left"; g.fillText(`● ${word}`, x + 18, y + 30);
+      g.fillStyle = accent; g.beginPath(); g.roundRect(x + pw - 74, y + 16, 56, 22, 11); g.fill();
+      g.fillStyle = "#111"; g.textAlign = "center"; g.font = "600 38px 'Instrument Sans'";
+      g.fillText("A brighter", x + pw / 2, y + 110); g.fillStyle = accent; g.fillText("tomorrow", x + pw / 2, y + 152);
+      g.fillStyle = "#ccc"; g.fillRect(x + pw / 2 - 90, y + 172, 180, 5); g.fillRect(x + pw / 2 - 60, y + 184, 120, 5);
+      const arc = g.createLinearGradient(0, y + 230, 0, h);
+      arc.addColorStop(0, accent); arc.addColorStop(1, deep);
+      g.fillStyle = arc; g.beginPath(); g.ellipse(x + pw / 2, h + 60, pw * .62, 340, 0, Math.PI, 0); g.fill();
+    };
+    page(40, 60, 340); page(420, 30, 340);
+    g.fillStyle = pale; g.fillRect(420 + 30, 260, 280, 80);
+  }
+  grain(g, w, h, 14);
+  return c;
+}
+
+function washed(cover) {
+  const c = document.createElement("canvas");
+  c.width = cover.width / 2; c.height = cover.height / 2;
+  const g = c.getContext("2d");
+  g.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--bg");
+  g.fillRect(0, 0, c.width, c.height);
+  g.translate(c.width, 0); g.scale(-1, 1);
+  g.filter = "saturate(55%)";
+  g.globalAlpha = .34;
+  g.drawImage(cover, 0, 0, c.width, c.height);
+  return c;
+}
+
+/* The ribbon: one strip of 4:3 frames wound into a helix and drawn sliver by
+   sliver, so the surface bends instead of creasing at each card edge.
+   u runs along the strip in projects, v across it from -1 to 1. */
+const TAU = Math.PI * 2;
+const TURN = 6, SLICES = 18, FOV = 1500, LOOK = -.07, LIST_SPACING = 168;
+const canvas = $("coil"), ctx = canvas.getContext("2d");
+let covers = [], backs = [], coverUrls = [];
+let vw, vh, dpr, R, K, LEN, W, RISE, STEP, CUT, SPAN, CX, haze;
+
+function at(u, v) {
+  const th = ((u - .5) * TAU) / TURN;
+  const sin = Math.sin(th), cos = Math.cos(th), half = (W / 2) * v;
+  const x = R * sin + (half * K * cos) / LEN;
+  const y = K * th - (half * R) / LEN;
+  const z = R * cos - (half * K * sin) / LEN;
+  const yt = y * Math.cos(LOOK) - z * Math.sin(LOOK);
+  const zt = y * Math.sin(LOOK) + z * Math.cos(LOOK);
+  const k = FOV / (FOV - zt);
+  return { x: (CX + x * k) * dpr, y: (vh / 2 + yt * k) * dpr, z: zt };
+}
+
+function measure() {
+  vw = innerWidth; vh = innerHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
+  CX = vw / 2;
+  R = clamp(Math.min(CX - 280, vw - 388 - CX) - 42, 140, 360);
+  RISE = vh * .45;
+  for (let i = 0; i < 5; i++) { K = RISE / TAU; RISE = .75 * Math.hypot(R, K) * (TAU / TURN) * 1.95; }
+  K = RISE / TAU; LEN = Math.hypot(R, K); W = .75 * LEN * (TAU / TURN);
+  STEP = clamp(vh * .16, 105, 175);
+  CUT = vh * .42;
+  SPAN = CUT / (RISE / TURN) + 1.6;
+  const hz = getComputedStyle(document.documentElement).getPropertyValue("--haze");
+  const at01 = (x) => clamp((CX + x) / vw, 0, 1);
+  dirty = true;
+  haze = ctx.createLinearGradient(0, 0, canvas.width, 0);
+  [[0, .88], [at01(-R * 1.02), .88], [at01(-R * .42), 0], [at01(R * .42), 0], [at01(R * 1.02), .88], [1, .88]]
+    .forEach(([s, a]) => haze.addColorStop(s, `rgba(${hz},${a})`));
+}
+
+const state = { mode: "browse", target: 0, eased: 0, shown: -1 };
+const hits = [];
+
+/* Draw the image triangle s0 s1 s2 with the one affine map that sends each
+   corner exactly onto screen points p0 p1 p2, clipped to the polygon clip. */
+function texTri(im, s0, s1, s2, p0, p1, p2, clip) {
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.beginPath();
+  clip.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+  ctx.closePath();
+  ctx.clip();
+  const [u0, v0] = s0, [u1, v1] = s1, [u2, v2] = s2;
+  const det = (u1 - u0) * (v2 - v0) - (u2 - u0) * (v1 - v0);
+  const a = ((p1.x - p0.x) * (v2 - v0) - (p2.x - p0.x) * (v1 - v0)) / det;
+  const b = ((p1.y - p0.y) * (v2 - v0) - (p2.y - p0.y) * (v1 - v0)) / det;
+  const c = ((p2.x - p0.x) * (u1 - u0) - (p1.x - p0.x) * (u2 - u0)) / det;
+  const d = ((p2.y - p0.y) * (u1 - u0) - (p1.y - p0.y) * (u2 - u0)) / det;
+  ctx.setTransform(a, b, c, d, p0.x - a * u0 - c * v0, p0.y - b * u0 - d * v0);
+  const x0 = Math.max(0, Math.min(u0, u1, u2) - 2), x1 = Math.min(im.width, Math.max(u0, u1, u2) + 2);
+  ctx.drawImage(im, x0, 0, x1 - x0, im.height, x0, 0, x1 - x0, im.height);
+  ctx.restore();
+}
+
+function paint() {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const ds = 1 / SLICES, segs = [];
+  hits.length = 0;
+  const from = Math.floor((state.eased - SPAN) * SLICES) / SLICES;
+  for (let a = from; a < state.eased + SPAN; a += ds) {
+    const u0 = a - state.eased;
+    const A = at(u0, 1), B = at(u0, -1), C = at(u0 + ds, 1), D = at(u0 + ds, -1);
+    segs.push({ a, A, B, C, D, z: (A.z + C.z) / 2, facing: Math.cos(((u0 + ds / 2) * TAU) / TURN), mid: (A.y + B.y) / 2 / dpr - vh / 2 });
+  }
+  segs.sort((p, q) => p.z - q.z);
+  for (const g of segs) {
+    if (Math.abs(g.mid) > CUT) continue;
+    const back = g.facing <= 0;
+    const frame = Math.floor(g.a + 1e-6), j = wrap(frame);
+    const im = back ? backs[j] : covers[j];
+    const sw = im.width / SLICES, sx = Math.round((g.a - frame) * SLICES) * sw, sh = im.height;
+    // Widen the sliver along the strip so neighbours overlap: the first
+    // triangle's map fills the whole widened sliver, the second lands on top
+    // of nearly the same pixels, so no antialiased edge ever shows as a seam.
+    const e = 1.2 * dpr;
+    const push = (P, Q, s) => { const dx = Q.x - P.x, dy = Q.y - P.y, d = Math.hypot(dx, dy) || 1; return [P.x + (dx / d) * e * s, P.y + (dy / d) * e * s]; };
+    const A = push(g.A, g.C, -1), C = push(g.C, g.A, -1), B = push(g.B, g.D, -1), D = push(g.D, g.B, -1);
+    texTri(im, [sx, 0], [sx + sw, 0], [sx, sh], g.A, g.C, g.B, [A, C, D, B]);
+    texTri(im, [sx + sw, 0], [sx + sw, sh], [sx, sh], g.C, g.D, g.B, [C, D, B]);
+    const edge = Math.abs(g.facing);
+    if (edge > .14) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = edge * .26;
+      ctx.strokeStyle = "#111112"; ctx.lineWidth = dpr;
+      ctx.beginPath(); ctx.moveTo(g.A.x, g.A.y); ctx.lineTo(g.C.x, g.C.y); ctx.moveTo(g.B.x, g.B.y); ctx.lineTo(g.D.x, g.D.y); ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+    if (!back && Math.abs(g.mid) < vh * .4) hits.push({ j, A: g.A, B: g.B, C: g.C, D: g.D });
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = "source-atop";
+  ctx.fillStyle = haze; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.globalCompositeOperation = "source-over";
+}
+
+let items, metaTimer;
+function drawMeta(i) {
+  const p = PROJECTS[i], meta = $("wMeta");
+  meta.classList.add("swap");
+  clearTimeout(metaTimer);
+  metaTimer = setTimeout(() => {
+    meta.innerHTML = `<div class="w-meta-row"><span>Role</span><div>${p.role}</div></div>
+      <div class="w-meta-row"><span>Launch</span><div>${p.year}</div></div>
+      <div class="w-meta-row"><span>Recognition</span><div>${p.tags}</div></div>`;
+    meta.classList.remove("swap");
+  }, 180);
+}
+
+let dirty = true;
+function frame() {
+  if (state.mode === "browse" && (dirty || state.eased !== state.target)) {
+    dirty = false;
+    state.eased = lerp(state.eased, state.target, .11);
+    if (Math.abs(state.eased - state.target) < .0005) state.eased = state.target;
+    paint();
+    items.forEach((el, i) => {
+      const d = shortest(i - state.eased), ad = Math.abs(d);
+      el.style.transform = `translateY(calc(-50% + ${(d * LIST_SPACING).toFixed(2)}px))`;
+      el.style.opacity = clamp(1 - ad * .75, 0, 1).toFixed(3);
+      el.style.setProperty("--f", clamp(1 - ad, 0, 1).toFixed(3));
+      el.classList.toggle("is-active", ad < .5);
+    });
+    const idx = wrap(Math.round(state.eased));
+    if (idx !== state.shown) { state.shown = idx; $("wNum").textContent = pad2(idx + 1); drawMeta(idx); }
+  }
+  requestAnimationFrame(frame);
+}
+
+const side = (px, py, a, b) => (b.x - a.x) * (py * dpr - a.y) - (b.y - a.y) * (px * dpr - a.x);
+const inTri = (px, py, a, b, c) => { const s = [side(px, py, a, b), side(px, py, b, c), side(px, py, c, a)]; return s.every((v) => v >= 0) || s.every((v) => v <= 0); };
+const hitTest = (px, py) => { for (let i = hits.length - 1; i >= 0; i--) { const h = hits[i]; if (inTri(px, py, h.A, h.C, h.D) || inTri(px, py, h.A, h.D, h.B)) return h.j; } return -1; };
+
+const current = () => Math.round(state.target);
+const goTo = (i) => { state.target = current() + shortest(i - current()); };
+const pick = (i) => (i === wrap(Math.round(state.eased)) ? openProject(PROJECTS[i]) : goTo(i));
+
+let snapTimer;
+addEventListener("wheel", (e) => {
+  if (state.mode !== "browse") return;
+  e.preventDefault();
+  state.target += e.deltaY / STEP;
+  clearTimeout(snapTimer);
+  snapTimer = setTimeout(() => { state.target = Math.round(state.target); }, 170);
+}, { passive: false });
+addEventListener("keydown", (e) => {
+  if (state.mode === "browse" && (e.key === "ArrowDown" || e.key === "ArrowRight")) state.target = current() + 1;
+  if (state.mode === "browse" && (e.key === "ArrowUp" || e.key === "ArrowLeft")) state.target = current() - 1;
+  if (state.mode === "browse" && e.key === "Enter") openProject(PROJECTS[wrap(current())]);
+  if (state.mode === "detail" && e.key === "Escape") closeProject();
+});
+canvas.addEventListener("mousemove", (e) => { canvas.style.cursor = hitTest(e.clientX, e.clientY) >= 0 ? "pointer" : ""; });
+canvas.addEventListener("click", (e) => { if (state.mode !== "browse") return; const j = hitTest(e.clientX, e.clientY); if (j >= 0) pick(j); });
+
+const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function reelWords(text) {
+  let at = 0;
+  return text.split(/\s+/).filter(Boolean).map((w) => {
+    const html = [...w].map((c, j) => {
+      const i = at + j, n = 4 + (i % 3);
+      const spin = Array.from({ length: n }, () => `<span>${ABC[(rand() * 26) | 0]}</span>`).join("");
+      return `<span class="reel" style="--i:${i};--n:${n}"><span class="reel-in">${spin}<span>${c}</span></span></span>`;
+    }).join("");
+    at += w.length + 1;
+    return `<span class="reel-word">${html}</span>`;
+  }).join("");
+}
+
+function swatches(p) {
+  const [accent, , pale] = p.colors;
+  return [[accent, .45], [`color-mix(in srgb, ${accent} 65%, #fff)`, .22], [pale, .18], ["#f7f7f5", .15]];
+}
+function swatch(pal) {
+  let x = rand();
+  for (const [c, w] of pal) if ((x -= w) <= 0) return c;
+  return pal[0][0];
+}
+const luma = (hex) => { const n = parseInt(hex.slice(1), 16); return .2126 * (n >> 16) + .7152 * ((n >> 8) & 255) + .0722 * (n & 255); };
+
+function tiles(pal) {
+  const size = Math.ceil(Math.max(innerWidth, innerHeight) / 14);
+  const cols = Math.ceil(innerWidth / size), rows = Math.ceil(innerHeight / size);
+  let cells = "";
+  for (let i = 0; i < cols * rows; i++) cells += `<i style="--r:${rand().toFixed(3)};background:${swatch(pal)}"></i>`;
+  const el = document.createElement("div");
+  el.className = "ofx";
+  el.style.setProperty("--cols", cols);
+  el.style.setProperty("--size", `${size}px`);
+  el.innerHTML = `<div class="ofx-grid">${cells}</div>`;
+  document.body.appendChild(el);
+  void el.offsetWidth;
+  el.classList.add("in");
+  return el;
+}
+
+async function openProject(p) {
+  if (state.mode !== "browse") return;
+  state.mode = "opening";
+  const el = tiles(swatches(p));
+  el.classList.toggle("ofx-light", luma(p.colors[0]) > 165);
+  el.insertAdjacentHTML("beforeend", `<div class="ofx-label"><span class="ofx-cat">${p.category}</span>
+    <h2 class="ofx-name"${p.title.length > 12 ? ` style="font-size:clamp(30px,5.2vw,84px)"` : ""}>${reelWords(p.title.toUpperCase())}</h2></div>`);
+  const reels = el.querySelectorAll(".reel-in");
+  const named = new Promise((r) => {
+    const t = setTimeout(r, 2500);
+    reels[reels.length - 1].addEventListener("animationend", () => { clearTimeout(t); r(); }, { once: true });
+  });
+  const covered = sleep(700).then(() => showDetail(p));
+  await Promise.all([covered, named]);
+  await sleep(450);
+  el.classList.replace("in", "out");
+  await sleep(750);
+  el.remove();
+  state.mode = "detail";
+}
+
+async function closeProject() {
+  if (state.mode !== "detail") return;
+  state.mode = "closing";
+  const el = tiles(swatches(PROJECTS[state.shown]));
+  await sleep(700);
+  $("detail").classList.remove("on");
+  $("stage").style.visibility = "";
+  el.classList.replace("in", "out");
+  await sleep(750);
+  el.remove();
+  state.mode = "browse";
+}
+
+function showDetail(p) {
+  $("dmeta").innerHTML = `<dt>About</dt><dd>${p.desc}</dd><dt>Team</dt><dd>${p.role}</dd><dt>Launch</dt><dd>${p.year}</dd><dt>Scope</dt><dd>${p.tags}</dd>`;
+  $("page").innerHTML = Array(4).fill(`<img src="${coverUrls[PROJECTS.indexOf(p)]}" alt="">`).join("");
+  $("detail").scrollTop = 0;
+  $("detail").classList.add("on");
+  $("stage").style.visibility = "hidden";
+}
+$("back").addEventListener("click", closeProject);
+
+document.fonts.load("600 128px 'Instrument Sans'").finally(async () => {
+  const painted = PROJECTS.map(paintCover);
+  coverUrls = painted.map((c) => c.toDataURL("image/jpeg", .85));
+  [covers, backs] = await Promise.all([painted, painted.map(washed)].map((set) => Promise.all(set.map((c) => createImageBitmap(c)))));
+  $("wList").innerHTML = PROJECTS.map((p, i) => `<article class="w-item" data-i="${i}"><span class="w-cat">${p.category}</span>
+    <h2 class="w-title">${p.title}</h2><span class="w-rule"></span><p class="w-desc">${p.desc}</p></article>`).join("");
+  items = [...document.querySelectorAll(".w-item")];
+  items.forEach((el, i) => el.addEventListener("click", () => state.mode === "browse" && pick(i)));
+  $("wTot").textContent = `/${pad2(N)}`;
+  measure();
+  addEventListener("resize", measure);
+  state.target = state.eased = 4;
+  frame();
+});
+</script>
+</body>
+</html>

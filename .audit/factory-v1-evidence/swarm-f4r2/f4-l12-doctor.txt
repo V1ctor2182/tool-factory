@@ -1,0 +1,25 @@
+["huggingface.co/ggerganov/whisper.cpp ggml-large-v3-turbo-q5_0.bin","huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>"]
+$ HF_HOME=<empty> factory doctor
+ok    youtube
+ok    captions
+ok    digest      paid: claude
+ok    download
+ok    find-url
+ok    frames
+ok    see         paid: claude
+warn  transcribe  huggingface.co/ggerganov/whisper.cpp ggml-large-v3-turbo-q5_0.bin is not in the Hugging Face cache, so it downloads on first use. downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+ok    budget      spent $0.0000 of the $3.00 daily cap today
+exit 0
+$ factory doctor (default cache ~/.cache/huggingface, read-only)
+ok  youtube
+ok  captions
+ok  digest      paid: claude
+ok  download
+ok  find-url
+ok  frames
+ok  see         paid: claude
+ok  transcribe  downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+ok  budget      spent $0.0000 of the $3.00 daily cap today
+exit 0
+ggml-large-v3-turbo-q5_0.bin
+ggml-small.bin

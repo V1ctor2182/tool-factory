@@ -1,0 +1,29 @@
+=== $ tools/youtube/run not-a-url --json
+--- stdout
+{"error": {"code": "invalid_source", "message": "Not an http or https URL: not-a-url"}}
+--- stderr
+youtube: captions get not-a-url
+--- exit 1
+
+=== $ tools/youtube/run https://example.com --json
+--- stdout
+{"error": {"code": "invalid_source", "message": "Unsupported URL: https://example.com/"}}
+--- stderr
+youtube: captions get https://example.com
+WARNING: [generic] Falling back on generic information extractor
+ERROR: Unsupported URL: https://example.com/
+--- exit 1
+
+=== $ tools/youtube/run --json
+--- stdout
+{"error": {"code": "invalid_args", "message": "the following arguments are required: input"}}
+--- stderr
+--- exit 1
+
+=== $ tools/youtube/run transcript not-a-url --json
+--- stdout
+{"error": {"code": "invalid_source", "message": "Not an http or https URL: not-a-url"}}
+--- stderr
+youtube: captions get not-a-url
+--- exit 1
+

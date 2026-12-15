@@ -1,0 +1,7 @@
+$ atoms/find-url/bin/find-url search "me at the zoo" --limit 3 --json
+--stdout
+{"source": "me at the zoo", "items": [{"url": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "channel": "jawed"}, {"url": "https://www.youtube.com/watch?v=baOdXzTKscc", "id": "baOdXzTKscc", "title": "First video uploaded to YouTube turns 20 years old", "durationSec": 52, "channel": "KVUE"}, {"url": "https://www.youtube.com/watch?v=YJksjD2XgUg", "id": "YJksjD2XgUg", "title": "Me At The Zoo", "durationSec": 41, "channel": "Thegoodvideosyoutube"}], "cacheHit": false}
+--stderr
+--exit 0
+manual schema check (jsonschema absent): True
+n items 3 distinct urls 3 ids match url True

@@ -1,0 +1,23 @@
+status exit=0
+deepEqual true
+tools youtube,podcast,meeting-notes,writing-style
+youtube uses 7
+external art-desk,vh-personal
+budget {"capUsd":3,"spentTodayUsd":0}
+name           type  kind       health  runs 7d  failed  median  spent 7d  uses or used by                                          links
+youtube        tool  pipeline   ok      0        0               $0.0100   find-url captions download transcribe frames see digest
+podcast        tool  pipeline   ok      0        0               $0.0000   find-url download transcribe digest
+meeting-notes  tool  pipeline   ok      0        0               $0.0000   transcribe digest
+writing-style  tool  skill      ok      0        0               $0.0000
+captions       atom  transform  ok      0        0               $0.0000   youtube
+digest         atom  model      ok      1        0       7.0 s   $0.0100   youtube podcast meeting-notes
+download       atom  transform  ok      0        0               $0.0000   youtube podcast
+find-url       atom  observe    ok      0        0               $0.0000   youtube podcast
+frames         atom  transform  ok      0        0               $0.0000   youtube
+see            atom  model      ok      0        0               $0.0000   youtube
+transcribe     atom  transform  ok      0        0               $0.0000   youtube podcast meeting-notes
+
+budget: $0.0000 spent today of $3.00
+external: art-desk at ~/victor/art-desk
+external: vh-personal at ~/victor/vibehub-personal
+text exit=0

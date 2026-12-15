@@ -1,0 +1,55 @@
+SHA: e0a9016141ab49d34717a060b477501b1d2ba3af  TOOL_FACTORY_HOME=/private/tmp/lanes/f4-10/home  UTC now=2026-10-25T22:47:56Z
+== runs.jsonl
+{"type":"atom","name":"digest","startedAt":"2026-10-25T22:47:56Z","costUsd":3.0}
+== settings hook command
+[{"matcher":"Bash","hooks":[{"type":"command","command":"node \"$CLAUDE_PROJECT_DIR/factory/hooks/budget.mjs\""}]}]
+
+== 1 at cap (3.00 spent, cap default 3): digest make
+payload: {"session_id":"s","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"atoms/digest/bin/digest make --transcript x.json"}}
+exit: 2
+stderr: Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. Set TOOL_FACTORY_BUDGET_USD to raise the cap, or wait for the next UTC day.
+
+== 2 under cap (TOOL_FACTORY_BUDGET_USD=5)
+payload: {"session_id":"s","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"atoms/digest/bin/digest make --transcript x.json"}}
+exit: 0
+stderr: 
+
+== 3 non-model atom at cap (download get)
+payload: {"session_id":"s","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"atoms/download/bin/download get --url x"}}
+exit: 0
+stderr: 
+
+== 3b non-model atom at cap (transcribe file)
+payload: {"session_id":"s","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"atoms/transcribe/bin/transcribe file x.wav"}}
+exit: 0
+stderr: 
+
+== 4 see describe at cap
+payload: {"session_id":"s","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"atoms/see/bin/see describe --image x.png"}}
+exit: 2
+stderr: Blocked see: model spend today is $3.0000, at the $3.00 daily cap. Set TOOL_FACTORY_BUDGET_USD to raise the cap, or wait for the next UTC day.
+
+== 5 factory run digest make at cap
+payload: {"session_id":"s","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"node factory/bin/factory.mjs run digest make --transcript x.json"}}
+exit: 2
+stderr: Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. Set TOOL_FACTORY_BUDGET_USD to raise the cap, or wait for the next UTC day.
+
+== 5b factory run (bare) digest make
+payload: {"session_id":"s","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"factory run digest make --transcript x.json"}}
+exit: 2
+stderr: Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. Set TOOL_FACTORY_BUDGET_USD to raise the cap, or wait for the next UTC day.
+
+== 6 NaN budget, digest make
+payload: {"session_id":"s","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"atoms/digest/bin/digest make --transcript x.json"}}
+exit: 2
+stderr: Blocked digest: TOOL_FACTORY_BUDGET_USD is not a number of dollars at or above 0: nan
+
+== 6b NaN budget, non-model atom
+payload: {"session_id":"s","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"atoms/download/bin/download get --url x"}}
+exit: 0
+stderr: 
+
+== 6c empty budget
+payload: {"session_id":"s","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"atoms/digest/bin/digest make --transcript x.json"}}
+exit: 2
+stderr: Blocked digest: TOOL_FACTORY_BUDGET_USD is not a number of dollars at or above 0: 

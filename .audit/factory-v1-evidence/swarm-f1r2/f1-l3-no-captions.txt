@@ -1,0 +1,11 @@
+SHA: dc4041605c93cef0941457b3ca207152f609e473
+$ atoms/download/bin/download get https://www.youtube.com/watch?v=7VE8U3Z_av8 --audio --json
+exit=0
+{"source": "https://www.youtube.com/watch?v=7VE8U3Z_av8", "path": "/private/tmp/lanes/f1r2-3/home/download/files/Youtube-7VE8U3Z_av8-audio.m4a", "kind": "audio", "extractor": "Youtube", "id": "7VE8U3Z_av8", "title": "Poem “Sick” by Shel Silverstein - Read by Emilie, 5-Years-Old", "durationSec": 132, "bytes": 2135326, "cacheHit": false}
+--stderr
+
+$ atoms/captions/bin/captions get https://www.youtube.com/watch?v=7VE8U3Z_av8 --json
+exit=1
+{"error": {"code": "no_captions", "message": "No en captions for https://www.youtube.com/watch?v=7VE8U3Z_av8"}}
+--stderr
+131.982222

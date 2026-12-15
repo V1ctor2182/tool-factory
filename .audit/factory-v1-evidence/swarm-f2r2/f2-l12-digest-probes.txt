@@ -1,0 +1,88 @@
+== A first call then cache hit
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/atoms/digest/test/fixtures/factory.json --json
+{"source": "fixtures/factory.json", "transcriptPath": "/private/tmp/lanes/f2r2-12/atoms/digest/test/fixtures/factory.json", "model": "sonnet", "summary": "Atoms and tools.", "chapters": [{"start": 0, "title": "Intro"}], "keyPoints": ["Tools call atoms."], "costUsd": 0.013, "cacheHit": false}
+exit=0
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:58Z","ms":160,"ok":true,"cacheHit":false,"costUsd":0.013,"caller":null}
+stub calls:        1
+
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/atoms/digest/test/fixtures/factory.json --json
+{"source": "fixtures/factory.json", "transcriptPath": "/private/tmp/lanes/f2r2-12/atoms/digest/test/fixtures/factory.json", "model": "sonnet", "summary": "Atoms and tools.", "chapters": [{"start": 0, "title": "Intro"}], "keyPoints": ["Tools call atoms."], "costUsd": 0.0, "cacheHit": true}
+exit=0
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:58Z","ms":1,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":null}
+stub calls:        1
+
+== D budget: seed today's spend 3.0 on new transcript
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/home-a/new.json --json
+{"error": {"code": "budget_exceeded", "message": "Model spend today is $3.0030 of the $3.0000 budget. Set TOOL_FACTORY_BUDGET_USD to raise it."}}
+exit=1
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:58Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"budget_exceeded","caller":null}
+stub calls:        1
+
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/home-a/new.json --json
+{"error": {"code": "budget_exceeded", "message": "Model spend today is $3.0030 of the $3.0000 budget. Set TOOL_FACTORY_BUDGET_USD to raise it."}}
+exit=1
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:58Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"budget_exceeded","caller":null}
+stub calls:        1
+
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/home-a/new.json --json
+{"source": "fixtures/factory.json", "transcriptPath": "/private/tmp/lanes/f2r2-12/home-a/new.json", "model": "sonnet", "summary": "Atoms and tools.", "chapters": [{"start": 0, "title": "Intro"}], "keyPoints": ["Tools call atoms."], "costUsd": 0.013, "cacheHit": false}
+exit=0
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:58Z","ms":5,"ok":true,"cacheHit":false,"costUsd":0.013,"caller":null}
+stub calls:        2
+
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/home-a/b.json --json
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: nan"}}
+exit=1
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:58Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_args","caller":null}
+stub calls:        2
+
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/home-a/b.json --json
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: inf"}}
+exit=1
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:58Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_args","caller":null}
+stub calls:        2
+
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/home-a/b.json --json
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: -inf"}}
+exit=1
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:58Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_args","caller":null}
+stub calls:        2
+
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/home-a/b.json --json
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: -1"}}
+exit=1
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:58Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_args","caller":null}
+stub calls:        2
+
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/home-a/b.json --json
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: abc"}}
+exit=1
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:58Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_args","caller":null}
+stub calls:        2
+
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/home-a/b.json --json
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: "}}
+exit=1
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:58Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_args","caller":null}
+stub calls:        2
+
+== E failed call charges
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/home-a/f.json --json
+{"error": {"code": "model_error", "message": "claude exited 1: garbage"}}
+exit=1
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:58Z","ms":7,"ok":false,"cacheHit":false,"costUsd":0.25,"error":"model_error","caller":null}
+stub calls:        3
+
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/home-a/f.json --json
+{"error": {"code": "budget_exceeded", "message": "The call reached its $0.2500 cap."}}
+exit=1
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:58Z","ms":5,"ok":false,"cacheHit":false,"costUsd":0.26,"error":"budget_exceeded","caller":null}
+stub calls:        4
+
+== F negative reported cost
+$ /private/tmp/lanes/f2r2-12/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/home-a/f.json --json
+{"source": "fixtures/factory.json", "transcriptPath": "/private/tmp/lanes/f2r2-12/home-a/f.json", "model": "sonnet", "summary": "Atoms and tools.", "chapters": [{"start": 0, "title": "Intro"}], "keyPoints": ["Tools call atoms."], "costUsd": -5, "cacheHit": false}
+exit=0
+runs tail: {"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:59Z","ms":5,"ok":true,"cacheHit":false,"costUsd":-5,"caller":null}
+stub calls:        5
+

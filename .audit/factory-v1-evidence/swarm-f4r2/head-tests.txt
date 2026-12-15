@@ -1,0 +1,54 @@
+$ node --test --test-reporter=tap factory/test/*.test.mjs (head)
+ok 1 - doctor warns when a model is not in the Hugging Face cache
+ok 2 - doctor passes a model that is in the Hugging Face cache
+ok 3 - at the cap, a bare call is blocked
+ok 4 - at the cap, a double-quoted entry path is blocked
+ok 5 - at the cap, a single-quoted entry path is blocked
+ok 6 - at the cap, factory run is blocked
+ok 7 - under the cap, a model atom call passes
+ok 8 - a corrupt run log line blocks a model atom call and names the file and line
+ok 9 - the hook accepts the same caps as the kit
+ok 10 - a call to an act atom asks for confirmation, directly or through factory run
+ok 11 - the same call passes without a question while find-url is an observe atom
+ok 12 - initialize answers with the tools capability
+ok 13 - initialize answers an unknown protocol version with the newest one the server speaks
+ok 14 - tools/list has one tool per verb of every mcp manifest, with the input schema from the manifest
+ok 15 - tools/call runs the CLI and the run log names mcp as the caller
+ok 16 - tools/call with arguments outside the schema fails without running the CLI
+ok 17 - an unknown tool is a JSON-RPC error
+ok 18 - the repo as it stands passes every rule
+ok 19 - an atom that imports another atom fails atoms-import-only-kit
+ok 20 - an atom that runs a binary its manifest leaves out fails declare-binaries
+ok 21 - an observe atom that caches fails kind-decides-caching
+ok 22 - a tool that calls an atom outside its uses fails tools-call-only-uses
+ok 23 - an atom that runs a sibling CLI by path fails atoms-import-only-kit
+ok 24 - a free atom that imports the model adapter under an alias fails kind-decides-cost
+ok 25 - a dotted import through the atoms folder fails atoms-import-only-kit
+ok 26 - a dotted plain import through the atoms folder fails atoms-import-only-kit
+ok 27 - an import after a semicolon fails atoms-import-only-kit
+ok 28 - an import inside a one-line if fails atoms-import-only-kit
+ok 29 - an import in a nested prompts folder fails atoms-import-only-kit
+ok 30 - an import in a nested test folder fails atoms-import-only-kit
+ok 31 - a shell entry that runs a sibling CLI fails atoms-import-only-kit
+ok 32 - a tool that names an atom outside its uses in a constant fails tools-call-only-uses
+ok 33 - a run imported from subprocess fails declare-binaries
+ok 34 - subprocess under an alias fails declare-binaries
+ok 35 - a command list passed with a splat fails declare-binaries
+ok 36 - a command list passed as args= fails declare-binaries
+ok 37 - a shell entry that runs an undeclared binary fails declare-binaries
+ok 38 - a yt-dlp js_runtimes entry counts as running that runtime
+ok 39 - a Cache named only in a comment does not count as caching
+ok 40 - a free atom that runs the paid backend fails kind-decides-cost
+ok 41 - an invalid atom manifest reports only the schema error
+ok 42 - a skill tool with SKILL.md and a manifest only passes
+ok 43 - a skill tool with a CLI fails manifest-matches-schema
+ok 44 - a skill tool that holds a script fails tool-kind-shape
+ok 45 - a tool without SKILL.md fails tool-kind-shape
+ok 46 - a pipeline tool with no uses fails manifest-matches-schema
+# tests 46
+# pass 46
+# fail 0
+exit=0
+$ factory test --rules
+PASS rules
+exit=0

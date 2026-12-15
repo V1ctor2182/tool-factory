@@ -1,0 +1,21 @@
+$ hook: atoms/digest/bin/digest --json make x
+exit=0
+$ hook: uv run --script atoms/digest/src/digest.py make x
+exit=0
+$ hook: cd atoms/digest/bin && ./digest make x
+Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. To raise the cap, export TOOL_FACTORY_BUDGET_USD in the shell that starts Claude Code, or wait for the next UTC day.
+exit=2
+$ hook: node factory/bin/factory.mjs run digest make x
+Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. To raise the cap, export TOOL_FACTORY_BUDGET_USD in the shell that starts Claude Code, or wait for the next UTC day.
+exit=2
+$ hook: tools/youtube/run --no-digest x
+exit=0
+$ hook: echo digest make
+Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. To raise the cap, export TOOL_FACTORY_BUDGET_USD in the shell that starts Claude Code, or wait for the next UTC day.
+exit=2
+$ hook: git commit -m "digest make faster"
+Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. To raise the cap, export TOOL_FACTORY_BUDGET_USD in the shell that starts Claude Code, or wait for the next UTC day.
+exit=2
+--- registry load failure (frames manifest invalid JSON), digest at cap
+Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. To raise the cap, export TOOL_FACTORY_BUDGET_USD in the shell that starts Claude Code, or wait for the next UTC day.
+exit=2

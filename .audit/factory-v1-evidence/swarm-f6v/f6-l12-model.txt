@@ -1,0 +1,26 @@
+F6 lane 12, status model vs kinds table and plan. SHA a74ea3528afc5d49372075a86d5c05cc9efd7f24. Worktree /private/tmp/lanes/f6-12 (removed after), TOOL_FACTORY_HOME=/private/tmp/lanes/f6-12-home.
+Run at 2026-10-26T00:00Z UTC, so window = 2026-10-20..2026-10-26.
+
+Fixture (13 lines, generator /private/tmp/swarm-f6v/worker-12/mkfixture.mjs, raw in f6-l12-status-json.txt):
+ youtube tool x3 (T ok 20000ms costUsd null; T-1 failed 30000 null; T-2 cacheHit 10000 cost 0), digest caller youtube T 7000 $0.0085 and T cacheHit 40ms $0,
+ see caller youtube T-1 3000 $0.0025 and failed 500 $0.001, digest caller podcast T-6 00:00:00Z $0.004 (in) and T-7 23:59:59Z $1.0 (out), digest caller youtube T-8 $5 (out),
+ transcribe caller null T 1500, transcribe caller meeting-notes T-3 failed 2500, meeting-notes tool caller mcp T-3 failed 3000.
+ Links: youtube --into proj, youtube --bin, digest --global.
+
+Hand-computed vs observed (factory status --json, exit 0): ALL MATCH
+ youtube runs 3 failed 1 median 15000 (ok 20000,10000) spent 0.012 (0.0085+0+0.0025+0.001; $5 T-8 excluded) perDay 0/0x4 1/0 1/1 1/0 links into:proj, bin:path
+ podcast runs 0 spent 0.004 (T-6 midnight included, T-7 23:59:59 excluded)
+ meeting-notes runs 1 failed 1 median null spent 0; writing-style uses [] runs 0 spent 0 median null
+ digest runs 3 failed 0 median 5000 (7000,40,5000) spent 0.0125 usedBy youtube,podcast,meeting-notes
+ see runs 2 failed 1 median 3000 spent 0.0035; transcribe runs 2 failed 1 median 1500
+ usedBy: captions[youtube] download/find-url[youtube,podcast] frames/see[youtube] transcribe/digest[youtube,podcast,meeting-notes]
+ calls {runs 5, failed 2} (3 youtube tool lines, transcribe caller null, meeting-notes tool caller mcp)
+ budget {capUsd 3, spentTodayUsd 0.0085}; logLines 13; tools ordered youtube, podcast, meeting-notes, writing-style
+ No double count: tool lines carry null/0 costUsd; tool spend = own lines + atom lines with caller=tool (status.mjs:46,72); calls excludes tool-started atom lines (status.mjs:47).
+
+Corrupt line (f6-l12-corrupt.txt): one bad line 14 -> read() throws (runs.mjs:47), records=null, status.mjs:44 uses (records ?? []) so every row reports runs 0, spent $0.0000, calls 0/0 as if real. Budget says unknown, banner + exit 1, footer "Run log unreadable". DEFECT (honesty): row numbers should be unknown, not 0.
+
+Unit: node --test factory/test/status.test.mjs 6/6 pass (f6-l12-unit.txt).
+
+Media: 4 PNGs (home/dark/used-by 800w, phone 750w = 375@2x), mp4 h264 1280x960 49.9 s, 10 fps, scene changes every 5 s = 9 still screenshots (disclosed in trail). Owner's fixture log /private/tmp/f6-lanes/home/runs.jsonl (400 lines) recomputed with jq for 2026-10-19..25: youtube 46 runs, 5 failed, $0.3566; today $0.1312; calls 94; find-url 67; transcribe 57. All match the screenshots. Layout matches index.html at head (dashboard/status files identical between 045ebbd and head). Dark readable, phone has no overflow visible, frames red frame shows "ffmpeg is not on PATH" and youtube Warning "uses frames, which is red". writing-style card: "0 runs in 7 days, median no runs, $0.0000 spent, last run never, A skill-only tool. It calls no atoms." Sensible.
+Notes: video is a slideshow of stills, no interaction; tool card "spent" lacks "7 days" (index.html:168); cap 0 -> meter "over" with width 0 (index.html:223,236); median includes cache hits (by design, trail).

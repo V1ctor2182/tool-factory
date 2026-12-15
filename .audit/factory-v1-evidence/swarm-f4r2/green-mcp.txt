@@ -1,0 +1,9 @@
+✔ initialize answers with the tools capability (24.39ms)
+✔ initialize answers an unknown protocol version with the newest one the server speaks (0.924125ms)
+✔ tools/list has one tool per verb of every mcp manifest, with the input schema from the manifest (0.395583ms)
+✔ tools/call runs the CLI and the run log names mcp as the caller (370.342292ms)
+✔ tools/call with arguments outside the schema fails without running the CLI (0.3365ms)
+✔ an unknown tool is a JSON-RPC error (0.173709ms)
+✔ an act atom is left out of tools/list and tools/call refuses it (44.007375ms)
+ℹ pass 7
+ℹ fail 0

@@ -1,0 +1,5 @@
+$ HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 atoms/transcribe/bin/transcribe file atoms/transcribe/test/fixtures/hello.aiff --json (weights cached in ~/.cache/huggingface)
+exit=0 wall=2s
+{"source": "/private/tmp/lanes/f1r2-11/atoms/transcribe/test/fixtures/hello.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "Hello from the Tool Factory.", "segments": [{"start": 0.0, "end": 1.24, "text": "Hello from the Tool Factory."}], "cacheHit": false}
+
+stderr:

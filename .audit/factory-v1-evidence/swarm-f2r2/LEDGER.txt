@@ -1,0 +1,15 @@
+L9 PASS incl example.com invalid_source
+L10 PASS
+L5 PASS both forms
+L4 PASS cached 0.52s
+L2 PASS
+L8 PASS claim but runs.jsonl not captured -> respawned once
+L1 PASS
+L6 PASS required transcript enforced
+L7 PASS budget, ceiling, nan
+L8b PASS with runs.jsonl captured
+L0 PASS; note ceiling inf untested
+root probe: ceiling inf -> invalid_args, stub never called
+L3 PASS whisper path, segments clamped
+L12 ISSUES: negative total_cost_usd accepted (digest.py:96) -> loosens budget; notes: doc divergence (carry), needs.paid empty on tool (matches ARCH example, dismiss), run transcript --no-digest rejected (dismiss, not promised)
+L13 perf PASS cold 4.96 cached 0.39 cost 0.0054

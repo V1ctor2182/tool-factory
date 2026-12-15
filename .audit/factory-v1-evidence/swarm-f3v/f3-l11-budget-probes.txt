@@ -1,0 +1,110 @@
+### ok see mode=ok env=X=1
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/ok-see STUB_MODE=ok X=1 atoms/see/bin/see describe /private/tmp/swarm-f3v/worker-11/img/red.png --json
+{"model": "haiku", "images": [{"path": "/private/tmp/swarm-f3v/worker-11/img/red.png", "description": "A red square.", "text": ""}], "costUsd": 0.0123, "cacheHit": false}
+exit=0
+runs: {"ok":true,"costUsd":0.0123,"error":null}
+### ok digest mode=ok env=X=1
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/ok-digest STUB_MODE=ok X=1 atoms/digest/bin/digest make --transcript atoms/captions/test/expected/jNQXAC9IVRw.en.json --json
+{"source": "/private/tmp/lanes/f3-11/atoms/captions/test/expected/jNQXAC9IVRw.en.json", "transcriptPath": "/private/tmp/lanes/f3-11/atoms/captions/test/expected/jNQXAC9IVRw.en.json", "model": "sonnet", "summary": "A man at the zoo.", "chapters": [{"start": 0, "title": "Zoo"}], "keyPoints": ["Elephants."], "costUsd": 0.0123, "cacheHit": false}
+exit=0
+runs: {"ok":true,"costUsd":0.0123,"error":null}
+### missing see mode=missing env=X=1
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/missing-see STUB_MODE=missing X=1 atoms/see/bin/see describe /private/tmp/swarm-f3v/worker-11/img/red.png --json
+{"model": "haiku", "images": [{"path": "/private/tmp/swarm-f3v/worker-11/img/red.png", "description": "A red square.", "text": ""}], "costUsd": 0.25, "cacheHit": false}
+exit=0
+runs: {"ok":true,"costUsd":0.25,"error":null}
+### missing digest mode=missing env=X=1
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/missing-digest STUB_MODE=missing X=1 atoms/digest/bin/digest make --transcript atoms/captions/test/expected/jNQXAC9IVRw.en.json --json
+{"source": "/private/tmp/lanes/f3-11/atoms/captions/test/expected/jNQXAC9IVRw.en.json", "transcriptPath": "/private/tmp/lanes/f3-11/atoms/captions/test/expected/jNQXAC9IVRw.en.json", "model": "sonnet", "summary": "A man at the zoo.", "chapters": [{"start": 0, "title": "Zoo"}], "keyPoints": ["Elephants."], "costUsd": 0.25, "cacheHit": false}
+exit=0
+runs: {"ok":true,"costUsd":0.25,"error":null}
+### negative see mode=negative env=X=1
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/negative-see STUB_MODE=negative X=1 atoms/see/bin/see describe /private/tmp/swarm-f3v/worker-11/img/red.png --json
+{"model": "haiku", "images": [{"path": "/private/tmp/swarm-f3v/worker-11/img/red.png", "description": "A red square.", "text": ""}], "costUsd": 0.25, "cacheHit": false}
+exit=0
+runs: {"ok":true,"costUsd":0.25,"error":null}
+### negative digest mode=negative env=X=1
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/negative-digest STUB_MODE=negative X=1 atoms/digest/bin/digest make --transcript atoms/captions/test/expected/jNQXAC9IVRw.en.json --json
+{"source": "/private/tmp/lanes/f3-11/atoms/captions/test/expected/jNQXAC9IVRw.en.json", "transcriptPath": "/private/tmp/lanes/f3-11/atoms/captions/test/expected/jNQXAC9IVRw.en.json", "model": "sonnet", "summary": "A man at the zoo.", "chapters": [{"start": 0, "title": "Zoo"}], "keyPoints": ["Elephants."], "costUsd": 0.25, "cacheHit": false}
+exit=0
+runs: {"ok":true,"costUsd":0.25,"error":null}
+### nan see mode=nan env=X=1
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/nan-see STUB_MODE=nan X=1 atoms/see/bin/see describe /private/tmp/swarm-f3v/worker-11/img/red.png --json
+{"model": "haiku", "images": [{"path": "/private/tmp/swarm-f3v/worker-11/img/red.png", "description": "A red square.", "text": ""}], "costUsd": 0.25, "cacheHit": false}
+exit=0
+runs: {"ok":true,"costUsd":0.25,"error":null}
+### nan digest mode=nan env=X=1
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/nan-digest STUB_MODE=nan X=1 atoms/digest/bin/digest make --transcript atoms/captions/test/expected/jNQXAC9IVRw.en.json --json
+{"source": "/private/tmp/lanes/f3-11/atoms/captions/test/expected/jNQXAC9IVRw.en.json", "transcriptPath": "/private/tmp/lanes/f3-11/atoms/captions/test/expected/jNQXAC9IVRw.en.json", "model": "sonnet", "summary": "A man at the zoo.", "chapters": [{"start": 0, "title": "Zoo"}], "keyPoints": ["Elephants."], "costUsd": 0.25, "cacheHit": false}
+exit=0
+runs: {"ok":true,"costUsd":0.25,"error":null}
+### bool see mode=bool env=X=1
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/bool-see STUB_MODE=bool X=1 atoms/see/bin/see describe /private/tmp/swarm-f3v/worker-11/img/red.png --json
+{"model": "haiku", "images": [{"path": "/private/tmp/swarm-f3v/worker-11/img/red.png", "description": "A red square.", "text": ""}], "costUsd": true, "cacheHit": false}
+exit=0
+runs: {"ok":true,"costUsd":true,"error":null}
+### bool digest mode=bool env=X=1
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/bool-digest STUB_MODE=bool X=1 atoms/digest/bin/digest make --transcript atoms/captions/test/expected/jNQXAC9IVRw.en.json --json
+{"source": "/private/tmp/lanes/f3-11/atoms/captions/test/expected/jNQXAC9IVRw.en.json", "transcriptPath": "/private/tmp/lanes/f3-11/atoms/captions/test/expected/jNQXAC9IVRw.en.json", "model": "sonnet", "summary": "A man at the zoo.", "chapters": [{"start": 0, "title": "Zoo"}], "keyPoints": ["Elephants."], "costUsd": true, "cacheHit": false}
+exit=0
+runs: {"ok":true,"costUsd":true,"error":null}
+### zerocap see mode=ok env=TOOL_FACTORY_CALL_BUDGET_USD=0
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/zerocap-see STUB_MODE=ok TOOL_FACTORY_CALL_BUDGET_USD=0 atoms/see/bin/see describe /private/tmp/swarm-f3v/worker-11/img/red.png --json
+{"error": {"code": "budget_exceeded", "message": "The call cap rounds to $0.000000, and claude needs more than $0. Raise TOOL_FACTORY_CALL_BUDGET_USD or TOOL_FACTORY_BUDGET_USD."}}
+exit=1
+runs: {"ok":false,"costUsd":0.0,"error":"budget_exceeded"}
+### zerocap digest mode=ok env=TOOL_FACTORY_CALL_BUDGET_USD=0
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/zerocap-digest STUB_MODE=ok TOOL_FACTORY_CALL_BUDGET_USD=0 atoms/digest/bin/digest make --transcript atoms/captions/test/expected/jNQXAC9IVRw.en.json --json
+{"error": {"code": "budget_exceeded", "message": "The call cap rounds to $0.000000, and claude needs more than $0. Raise TOOL_FACTORY_CALL_BUDGET_USD or TOOL_FACTORY_BUDGET_USD."}}
+exit=1
+runs: {"ok":false,"costUsd":0.0,"error":"budget_exceeded"}
+### zerobudget see mode=ok env=TOOL_FACTORY_BUDGET_USD=0
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/zerobudget-see STUB_MODE=ok TOOL_FACTORY_BUDGET_USD=0 atoms/see/bin/see describe /private/tmp/swarm-f3v/worker-11/img/red.png --json
+{"error": {"code": "budget_exceeded", "message": "Model spend today is $0.0000 of the $0.0000 budget. Set TOOL_FACTORY_BUDGET_USD to raise it."}}
+exit=1
+runs: {"ok":false,"costUsd":0.0,"error":"budget_exceeded"}
+### zerobudget digest mode=ok env=TOOL_FACTORY_BUDGET_USD=0
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/zerobudget-digest STUB_MODE=ok TOOL_FACTORY_BUDGET_USD=0 atoms/digest/bin/digest make --transcript atoms/captions/test/expected/jNQXAC9IVRw.en.json --json
+{"error": {"code": "budget_exceeded", "message": "Model spend today is $0.0000 of the $0.0000 budget. Set TOOL_FACTORY_BUDGET_USD to raise it."}}
+exit=1
+runs: {"ok":false,"costUsd":0.0,"error":"budget_exceeded"}
+### infbudget see mode=ok env=TOOL_FACTORY_BUDGET_USD=inf
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/infbudget-see STUB_MODE=ok TOOL_FACTORY_BUDGET_USD=inf atoms/see/bin/see describe /private/tmp/swarm-f3v/worker-11/img/red.png --json
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: inf"}}
+exit=1
+runs: {"ok":false,"costUsd":0.0,"error":"invalid_args"}
+### infbudget digest mode=ok env=TOOL_FACTORY_BUDGET_USD=inf
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/infbudget-digest STUB_MODE=ok TOOL_FACTORY_BUDGET_USD=inf atoms/digest/bin/digest make --transcript atoms/captions/test/expected/jNQXAC9IVRw.en.json --json
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: inf"}}
+exit=1
+runs: {"ok":false,"costUsd":0.0,"error":"invalid_args"}
+### negceiling see mode=ok env=TOOL_FACTORY_CALL_BUDGET_USD=-0.1
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/negceiling-see STUB_MODE=ok TOOL_FACTORY_CALL_BUDGET_USD=-0.1 atoms/see/bin/see describe /private/tmp/swarm-f3v/worker-11/img/red.png --json
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_CALL_BUDGET_USD is not a finite number of dollars, 0 or more: -0.1"}}
+exit=1
+runs: {"ok":false,"costUsd":0.0,"error":"invalid_args"}
+### negceiling digest mode=ok env=TOOL_FACTORY_CALL_BUDGET_USD=-0.1
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/negceiling-digest STUB_MODE=ok TOOL_FACTORY_CALL_BUDGET_USD=-0.1 atoms/digest/bin/digest make --transcript atoms/captions/test/expected/jNQXAC9IVRw.en.json --json
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_CALL_BUDGET_USD is not a finite number of dollars, 0 or more: -0.1"}}
+exit=1
+runs: {"ok":false,"costUsd":0.0,"error":"invalid_args"}
+### tinycap see mode=ok env=TOOL_FACTORY_CALL_BUDGET_USD=0.0000001
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/tinycap-see STUB_MODE=ok TOOL_FACTORY_CALL_BUDGET_USD=0.0000001 atoms/see/bin/see describe /private/tmp/swarm-f3v/worker-11/img/red.png --json
+{"error": {"code": "budget_exceeded", "message": "The call cap rounds to $0.000000, and claude needs more than $0. Raise TOOL_FACTORY_CALL_BUDGET_USD or TOOL_FACTORY_BUDGET_USD."}}
+exit=1
+runs: {"ok":false,"costUsd":0.0,"error":"budget_exceeded"}
+### tinycap digest mode=ok env=TOOL_FACTORY_CALL_BUDGET_USD=0.0000001
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/tinycap-digest STUB_MODE=ok TOOL_FACTORY_CALL_BUDGET_USD=0.0000001 atoms/digest/bin/digest make --transcript atoms/captions/test/expected/jNQXAC9IVRw.en.json --json
+{"error": {"code": "budget_exceeded", "message": "The call cap rounds to $0.000000, and claude needs more than $0. Raise TOOL_FACTORY_CALL_BUDGET_USD or TOOL_FACTORY_BUDGET_USD."}}
+exit=1
+runs: {"ok":false,"costUsd":0.0,"error":"budget_exceeded"}
+### ceiling see mode=ok env=TOOL_FACTORY_CALL_BUDGET_USD=0.05
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/ceiling-see STUB_MODE=ok TOOL_FACTORY_CALL_BUDGET_USD=0.05 atoms/see/bin/see describe /private/tmp/swarm-f3v/worker-11/img/red.png --json
+{"model": "haiku", "images": [{"path": "/private/tmp/swarm-f3v/worker-11/img/red.png", "description": "A red square.", "text": ""}], "costUsd": 0.0123, "cacheHit": false}
+exit=0
+runs: {"ok":true,"costUsd":0.0123,"error":null}
+### ceiling digest mode=ok env=TOOL_FACTORY_CALL_BUDGET_USD=0.05
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f3-11/home/ceiling-digest STUB_MODE=ok TOOL_FACTORY_CALL_BUDGET_USD=0.05 atoms/digest/bin/digest make --transcript atoms/captions/test/expected/jNQXAC9IVRw.en.json --json
+{"source": "/private/tmp/lanes/f3-11/atoms/captions/test/expected/jNQXAC9IVRw.en.json", "transcriptPath": "/private/tmp/lanes/f3-11/atoms/captions/test/expected/jNQXAC9IVRw.en.json", "model": "sonnet", "summary": "A man at the zoo.", "chapters": [{"start": 0, "title": "Zoo"}], "keyPoints": ["Elephants."], "costUsd": 0.0123, "cacheHit": false}
+exit=0
+runs: {"ok":true,"costUsd":0.0123,"error":null}

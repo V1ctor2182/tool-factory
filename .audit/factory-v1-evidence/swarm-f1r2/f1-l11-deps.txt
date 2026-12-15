@@ -1,0 +1,34 @@
+Lane 11, dependency rules. Head dc4041605c93cef0941457b3ca207152f609e473, trunk 536764b. Worktree /private/tmp/lanes/f1r2-11, TOOL_FACTORY_HOME=/private/tmp/lanes/f1r2-11/home.
+VERDICT: PASS (no rule violation). Non-blocking notes N1-N5 at the end.
+
+Captures: tests.txt (3 atom test.sh PASS, kit pytest 4 passed), cachedir.txt, errors.txt, offline-cached-weights.txt (all in this folder).
+
+RULE CHECKS
+- Atom imports: captions.py:11-17, download.py:10-15 import only stdlib, yt_dlp, factory_kit. transcribe.py:9-11,15-16,31-32,43-44 import factory_kit, av, numpy, huggingface_hub, pywhispercpp/_pywhispercpp. No atom imports another atom. PASS.
+- Kit imports: cache.py:1-7, cli.py:1-11, hash.py:1-2, paths.py:1-2, runs.py:1-3 stdlib plus intra-kit only. kit/py/pyproject.toml:6 dependencies = []. No yt-dlp left in the kit. No domain logic. PASS.
+- Rule 7: cli, cache used by all 3 atoms; paths used directly by captions.py:95 and download.py:77,79; hash used by captions.py:119 and transcribe.py:78 (two users now); runs used by kit cli.py:88 (all atoms transitively, and plan F1 file list names it). PASS.
+- needs: captions/manifest.json:38 and download/manifest.json:26 "bin": ["node>=22"]; transcribe/manifest.json:44 "models": [ggml-large-v3-turbo-q5_0]; no secrets, no paid backends exist. PyAV replaces ffmpeg (transcribe), single-file formats avoid ffmpeg (download.py:17-18). PASS.
+- Data home: yt-dlp cachedir set at captions.py:95 and download.py:77. Live run with XDG_CACHE_HOME=/private/tmp/lanes/f1r2-11/xdg left xdg empty; all output under home (cachedir.txt). download paths home/temp at download.py:79. HF weights in ~/.cache/huggingface and uv in ~/.cache/uv are sanctioned by ARCHITECTURE.md "Where everything is stored". pywhispercpp MODELS_DIR is never created (weights passed as a path). PASS.
+- CLI contract: errors.txt, 15 cases. Every --json case prints one line {"error":{"code","message"}} on stdout, exit 1; logs (yt-dlp warnings, HF retries) only on stderr. Without --json stdout is empty and stderr holds "<atom>: <code>: <message>" (cli.py:90-95). Success: one JSON line, exit 0 (cachedir.txt). PASS.
+- File boundary: git diff --name-status shows only atoms/{captions,download,transcribe}, kit/py, contracts, docs/decisions, research->docs/research (R100 x3), docs/plans/factory-v1-trail.tsv, README.md (link fixes only, lines 9-15). No remaining stale research/ link (ARCHITECTURE.md:92 is the docs/ tree). PASS.
+
+ROUND 1 FIX ITEMS
+1 kit yt-dlp removed: pyproject.toml:6 deps []; no ytdlp.py; each atom owns _offline_key/_atom_error (captions.py:20-46, download.py:21-47). FIXED.
+2 cachedir: captions.py:95, download.py:77; xdg empty after live run. FIXED.
+3 node: manifests "node>=22"; captions/SKILL.md:18, download/SKILL.md:17. FIXED.
+4 weights declared transcribe/manifest.json:44; _audio before _weights transcribe.py:46-47; README.md with HF_HOME empty + dead proxy gives invalid_source and no HF dir (errors.txt; test.sh:43-45). FIXED.
+5 numpy declared transcribe.py:3. FIXED.
+6 error codes: transcribe/SKILL.md:22-27 lists invalid_source, invalid_args, network_error, internal = every code in transcribe.py and cli.py. captions SKILL.md:22-29, download SKILL.md:21-27 match code too. FIXED.
+7 srt --json: transcribe.py:94-100 adds srt; contracts/transcript.schema.json:26 optional srt; test.sh:27-30 compares to expected/hello.srt; test PASS. FIXED.
+8 literal record: download/test/test.sh:32-34. FIXED.
+9 size check: download.py:50-52,66; test.sh:44-47 truncation forces re-download. FIXED.
+10 parse cached by hash: captions.py:119-128; test.sh:25-27. FIXED.
+11 language keys: transcribe/test/test.sh:34-38. FIXED.
+12 decision file: score.py committed with settings named (0001-whisper-backend.md:43); 30.5 at :48; say non-stability at :25; faster_whisper_small.py + bench.sh run faster-whisper themselves (:64); no 481fa3d, 264.8, 14.7/16.1/21.3, "three cold" claims remain; _ctx risk at :58. FIXED, see N4.
+
+NOTES (non-blocking)
+N1 ARCHITECTURE.md:168 still documents needs as bin, secrets, paid. transcribe/manifest.json:44 adds a models key and both yt-dlp manifests use a version string "node>=22" in bin. Round 1 accepted this pending F4's schema; ARCHITECTURE is not updated, so the documented manifest shape and the real one differ until F4.
+N2 needs.models lists only the default weights. --model small or any other name downloads undeclared weights (transcribe.py:35).
+N3 Test scripts need jq, say, python3, uvx check-jsonschema (download/test/test.sh:16-17,29; all test.sh). None is in needs. Rule 5 is about the atom runtime, so this is a note only.
+N4 0001-whisper-backend.md:53 "Two cold runs on the same 608-second fixture file gave the same transcript" and :47 "261.6 seconds of user CPU" have no raw capture in the repo. :47 is reproducible via bench.sh (times.tsv user_s); :53 is not scripted.
+N5 kit runs.py is not in the ARCHITECTURE.md kit module table (:124-133). The plan's F1 file list names it.

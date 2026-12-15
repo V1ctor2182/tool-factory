@@ -1,0 +1,40 @@
+F4 round 2, lane 11 (dependency rules). SHA ff9427252c2a410ec64d968f8b45f78933ff5ad9. Verdict ISSUES.
+
+Captures (all in /private/tmp/swarm-f4r2/worker-11/):
+  harness.py + bypass-raw.txt      round-1 harness, paths adapted, plus 27 added cases (items 1-6 forms)
+  planted-fail-before.txt          head rules.test.mjs run against e0a9016 rules.mjs: tests 8-24 (items 1-6) all "not ok"
+  head-tests.txt                   head: node --test factory/test/*.test.mjs 46/46 pass; factory test --rules -> PASS rules, exit 0
+  newforms.py + newforms-raw.txt   new honest-author forms and false-positive probes
+  hook-probe.txt, hook-typed-cost.txt, cap-parity.txt, spend-parity.txt   hook vs kit
+  links.txt                        link/unlink with FACTORY_BIN_DIR, FACTORY_SKILLS_DIR, --into
+
+Fix items 1-6: all fixed, each has a planted test that fails on e0a9016 rules and passes at head.
+Hook items 11-14: fixed, planted in factory/test/guard.test.mjs:40-89 (quoted paths, corrupt line, shared cap table with kit, export message).
+Limits paragraph: factory/lib/rules.mjs:1-3 names importlib, getattr, runtime/list names, os.exec*/os.spawn*, constant binary names, Cache rebinding. PR body line 15 repeats it. factory test --help does not exist (unknown option), PR body suffices per decision.
+
+Round-1 harness classification:
+  fixed: C1 C2 C6 C6b C7 T1 B1b B1c B1f B1g B1h K3 P1 (+ C4, B1j detected)
+  controls detected: C0 T0 T2c B0 B1a K0 K3c
+  out of scope by decision (still undetected, named in limits): C3 C5 T2 B1d B1e B1i K1 K2 P2
+  still open in scope: none
+Added cases: C8 C9 (lane 4 dotted), C10 indented, C11 deep test dir, C12 try-import, C13 shell entry, B2 js_runtimes, B3-B11, K4 K5 K7, P3 P4 P5, T3 T4, M6 (item 6): all detected.
+
+DEFECTS
+D1 (false positive, new shell rule): rules.mjs:19 SHELL_COMMAND + :20 POSIX. Any if/then/fi, case/esac, for/do/done, elif in an atom bin/ shell entry fails declare-binaries ("frames runs fi/then/do/done/case/esac/for/if/elif"). newforms-raw.txt FP-shell-*. `then`/`do` at end of line are captured because the lookahead accepts $.
+D2 (false positive, T1 fix): rules.mjs:107 tool `named` = any quoted string equal to an atom name. A tool that reads r.get("captions") or holds MODES = ["fast", "see"] fails tools-call-only-uses. Atom side, rules.mjs:107 `\w\(\s*"name"`: payload.get("frames") in see.py fails atoms-import-only-kit ("atom see calls atom frames"). newforms-raw.txt FP-tool-*, FP-atom-dict-key-other-name.
+D3 (honest bypasses still open): tuple commands subprocess.run(("ffprobe","-v")) and cmd = ("ffprobe",...) (rules.mjs:13 COMMAND_LIST needs '[', :95 needs '[' or quote); subprocess.run(shlex.split("ffprobe -v")); shell env prefix `LC_ALL=C jq .` (SHELL_COMMAND does not skip VAR=val). None is in the dismissed list. newforms-raw.txt N-tuple-*, N-shlex-split, N-shell-env-prefix.
+D4 (hook/kit parity, fail open): a run-log line with costUsd as a JSON string. runs.mjs:45 spend() concatenates ("12"), guard.mjs:28 compares true, guard.mjs:30 spent.toFixed throws outside the try, node exits 1, which Claude Code treats as non-blocking. Kit throws TypeError (fails closed). hook-typed-cost.txt. Also a non-object JSON line (`5`) is skipped by the hook and crashes the kit (spend-parity.txt case 3). Kit still guards spend, so impact is parity only.
+D5 (file boundary): factory/test/guard.test.mjs:78 runs `uv run --project kit/py`, which writes kit/py/uv.lock into the checkout; no .gitignore, so `git status` shows ?? kit/py/uv.lock after `factory test`. Reproduced after deleting it.
+D6 (minor): rules.mjs:24-30 files() follows symlinks via statSync; a dir symlink loop crashes `factory test --rules` with a raw ELOOP stack (exit 1, fails closed).
+D7 (minor, item-6 spirit): an invalid kind on atoms/see also yields "/ must not have model" (bypass-raw.txt M6), a derived second error.
+D8 (minor): hook over-matches: `echo digest make` and `git commit -m "digest make faster"` are blocked at the cap (hook-probe.txt). Fail-safe direction.
+
+Not defects / checks passed:
+  zero-dependency: factory imports only node: builtins and relative files; no package.json.
+  MCP: mcp.mjs:33 inputSchema is verb.input straight from the manifest; mcp.test.mjs checks every mcp-adapter manifest.
+  links: FACTORY_SKILLS_DIR, FACTORY_BIN_DIR, --into honored; ledger under TOOL_FACTORY_HOME; nothing in ~/.local/bin or ~/.claude/skills (links.txt).
+  cap grammar: 27 extra inputs agree except Unicode digit U+0663 (kit accepts), which no person types. Default, empty, hex, inf, nan agree.
+  hook passes the youtube pipeline at the cap by design; kit refuses the paid atom.
+  Diff touches only .claude/settings.json, contracts/, docs/plans/, factory/. Runtime writes go to home().
+  Note: guard is Bash-matcher only, so a model or act atom reached through `factory mcp` is not seen by the hook (kit still enforces budget; act confirmation would rely on Claude Code's MCP permission prompt).
+  Not run: atom test.sh for digest and see (paid), not needed for this lane.

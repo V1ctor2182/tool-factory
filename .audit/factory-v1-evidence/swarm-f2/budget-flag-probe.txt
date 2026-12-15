@@ -1,0 +1,2 @@
+$ echo x | claude -p --safe-mode --model haiku --output-format json --system-prompt "Say hi." --tools "" --no-session-persistence --max-budget-usd 0.0000001
+{"subtype":"error_max_budget_usd","is_error":true,"total_cost_usd":0.0001955,"errors":["Reached maximum budget ($1e-7)"]}

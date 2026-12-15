@@ -1,0 +1,4 @@
+total 8
+drwxr-xr-x@   3 victor  wheel    96 Oct 25 19:59 .
+drwxr-xr-x@ 152 victor  wheel  4864 Oct 25 19:59 ..
+-rw-r--r--@   1 victor  wheel   167 Oct 25 19:59 runs.jsonl

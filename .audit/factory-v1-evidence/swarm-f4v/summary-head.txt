@@ -1,0 +1,8 @@
+head atoms-captions exit=0
+head atoms-digest exit=0
+head atoms-download exit=0
+head atoms-find-url exit=0
+head atoms-frames exit=0
+head atoms-see exit=0
+head atoms-transcribe exit=0
+head tools-youtube exit=0

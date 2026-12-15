@@ -1,0 +1,707 @@
+✔ the repo as it stands passes every rule (46.271167ms)
+✔ an atom that imports another atom fails atoms-import-only-kit (45.661958ms)
+✔ an atom that runs a binary its manifest leaves out fails declare-binaries (45.765291ms)
+✔ an observe atom that caches fails kind-decides-caching (45.358459ms)
+✔ a tool that calls an atom outside its uses fails tools-call-only-uses (45.190833ms)
+✔ an atom that runs a sibling CLI by path fails atoms-import-only-kit (44.045875ms)
+✔ a free atom that imports the model adapter under an alias fails kind-decides-cost (45.697791ms)
+✔ a dotted import through the atoms folder fails atoms-import-only-kit (44.853458ms)
+✔ a dotted plain import through the atoms folder fails atoms-import-only-kit (50.436833ms)
+✔ an import after a semicolon fails atoms-import-only-kit (69.817041ms)
+✔ an import inside a one-line if fails atoms-import-only-kit (56.054083ms)
+✔ an import in a nested prompts folder fails atoms-import-only-kit (46.116791ms)
+✔ an import in a nested test folder fails atoms-import-only-kit (45.833875ms)
+✔ a shell entry that runs a sibling CLI fails atoms-import-only-kit (44.216125ms)
+✔ a tool that names an atom outside its uses in a constant fails tools-call-only-uses (43.797459ms)
+✔ a run imported from subprocess fails declare-binaries (44.68325ms)
+✔ subprocess under an alias fails declare-binaries (42.825167ms)
+✔ a command list passed with a splat fails declare-binaries (45.034458ms)
+✔ a command list passed as args= fails declare-binaries (44.202667ms)
+✔ a shell entry that runs an undeclared binary fails declare-binaries (45.696375ms)
+✔ a yt-dlp js_runtimes entry counts as running that runtime (44.295125ms)
+✔ a Cache named only in a comment does not count as caching (43.078875ms)
+✔ a free atom that runs the paid backend fails kind-decides-cost (46.449541ms)
+✔ an invalid atom manifest reports only the schema error (43.471542ms)
+✖ a skill tool with SKILL.md and a manifest only passes (44.242958ms)
+✔ a skill tool with a CLI fails manifest-matches-schema (46.037958ms)
+✖ a skill tool that holds a script fails tool-kind-shape (49.155625ms)
+✔ a tool without SKILL.md fails tool-kind-shape (44.649917ms)
+✔ a pipeline tool with no uses fails manifest-matches-schema (43.251917ms)
+✖ a shell entry that uses if, then, and fi passes declare-binaries (42.734333ms)
+✖ a shell entry that uses elif and else passes declare-binaries (44.591792ms)
+✖ a shell entry that uses case and esac passes declare-binaries (50.146958ms)
+✖ a shell entry that uses for, do, and done passes declare-binaries (45.278875ms)
+✖ a shell entry that uses while and until passes declare-binaries (48.500125ms)
+✔ an atom name used as a dict key is data and passes (47.084ms)
+✖ an atom name used as a get call is data and passes (46.672834ms)
+✔ an atom name used as a subscript is data and passes (48.220917ms)
+✖ an atom name used as a tool dict key is data and passes (46.739208ms)
+✖ a tuple command fails declare-binaries (47.921208ms)
+✖ a tuple command variable fails declare-binaries (47.310292ms)
+✖ a shlex.split command fails declare-binaries (45.221959ms)
+✖ a shell command behind an env prefix fails declare-binaries (45.978791ms)
+✖ a skill tool that holds a file that is not Markdown fails tool-kind-shape, executable or not (46.698834ms)
+✖ a skill tool with Markdown references passes (48.1525ms)
+✖ a skill tool with an adapter other than skill fails manifest-matches-schema (48.521291ms)
+✖ a skill tool with a contract fails manifest-matches-schema (68.579875ms)
+✖ a directory symlink loop does not crash the scan (43.115375ms)
+✖ an atom kinded pipeline reports only the kind error (44.489792ms)
+✖ an atom kinded skill reports only the kind error (44.093ms)
+✖ a tool kinded model reports only the kind error (44.358292ms)
+✖ a model atom with an unknown kind reports only the kind error (43.916916ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 29
+ℹ fail 22
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2767.394292
+
+✖ failing tests:
+
+test at factory/test/rules.test.mjs:190:1
+✖ a skill tool with SKILL.md and a manifest only passes (44.242958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 1,
+  -   code: 0,
+      lines: [
+  +     'FAIL rule manifest-matches-schema: tools/style/manifest.json: / lacks contract'
+  -     'PASS rules'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:193:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: tools/style/manifest.json: / lacks contract' ] },
+    expected: { code: 0, lines: [ 'PASS rules' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:212:1
+✖ a skill tool that holds a script fails tool-kind-shape (49.155625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      code: 1,
+      lines: [
+  +     'FAIL rule manifest-matches-schema: tools/style/manifest.json: / lacks contract'
+  -     'FAIL rule tool-kind-shape: tools/style/run: style is a skill tool, which holds only manifest.json, SKILL.md, and Markdown.'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:215:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: tools/style/manifest.json: / lacks contract' ] },
+    expected: { code: 1, lines: [ 'FAIL rule tool-kind-shape: tools/style/run: style is a skill tool, which holds only manifest.json, SKILL.md, and Markdown.' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:239:3
+✖ a shell entry that uses if, then, and fi passes declare-binaries (42.734333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 1,
+  -   code: 0,
+      lines: [
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs if, which needs.bin in atoms/frames/manifest.json does not declare.',
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs then, which needs.bin in atoms/frames/manifest.json does not declare.',
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs fi, which needs.bin in atoms/frames/manifest.json does not declare.'
+  -     'PASS rules'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:242:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs if, which needs.bin in atoms/frames/manifest.json does not declare.', 'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs then, which needs.bin in atoms/frames/manifest.json does not declare.', 'FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs fi, which needs.bin in atoms/frames/manifest.json does not declare.' ] },
+    expected: { code: 0, lines: [ 'PASS rules' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:239:3
+✖ a shell entry that uses elif and else passes declare-binaries (44.591792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 1,
+  -   code: 0,
+      lines: [
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs if, which needs.bin in atoms/frames/manifest.json does not declare.',
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs then, which needs.bin in atoms/frames/manifest.json does not declare.',
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:4: frames runs elif, which needs.bin in atoms/frames/manifest.json does not declare.',
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:4: frames runs then, which needs.bin in atoms/frames/manifest.json does not declare.',
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs else, which needs.bin in atoms/frames/manifest.json does not declare.',
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:6: frames runs fi, which needs.bin in atoms/frames/manifest.json does not declare.'
+  -     'PASS rules'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:242:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs if, which needs.bin in atoms/frames/manifest.json does not declare.', 'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs then, which needs.bin in atoms/frames/manifest.json does not declare.', 'FAIL rule declare-binaries: atoms/frames/bin/frames:4: frames runs elif, which needs.bin in atoms/frames/manifest.json does not declare.', 'FAIL rule declare-binaries: atoms/frames/bin/frames:4: frames runs then, which needs.bin in atoms/frames/manifest.json does not declare.', 'FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs else, which needs.bin in atoms/frames/manifest.json does not declare.', 'FAIL rule declare-binaries: atoms/frames/bin/frames:6: frames runs fi, which needs.bin in atoms/frames/manifest.json does not declare.' ] },
+    expected: { code: 0, lines: [ 'PASS rules' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:239:3
+✖ a shell entry that uses case and esac passes declare-binaries (50.146958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 1,
+  -   code: 0,
+      lines: [
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs case, which needs.bin in atoms/frames/manifest.json does not declare.',
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs esac, which needs.bin in atoms/frames/manifest.json does not declare.'
+  -     'PASS rules'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:242:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs case, which needs.bin in atoms/frames/manifest.json does not declare.', 'FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs esac, which needs.bin in atoms/frames/manifest.json does not declare.' ] },
+    expected: { code: 0, lines: [ 'PASS rules' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:239:3
+✖ a shell entry that uses for, do, and done passes declare-binaries (45.278875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 1,
+  -   code: 0,
+      lines: [
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs for, which needs.bin in atoms/frames/manifest.json does not declare.',
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs do, which needs.bin in atoms/frames/manifest.json does not declare.',
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs done, which needs.bin in atoms/frames/manifest.json does not declare.'
+  -     'PASS rules'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:242:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs for, which needs.bin in atoms/frames/manifest.json does not declare.', 'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs do, which needs.bin in atoms/frames/manifest.json does not declare.', 'FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs done, which needs.bin in atoms/frames/manifest.json does not declare.' ] },
+    expected: { code: 0, lines: [ 'PASS rules' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:239:3
+✖ a shell entry that uses while and until passes declare-binaries (48.500125ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 1,
+  -   code: 0,
+      lines: [
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs break, which needs.bin in atoms/frames/manifest.json does not declare.',
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs done, which needs.bin in atoms/frames/manifest.json does not declare.',
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:4: frames runs continue, which needs.bin in atoms/frames/manifest.json does not declare.',
+  +     'FAIL rule declare-binaries: atoms/frames/bin/frames:4: frames runs done, which needs.bin in atoms/frames/manifest.json does not declare.'
+  -     'PASS rules'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:242:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs break, which needs.bin in atoms/frames/manifest.json does not declare.', 'FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs done, which needs.bin in atoms/frames/manifest.json does not declare.', 'FAIL rule declare-binaries: atoms/frames/bin/frames:4: frames runs continue, which needs.bin in atoms/frames/manifest.json does not declare.', 'FAIL rule declare-binaries: atoms/frames/bin/frames:4: frames runs done, which needs.bin in atoms/frames/manifest.json does not declare.' ] },
+    expected: { code: 0, lines: [ 'PASS rules' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:253:3
+✖ an atom name used as a get call is data and passes (46.672834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 1,
+  -   code: 0,
+      lines: [
+  +     'FAIL rule atoms-import-only-kit: atoms/see/src/see.py:79: atom see calls atom frames. Atoms import the kit, never each other.'
+  -     'PASS rules'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:258:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule atoms-import-only-kit: atoms/see/src/see.py:79: atom see calls atom frames. Atoms import the kit, never each other.' ] },
+    expected: { code: 0, lines: [ 'PASS rules' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:253:3
+✖ an atom name used as a tool dict key is data and passes (46.739208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 1,
+  -   code: 0,
+      lines: [
+  +     'FAIL rule tools-call-only-uses: tools/youtube/run:246: tool youtube calls atom transcribe, which its uses does not list.'
+  -     'PASS rules'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:258:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule tools-call-only-uses: tools/youtube/run:246: tool youtube calls atom transcribe, which its uses does not list.' ] },
+    expected: { code: 0, lines: [ 'PASS rules' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:268:3
+✖ a tuple command fails declare-binaries (47.921208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 0,
+  -   code: 1,
+      lines: [
+  +     'PASS rules'
+  -     'FAIL rule declare-binaries: atoms/frames/src/frames.py:73: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:271:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 0, lines: [ 'PASS rules' ] },
+    expected: { code: 1, lines: [ 'FAIL rule declare-binaries: atoms/frames/src/frames.py:73: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:268:3
+✖ a tuple command variable fails declare-binaries (47.310292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 0,
+  -   code: 1,
+      lines: [
+  +     'PASS rules'
+  -     'FAIL rule declare-binaries: atoms/frames/src/frames.py:73: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:271:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 0, lines: [ 'PASS rules' ] },
+    expected: { code: 1, lines: [ 'FAIL rule declare-binaries: atoms/frames/src/frames.py:73: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:268:3
+✖ a shlex.split command fails declare-binaries (45.221959ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 0,
+  -   code: 1,
+      lines: [
+  +     'PASS rules'
+  -     'FAIL rule declare-binaries: atoms/frames/src/frames.py:74: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:271:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 0, lines: [ 'PASS rules' ] },
+    expected: { code: 1, lines: [ 'FAIL rule declare-binaries: atoms/frames/src/frames.py:74: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:275:1
+✖ a shell command behind an env prefix fails declare-binaries (45.978791ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 0,
+  -   code: 1,
+      lines: [
+  +     'PASS rules'
+  -     'FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs jq, which needs.bin in atoms/frames/manifest.json does not declare.'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:278:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 0, lines: [ 'PASS rules' ] },
+    expected: { code: 1, lines: [ 'FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs jq, which needs.bin in atoms/frames/manifest.json does not declare.' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:281:1
+✖ a skill tool that holds a file that is not Markdown fails tool-kind-shape, executable or not (46.698834ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      code: 1,
+      lines: [
+  +     'FAIL rule manifest-matches-schema: tools/style/manifest.json: / lacks contract'
+  -     'FAIL rule tool-kind-shape: tools/style/helper.py: style is a skill tool, which holds only manifest.json, SKILL.md, and Markdown.'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:284:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: tools/style/manifest.json: / lacks contract' ] },
+    expected: { code: 1, lines: [ 'FAIL rule tool-kind-shape: tools/style/helper.py: style is a skill tool, which holds only manifest.json, SKILL.md, and Markdown.' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:287:1
+✖ a skill tool with Markdown references passes (48.1525ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 1,
+  -   code: 0,
+      lines: [
+  +     'FAIL rule manifest-matches-schema: tools/style/manifest.json: / lacks contract'
+  -     'PASS rules'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:290:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: tools/style/manifest.json: / lacks contract' ] },
+    expected: { code: 0, lines: [ 'PASS rules' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:293:1
+✖ a skill tool with an adapter other than skill fails manifest-matches-schema (48.521291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      code: 1,
+      lines: [
+  +     'FAIL rule manifest-matches-schema: tools/style/manifest.json: / lacks contract'
+  -     'FAIL rule manifest-matches-schema: tools/style/manifest.json: /adapters/1 is not "skill"'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:297:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: tools/style/manifest.json: / lacks contract' ] },
+    expected: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: tools/style/manifest.json: /adapters/1 is not "skill"' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:300:1
+✖ a skill tool with a contract fails manifest-matches-schema (68.579875ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 0,
+  -   code: 1,
+      lines: [
+  +     'PASS rules'
+  -     'FAIL rule manifest-matches-schema: tools/style/manifest.json: / must not have contract'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:304:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 0, lines: [ 'PASS rules' ] },
+    expected: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: tools/style/manifest.json: / must not have contract' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:307:1
+✖ a directory symlink loop does not crash the scan (43.115375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 1,
+  -   code: 0,
+      lines: [
+  +     ''
+  -     'PASS rules'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:310:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ '' ] },
+    expected: { code: 0, lines: [ 'PASS rules' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:320:3
+✖ an atom kinded pipeline reports only the kind error (44.489792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      code: 1,
+      lines: [
+  +     'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: / lacks uses',
+        'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: /kind pipeline is not a kind of atom'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:323:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: / lacks uses', 'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: /kind pipeline is not a kind of atom' ] },
+    expected: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: /kind pipeline is not a kind of atom' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:320:3
+✖ an atom kinded skill reports only the kind error (44.093ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      code: 1,
+      lines: [
+  +     'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: / must not have runtime',
+  +     'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: / must not have entry',
+  +     'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: / must not have verbs',
+        'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: /kind skill is not a kind of atom'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:323:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: / must not have runtime', 'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: / must not have entry', 'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: / must not have verbs', 'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: /kind skill is not a kind of atom' ] },
+    expected: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: atoms/frames/manifest.json: /kind skill is not a kind of atom' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:320:3
+✖ a tool kinded model reports only the kind error (44.358292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      code: 1,
+      lines: [
+  +     'FAIL rule manifest-matches-schema: tools/youtube/manifest.json: / lacks model',
+        'FAIL rule manifest-matches-schema: tools/youtube/manifest.json: /kind model is not a kind of tool'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:323:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: tools/youtube/manifest.json: / lacks model', 'FAIL rule manifest-matches-schema: tools/youtube/manifest.json: /kind model is not a kind of tool' ] },
+    expected: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: tools/youtube/manifest.json: /kind model is not a kind of tool' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at factory/test/rules.test.mjs:320:3
+✖ a model atom with an unknown kind reports only the kind error (43.916916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      code: 1,
+      lines: [
+        'FAIL rule manifest-matches-schema: atoms/see/manifest.json: /kind is not one of pipeline, skill, transform, model, observe, act',
+  +     'FAIL rule manifest-matches-schema: atoms/see/manifest.json: / must not have model'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/rules.test.mjs:323:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: atoms/see/manifest.json: /kind is not one of pipeline, skill, transform, model, observe, act', 'FAIL rule manifest-matches-schema: atoms/see/manifest.json: / must not have model' ] },
+    expected: { code: 1, lines: [ 'FAIL rule manifest-matches-schema: atoms/see/manifest.json: /kind is not one of pipeline, skill, transform, model, observe, act' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

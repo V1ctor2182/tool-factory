@@ -1,0 +1,12 @@
+## captions
+PASS captions
+exit=0
+## download
+PASS download
+exit=0
+## transcribe
+ggml_metal_free: deallocating
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ggml_metal_free: deallocating
+PASS transcribe
+exit=0

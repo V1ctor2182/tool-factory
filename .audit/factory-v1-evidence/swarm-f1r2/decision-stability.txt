@@ -1,0 +1,11 @@
+$ compare transcript text and segments of turbo captures
+/private/tmp/f1-bench/run2/transcript-2.json 9356107198d8 segs=88 text=dad12837b6c5
+/private/tmp/f1-bench/wc-turbo.json 9356107198d8 segs=88 text=dad12837b6c5
+/private/tmp/f1r1/bench/whisper-cpp-1.json 9356107198d8 segs=88 text=dad12837b6c5
+$ transcribe file /private/tmp/swarm-f1-self/ten.aiff --json (26836868-byte fixture)
+exit=0
+real 34.84
+user 5.62
+sys 0.71
+86
+/private/tmp/swarm-f1r2/worker-12/alt-fixture.json	1607	94.0

@@ -1,0 +1,23 @@
+F4 lane 12, kinds-table audit. Head e0a9016141ab49d34717a060b477501b1d2ba3af, diff vs 02c513f9.
+Worktree /private/tmp/lanes/f4-12, TOOL_FACTORY_HOME=/private/tmp/lanes/f4-12/home. Plants in rsync copies under /private/tmp/lanes/f4-12-plants/<slug>.
+Harness: /private/tmp/swarm-f4v/worker-12/scripts/plant.sh
+
+VERDICT: ISSUES
+
+PASSING CHECKS
+- list prints name/type/kind/status/uses for 1 tool + 7 atoms, exit 0 (f4-l12-list-doctor.txt). Invalid manifest -> list prints "invalid ..." and exits 1.
+- service.schema.json admits all 8 current manifests (baseline copy: PASS rules, f4-l12-schema.txt).
+- Schema rejects (manifest-matches-schema, exit 1): missing contract, missing needs.paid, missing adapters, kind=bogus, atom kind=pipeline, tool kind=transform, atom with uses, model atom without model block, unknown field (f4-l12-schema.txt).
+- kind-decides-caching fires: observe builds Cache (also via `Cache as C` alias), transform without Cache, model without Cache (f4-l12-kind-rules.txt).
+- kind-decides-cost fires: transform with needs.paid, transform importing kit model, observe importing kit model, model with empty paid, model without kit model import (f4-l12-kind-rules.txt).
+- factory test: rules + factory/test + all 8 test/test.sh, all PASS, exit 0, 62.8 s (f4-l12-factory-test.txt). A planted failing test.sh -> FAIL, exit 1 (f4-l12-test-fails.txt).
+- doctor: checks runtime + needs.bin (with >= versions) + secrets (env or keychain) + budget. PATH without claude/ffmpeg -> digest, see red naming claude; frames red naming ffmpeg; youtube warn; exit 1 (f4-l12-doctor-negative.txt).
+
+ISSUES
+1. KINDS lookup has no `tests` column. factory/lib/registry.mjs:8-15 maps kind -> {type, cache, cost, guard}. ARCHITECTURE.md:41-47 has a "Tests assert" column (literal output / schema+facts / schema on fixture / dry run). No code reads or checks it.
+2. observe caching contradicts the table. registry.mjs:13 sets observe cache:null and rules.mjs:142 fails any Cache in an observe atom ("which is never cached"). ARCHITECTURE.md:46 allows "Never, or for a day". A day-TTL observe cache would be rejected.
+3. act confirmation guard is declared but nothing enforces it. registry.mjs:14 guard:'confirm' is read nowhere (grep: only registry.mjs:14). .claude/settings.json holds only the budget hook; factory/hooks/budget.mjs:12 filters guard==='budget'. Plant find-url as kind act: PASS rules, and the hook exits 0 on `atoms/find-url/bin/find-url search cats --json` (f4-l12-act-guard.txt). CLAUDE.md:19 and ARCHITECTURE.md:47 require "Confirmation on every run, enforced by a hook". factory run (runs.mjs:73) and mcp also have no confirm path.
+4. Tool kinds are not enforced beyond runtime. skill: schema allOf (service.schema.json:51-55) only forbids runtime, so a kind=skill tool with entry, verbs, a run script, and test.sh passes rules (plant skill-tool: PASS rules). ARCHITECTURE.md:56 says skill has SKILL.md only. pipeline: removing tools/youtube/SKILL.md still PASS rules (plant pipeline-noskillmd); ARCHITECTURE.md:55 requires SKILL.md. Also schema forces `uses` on every tool including skill (service.schema.json:56), so a code-less skill tool must still carry a uses array.
+5. doctor does not check models or paid backends, it only prints them. doctor.mjs:74-75 append notes; with HF_HOME/HUGGINGFACE_HUB_CACHE/XDG_CACHE_HOME pointed at an empty dir transcribe stays ok (f4-l12-doctor-negative.txt). Paid backends are only checked indirectly because the declare-binaries rule forces `claude` into needs.bin.
+6. Small: an invalid atom manifest produces a misleading cascade "tool youtube uses frames, which is not an atom" (rules.mjs:110) next to the real schema error (f4-l12-schema.txt, every atom case).
+7. Note: model cache rule only checks that some Cache( is built (rules.mjs:143), not that the key covers input, model, and prompt hash (ARCHITECTURE.md:45). The `tests` and act-dry-run columns have no rule.

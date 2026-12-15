@@ -1,0 +1,25 @@
+F2 audit lane 12, kinds table. SHA 410566f6d37d8c137c735d8f47246be5a61857fe, worktree /private/tmp/lanes/f2-12.
+Verdict: ISSUES (no code defect against the F2 spec; evidence and doc-consistency defects).
+
+PASS items
+- atoms/digest/manifest.json:4 kind model; :10 model {backend claude-cli, default sonnet, prompt prompts/digest.md}.
+- Cache key digest.py:98 = sha256(timed text)-MODEL-PROMPT_HASH; PROMPT_HASH digest.py:29 hashes prompt + output schema.
+  Probe with stub claude (no spend), f2-l12-cachekey.txt: same file hit; prompt edit -> miss and new key 3ff50abe...; restore -> hit; model opus -> miss and new key.
+- Cache before budget digest.py:101-104; over-budget cache hit works (f2-l12-kinds-probe.txt).
+- Tests atoms/digest/test/test.sh:17 schema, :20-21 facts atoms/tools, :22 chapter starts. No literal text. Good for model kind.
+- Cost per call: kit cli.py:71,89 writes costUsd; AtomError carries cost on failure (f2-l12-maxbudget.txt logs 0.02 on error_max_budget_usd).
+- Budget digest.py:58 sums today's costUsd (UTC prefix), :62 default "3", env TOOL_FACTORY_BUDGET_USD, :104 refuses at spent>=budget with budget_exceeded; :74 passes remainder to --max-budget-usd (observed 2.98 / 0.005).
+- tools/youtube/manifest.json:3 type tool, :4 kind pipeline, :10 uses; SKILL.md and run exist.
+- Skill form skips digest: SKILL.md:9,12 (--no-digest); f2-review-skill-form.txt runs.jsonl only a captions line.
+- Captured digests validate against contracts/digest.schema.json (f2-l12-media-validate.txt).
+- f2-review.mp4: h264 932x644 10 fps, 39.0 s (in 30-60). Frames t4/t12/t34 show the whisper path: captions get -> no captions -> transcribe -> digest text, chapters 0:00..1:38 ascending.
+
+ISSUES
+1. Review media recorded at 02fc7bc, not the head. 02fc7bc is NOT an ancestor of 410566f (pre-rebase copy of 5785ec6, same patch-id c887f90...). F2 code identical, but captions/transcribe differ (older F1 base): f2-review-whisper-path.txt line 9 and video show "whisper_lang_id: unknown language 'auto'", which the head's transcribe.py ("if language == auto: language = None") would not print. Trail rows also cite non-ancestor commits 9bc0cb2, f1aecff, 0fd10a5.
+2. Video is not a screen recording, spec says "screen video". It is rendered by docs/plans/media/f2-review-render.py from a pty recording (owner discloses, trail row 81/87). The typed command is synthetic (render.py video(), 30 chars/s), output chunks replay at recorded offsets. The raw recording JSON is not committed, so the timings cannot be checked. The video run (home fin-video-H17c) is a separate run from the lane 3 capture (fin-l3-BiGx); its digest text differs. Content looks like an honest real run, but its provenance is unverifiable from the repo, and it shows no exit code or SHA.
+3. f2-review-terminal.png is also rendered (render.py png), not a terminal screenshot. It matches lane 2's output (same transcript hash 82087ee0..., costUsd 0.0051472) but quotes the URL, unlike the .txt, and omits the exit code and runs.jsonl.
+4. Captures for lanes 2 and 3 never show the "digest validates" step their pass rule needs; I validated them myself.
+5. ARCHITECTURE.md:45 and CLAUDE.md:19 say the model budget lives in the kit with a PreToolUse hook; F2 puts it in digest.py (spec F2 asks for this) and adds no hook, and ARCHITECTURE/CLAUDE.md are not updated. Doc drift.
+6. Budget parsing: TOOL_FACTORY_BUDGET_USD=nan passes float(), spent>=nan is False, so the model call runs with --max-budget-usd nan (probe). inf also passes. A non-number budget is only rejected on a cache miss (SKILL.md table implies always).
+7. Cache key floors starts (digest.py:43 int()), so transcripts differing only in fractional starts share a digest (probe case 3). Defensible since the prompt only sees whole seconds; note.
+8. Minor: digest manifest leaves transcript out of required (trail row explains), ARCHITECTURE manifest example has it required.

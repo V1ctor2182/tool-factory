@@ -1,0 +1,6 @@
+reply=text budget=0.5 exit=1 out={"error": {"code": "model_error", "message": "claude exited 1: Error: the session ended"}} logged={"costUsd":0.5,"error":"model_error"} claude_called=yes
+reply=no-cost budget=0.5 exit=1 out={"error": {"code": "model_error", "message": "claude returned no digest: boom"}} logged={"costUsd":0.5,"error":"model_error"} claude_called=yes
+reply=cost budget=0.5 exit=1 out={"error": {"code": "model_error", "message": "claude returned no digest: boom"}} logged={"costUsd":0.02,"error":"model_error"} claude_called=yes
+reply=cost budget=nan exit=1 out={"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: nan"}} logged={"costUsd":0.0,"error":"invalid_args"} claude_called=no
+reply=cost budget=inf exit=1 out={"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: inf"}} logged={"costUsd":0.0,"error":"invalid_args"} claude_called=no
+reply=cost budget=-1 exit=1 out={"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: -1"}} logged={"costUsd":0.0,"error":"invalid_args"} claude_called=no

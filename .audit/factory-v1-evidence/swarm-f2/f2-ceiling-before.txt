@@ -1,0 +1,2 @@
+FAIL digest: a call with $3 left passed --max-budget-usd 3.000000, not the 0.25 per-call ceiling
+exit 1

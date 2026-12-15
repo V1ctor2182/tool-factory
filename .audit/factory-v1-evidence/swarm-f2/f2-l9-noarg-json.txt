@@ -1,0 +1,5 @@
+$ tools/youtube/run --json
+--- stdout
+{"error": {"code": "invalid_args", "message": "the following arguments are required: input"}}
+--- stderr
+--- exit 1

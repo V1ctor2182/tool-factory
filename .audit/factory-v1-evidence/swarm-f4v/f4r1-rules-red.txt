@@ -1,0 +1,24 @@
+ok 1 - the repo as it stands passes every rule
+ok 2 - an atom that imports another atom fails atoms-import-only-kit
+ok 3 - an atom that runs a binary its manifest leaves out fails declare-binaries
+ok 4 - an observe atom that caches fails kind-decides-caching
+ok 5 - a tool that calls an atom outside its uses fails tools-call-only-uses
+ok 6 - an atom that runs a sibling CLI by path fails atoms-import-only-kit
+ok 7 - a free atom that imports the model adapter under an alias fails kind-decides-cost
+not ok 8 - a dotted import through the atoms folder fails atoms-import-only-kit
+not ok 9 - a dotted plain import through the atoms folder fails atoms-import-only-kit
+not ok 10 - an import after a semicolon fails atoms-import-only-kit
+not ok 11 - an import inside a one-line if fails atoms-import-only-kit
+not ok 12 - an import in a nested prompts folder fails atoms-import-only-kit
+not ok 13 - an import in a nested test folder fails atoms-import-only-kit
+not ok 14 - a shell entry that runs a sibling CLI fails atoms-import-only-kit
+not ok 15 - a tool that names an atom outside its uses in a constant fails tools-call-only-uses
+not ok 16 - a run imported from subprocess fails declare-binaries
+not ok 17 - subprocess under an alias fails declare-binaries
+not ok 18 - a command list passed with a splat fails declare-binaries
+not ok 19 - a command list passed as args= fails declare-binaries
+not ok 20 - a shell entry that runs an undeclared binary fails declare-binaries
+not ok 21 - a yt-dlp js_runtimes entry counts as running that runtime
+not ok 22 - a Cache named only in a comment does not count as caching
+not ok 23 - a free atom that runs the paid backend fails kind-decides-cost
+not ok 24 - an invalid atom manifest reports only the schema error

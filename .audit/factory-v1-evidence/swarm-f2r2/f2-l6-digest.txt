@@ -1,0 +1,3 @@
+$ uvx check-jsonschema --schemafile contracts/digest.schema.json make.out
+ok -- validation done
+exit 0

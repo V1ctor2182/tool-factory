@@ -1,0 +1,20 @@
+### act-clean: atom find-url re-kinded as act (no cache, free)
+$ (cd copy) jq '.kind="act"' atoms/find-url/manifest.json > m && mv m atoms/find-url/manifest.json
+$ node factory/bin/factory.mjs test --rules
+PASS rules
+exit=0
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+$ grep -rn confirm .claude/settings.json factory/
+factory/lib/registry.mjs:14:  act: { type: 'atom', cache: null, cost: 'varies', guard: 'confirm' },
+exit=0
+$ echo <PreToolUse Bash payload: atoms/find-url/bin/find-url search cats --json> | node factory/hooks/budget.mjs
+exit=0 (0 = act atom call allowed with no confirmation)
+$ jq .verbs[].name atoms/find-url/manifest.json
+search
+list
+parse

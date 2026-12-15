@@ -1,0 +1,15 @@
+L10 PASS
+L2 PASS
+L5 PASS
+L3 PASS
+L1 PASS
+L6 PASS (note: HF hub contacted even with cached weights)
+root probe: transcribe works offline (dead proxy) with cached weights, exit 0
+L7 PASS srt plain and --json byte-equal
+L4 PASS
+L9 PASS git status empty, no writes outside home
+L0 PASS all gates and round-1 tests
+L8 PASS
+L11 PASS all 12 fixed; notes N2 non-default model weights undeclared, N4 one decision-file claim without capture (minor); N1/N5 ARCHITECTURE drift outside F1 boundary
+L12 ISSUES: --language auto bug, parse wrong-shape internal, doc nits
+L13 perf PASS cold median 30.63 cached 0.05

@@ -1,0 +1,17 @@
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f2r2-8b-home sh tools/youtube/test/skill-form.sh   (cwd /private/tmp/lanes/f2r2-8b, SHA e2e8891)
+exit 0
+--- stderr
+data home: /private/tmp/lanes/f2r2-8b-home
+project: /private/tmp/youtube-skill-ZHnPhQ
+--- reply (result)
+**Summary:** This is "Me at the zoo," the first video uploaded to YouTube. The speaker stands in front of the elephants at a zoo and says the cool thing about them is their really, really long trunks. After a brief off-camera noise, they say that's pretty much all there is to say. The transcript came from the video's captions.
+
+**Chapters:**
+- **0:01** Introduction in front of the elephants
+- **0:05** The elephants' long trunks
+- **0:14** A brief noise
+- **0:16** Wrap-up
+--- runs.jsonl
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:10:05Z","ms":1616,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+--- projects diff
+NO_NEW_FOLDERS

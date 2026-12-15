@@ -1,0 +1,49 @@
+F4 lane 11, dependency rules. ISSUES.
+SHA tested: e0a9016141ab49d34717a060b477501b1d2ba3af (base 02c513f95574b9d22e42bf986339125ecc190685), worktree /private/tmp/lanes/f4-11, TOOL_FACTORY_HOME=/private/tmp/lanes/f4-11/home.
+Captures: f4-l11-static.txt, f4-l11-bypass-raw.txt (+ f4-l11-bypass-harness.py), f4-l11-hook-parity.txt, f4-l11-links.txt. Unmodified head: `factory test --rules` -> PASS rules, exit 0.
+
+PASS items
+- Zero deps: factory/ imports only node: and relative modules, no package.json (static.txt). Node v24.20.0.
+- Factory reads manifests, contracts, kit source (closure scan), and scans atom/tool source only in rules.mjs. Runs CLIs via entry / test.sh only.
+- MCP inputSchema = verb.input straight from the manifest (factory/lib/mcp.mjs:33). The test derives expectations from manifests too (factory/test/mcp.test.mjs:16-18,55). No second copy.
+- link honors FACTORY_BIN_DIR/FACTORY_SKILLS_DIR (links.mjs:8-9); links.json lands at $TOOL_FACTORY_HOME/links.json (links.mjs:12); link+unlink round trip clean; nothing written to ~/.local/bin or ~/.claude/skills (links.txt).
+- .claude/settings.json is project-level only (no settings.local.json), hook path via $CLAUDE_PROJECT_DIR.
+- File boundary: all 15 changed files are in factory/, .claude/settings.json, contracts/service.schema.json, docs/plans/factory-v1-trail.tsv. No atom/tool manifest edits.
+- Controls detected: plain `import captions`, tool calling an atom missing from uses, `import factory_kit` in a tool, dropping ffmpeg from needs.bin, literal `subprocess.run(['ffprobe'])`, observe atom building Cache, transform with no Cache.
+
+ISSUES, rule bypasses that pass `factory test --rules` (bypass-raw.txt)
+atoms-import-only-kit (rules.mjs:11-12,65-75; SKIP at :4)
+ C1 `import os; import captions` -> PASS (IMPORT regex stops at ';', rules.mjs:12)
+ C2 `if True: import captions` -> PASS (anchored at line start)
+ C3 `importlib.import_module('find_url')` -> PASS (call regex matches only the hyphenated name, rules.mjs:72)
+ C4 `ROOT / '../captions/bin/captions'` -> PASS (path regex needs atoms/<name>/ or ../<name>/src, rules.mjs:71-72)
+ C5 `for n in ['captions']: run(ROOT.parent / n / 'bin' / n)` -> PASS
+ C6 `import captions` in atoms/digest/src/prompts/helper.py or src/test/helper.py -> PASS (SKIP drops any dir named test/prompts at any depth, rules.mjs:4,17)
+ C7 shell entry atoms/digest/bin/digest running ../../captions/bin/captions -> PASS
+tools-call-only-uses (rules.mjs:104-121)
+ T1 drop "see" from uses, call `atom(SEE, ...)` with SEE = "see" -> PASS
+ T2 `importlib.import_module('factory_kit')` in tools/youtube/run -> PASS (kitImports only from import statements, rules.mjs:82)
+declare-binaries (rules.mjs:7-10,58-63,124-136)
+ B1b `from subprocess import run; run(['ffprobe'])` -> PASS (RUNS lacks bare run/Popen/check_output)
+ B1c `import subprocess as sp; sp.run([...])` -> PASS
+ B1d os.execvp, B1i os.spawnlp -> PASS
+ B1e `FFPROBE='ffprobe'; subprocess.run([FFPROBE])` -> PASS
+ B1f `cmd=['ffprobe']; subprocess.run([*cmd])` -> PASS (COMMAND_LIST needs run(cmd, rules.mjs:60)
+ B1h `subprocess.run(args=['ffprobe'])` -> PASS
+ B1g undeclared `jq` in shell entry atoms/frames/bin/frames -> PASS (bin/* shell is scanned only for Python call shapes)
+kind-decides-caching (rules.mjs:13,86,139-145)
+ K1 observe `Store = Cache; Store('find-url')` -> PASS (alias only via `Cache as X`)
+ K2 observe getattr(factory_kit.cache, 'Cache') -> PASS (adversarial)
+ K3 transform frames with Cache removed but a comment `# was Cache("frames")` -> PASS (regex counts comments)
+ Spec drift: ARCHITECTURE.md kinds table says observe is cached "Never, or for a day"; registry.mjs:13 sets cache null and rules.mjs:142 fails any Cache in an observe atom.
+kind-decides-cost / paid (rules.mjs:133-134,147-162)
+ P1 observe find-url adds "claude" to needs.bin (paid empty) and runs `subprocess.run(['claude','-p',...])` -> PASS. A free atom spends on the paid backend outside the kit budget; the paid check only fires when the atom also lists claude in needs.paid.
+ P2 `importlib.import_module('factory_kit.model')` in a free atom -> PASS (usesModel from import statements only).
+
+ISSUES, budget hook (hook-parity.txt)
+ H1 quoted entry path is not matched: `"atoms/digest/bin/digest" make x` and `'/x/atoms/see/bin/see' describe` exit 0 at cap (budget.mjs:13 needs \s+ right after the name). Kit still blocks the call.
+ H2 spend parity: hook skips corrupt runs.jsonl lines (runs.mjs:27-34) and allows at spend 1; kit json.loads every line (kit model.py:41) and raises JSONDecodeError -> "internal".
+ H3 cap parity: Number() vs float(). 0x10 -> hook cap 16, allows at spend 5; kit raises invalid_args. 1_000 -> hook blocks "not a number"; kit accepts 1000 (runs.mjs:50-56 vs kit model.py:45-53).
+ H4 hook message says "Set TOOL_FACTORY_BUDGET_USD to raise the cap", but an inline `TOOL_FACTORY_BUDGET_USD=10 digest make` is still blocked: the hook reads only its own env (links.txt tail). Same for an inline TOOL_FACTORY_HOME.
+ Matches: UTC day prefix on startedAt (runs.mjs:38 vs kit model.py:36, cli.py:71,96), sum of costUsd, default cap 3. Spend over records with valid JSON is the same.
+ Note: `tools/youtube/run URL` at cap exits 0 by design (pipeline guard null). The kit's budget is the backstop.

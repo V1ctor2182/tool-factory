@@ -1,0 +1,19 @@
+$ node factory/bin/factory.mjs mcp youtube < req9.ndjson
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"t","version":"1"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"youtube_get","arguments":{"input":"https://www.youtube.com/watch?v=jNQXAC9IVRw"}}}
+exit 0
+STDOUT
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{}},"serverInfo":{"name":"factory youtube","version":"1"}}}
+{"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"{\"source\": \"https://www.youtube.com/watch?v=jNQXAC9IVRw\", \"transcriptPath\": \"/private/tmp/lanes/f4r2-8/home/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json\", \"model\": \"sonnet\", \"summary\": \"The speaker stands in front of the elephants and says the cool thing about them is their really, really long trunks. An elephant trumpets in the background. The speaker then says that's pretty much all there is to say.\", \"chapters\": [{\"start\": 1, \"title\": \"In front of the elephants\"}, {\"start\": 14, \"title\": \"Elephant call and wrap-up\"}], \"keyPoints\": [\"The speaker is in front of the elephants.\", \"The cool thing about the elephants is their really, really long trunks.\", \"An elephant trumpets in the background.\", \"The speaker says that's pretty much all there is to say.\"], \"costUsd\": 0.006313, \"cacheHit\": false}"}],"isError":false}}
+STDERR
+--- check digest
+exit 0
+--- runs.jsonl
+home/runs.jsonl
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T23:10:47Z","ms":1952,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T23:10:49Z","ms":2895,"ok":true,"cacheHit":false,"costUsd":0.006313,"caller":"youtube"}
+{"type":"tool","name":"youtube","verb":"get","kind":"pipeline","startedAt":"2026-10-25T23:10:42Z","ms":10545,"ok":true,"cacheHit":false,"caller":"mcp"}
+youtube
+youtube
+mcp

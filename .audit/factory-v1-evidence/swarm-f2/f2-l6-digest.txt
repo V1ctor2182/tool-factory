@@ -1,0 +1,8 @@
+$ atoms/digest/bin/digest make --transcript atoms/transcribe/test/expected/hello.json --json
+TOOL_FACTORY_HOME=/private/tmp/f2proto/home-l6  head=906aaf8  at=2026-10-25T21:31:37Z
+--- stdout ---
+{"source": "/Users/victor/victor/victor-studio/.claude/worktrees/f2/atoms/transcribe/test/expected/hello.json", "transcriptPath": "/Users/victor/victor/victor-studio/.claude/worktrees/f2/atoms/transcribe/test/expected/hello.json", "model": "sonnet", "summary": "The recording is a brief greeting in which the speaker says \"Hello from the Tool Factory.\" No further content is given.", "chapters": [{"start": 0, "title": "Greeting from the Tool Factory"}], "keyPoints": ["The recording is a single greeting: \"Hello from the Tool Factory.\""], "costUsd": 0.0054792, "cacheHit": false}
+--- stderr ---
+--- exit 0, wall 2.615 s ---
+--- runs.jsonl ---
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:31:37Z","ms":2562,"ok":true,"cacheHit":false,"costUsd":0.0054792,"caller":null}

@@ -1,0 +1,20 @@
+$ see describe a.png b.png --json (1st)
+{"model":"haiku","cacheHit":false,"costUsd":0.001,"n":2}
+exit=0
+$ see describe a.png b.png --json (2nd)
+{"model":"haiku","cacheHit":true,"costUsd":0.0}
+exit=0
+$ ls see/cache
+68eb562430b8508f014985a342ffc9f43e30a0f13577658c86260df838785d6c-haiku-22e3a4282bd0d454.json
+80f25a8f7d3b0f0516ac4a63b7311963fd3abf03a435e168d8b8b525fcae12ca-haiku-22e3a4282bd0d454.json
+$ append a line to prompts/see.md in the scratch copy
+$ see describe a.png --json (after prompt edit)
+{"model":"haiku","cacheHit":false,"costUsd":0.001}
+exit=0
+$ ls see/cache
+68eb562430b8508f014985a342ffc9f43e30a0f13577658c86260df838785d6c-haiku-22e3a4282bd0d454.json
+68eb562430b8508f014985a342ffc9f43e30a0f13577658c86260df838785d6c-haiku-3821970ce2e49c00.json
+80f25a8f7d3b0f0516ac4a63b7311963fd3abf03a435e168d8b8b525fcae12ca-haiku-22e3a4282bd0d454.json
+$ models passed to claude --model
+haiku
+haiku

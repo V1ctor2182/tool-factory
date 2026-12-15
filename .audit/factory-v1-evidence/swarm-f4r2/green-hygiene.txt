@@ -1,0 +1,16 @@
+✔ at the cap, a bare call is blocked (36.571709ms)
+✔ at the cap, a double-quoted entry path is blocked (32.553375ms)
+✔ at the cap, a single-quoted entry path is blocked (25.502917ms)
+✔ at the cap, factory run is blocked (25.866041ms)
+✔ under the cap, a model atom call passes (24.653208ms)
+✔ a corrupt run log line blocks a model atom call and names the file and line (25.383375ms)
+✔ a run log line with a string costUsd blocks a model atom call and names the file and line (25.692708ms)
+✔ a run log line with a bare number blocks a model atom call and names the file and line (25.124917ms)
+✔ a run log line with a bare null blocks a model atom call and names the file and line (24.727083ms)
+✔ a run log line with a number startedAt blocks a model atom call and names the file and line (24.290625ms)
+✔ a hook payload it cannot read blocks the call (22.097042ms)
+✔ the hook accepts the same caps as the kit, and checking leaves kit/py as it was (588.79975ms)
+✔ a call to an act atom asks for confirmation, directly or through factory run (96.106625ms)
+✔ the same call passes without a question while find-url is an observe atom (25.017083ms)
+ℹ pass 14
+ℹ fail 0

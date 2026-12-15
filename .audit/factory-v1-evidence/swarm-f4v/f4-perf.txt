@@ -1,0 +1,13 @@
+F4 perf lane 13. SHA e0a9016141ab49d34717a060b477501b1d2ba3af. Host: 10 cores, load avg ~2.7 (other lanes), node v24.20.0, no hyperfine: 10 interleaved runs per side via bench.mjs (spawn timing, performance.now).
+Cache warmed by first direct run (9958 ms cold, cacheHit false; then cacheHit true). Every sample checked: exit 0, cacheHit true, MCP isError false. bad samples: 0 (list 0, direct/mcp 0, long-lived 0).
+Commands: node factory/bin/factory.mjs list; atoms/transcribe/bin/transcribe file <hello.aiff> --json; node factory/bin/factory.mjs mcp transcribe (stdin: initialize, initialized, tools/call transcribe_file {path}) with TOOL_FACTORY_HOME=/private/tmp/lanes/f4-13-home
+
+list ms: 31,29,30,30,29,30,29,28,30,29 median 30 range 28-31
+direct ms: 38,41,41,41,40,39,41,90,36,37 median 41 range 36-90
+mcp e2e ms: 70,71,71,71,71,70,303,66,65,67 median 71 range 65-303
+overhead median 30 ms; bad samples 0
+sample mcp response: {"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"{\"source\": \"/private/tmp/lanes/f4-13/atoms/transcribe/test/fixtures/hello.aiff\", \"method\": \"whisper\", \"language\": \"en\", \"model\": \"large-v3-turbo-q5_0\", \"text\": \"Hello from the Tool Factory.\", \"segments\": [{\"start\": 0.0, \"end\": 1.24, \"text\": \"Hello from the Tool Factory.\"}], \"cacheHit\": true}"}],"isError":false}}
+long-lived: spawn+initialize 29 ms
+long-lived per-call ms: 37,37,37,37,37,36,37,37,37,38 median 37 range 36-38 bad 0
+
+Bounds: bare 'node -e 0' ~21 ms (python loop, 20 runs); factory list 30 ms median = node startup + ~9 ms registry/manifest load. Direct CLI 41 ms = sh + uv run (uv --version 4.6 ms; uv script resolve/launch + python startup) cache-hit. MCP e2e 71 ms = node startup (~21-29) + initialize + one uv-run subprocess (~37 ms, same as per-call in long-lived session). Overhead 30 ms ~ the node startup, 10x under the 300 ms limit. Outliers: direct 90 ms (run 8), MCP 303 ms (run 7), likely load from other lanes; medians unaffected. Rule: list 30 ms < 500 ms PASS; MCP overhead 30 ms < 300 ms PASS (even the 303 ms outlier minus direct median is 262 ms).

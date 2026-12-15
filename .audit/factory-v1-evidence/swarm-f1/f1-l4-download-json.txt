@@ -1,0 +1,5 @@
+$ atoms/download/bin/download get not-a-url --audio --json
+--- stdout
+{"error": {"code": "invalid_source", "message": "Not an http or https URL: not-a-url"}}
+--- stderr
+--- exit 1

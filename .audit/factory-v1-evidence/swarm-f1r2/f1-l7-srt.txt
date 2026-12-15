@@ -1,0 +1,40 @@
+## plain
+$ atoms/transcribe/bin/transcribe srt atoms/transcribe/test/fixtures/hello.aiff > out.srt
+exit 0
+stderr:
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999759)
+ggml_metal_free: deallocating
+stdout:
+1
+00:00:00,000 --> 00:00:01,240
+Hello from the Tool Factory.
+
+## diff plain vs expected
+diff exit 0
+## json
+$ transcribe srt atoms/transcribe/test/fixtures/hello.aiff --json > json.out
+exit 0
+stderr:
+stdout:
+{"source": "/private/tmp/lanes/f1r2-7/atoms/transcribe/test/fixtures/hello.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "Hello from the Tool Factory.", "segments": [{"start": 0.0, "end": 1.24, "text": "Hello from the Tool Factory."}], "cacheHit": true, "srt": "1\n00:00:00,000 --> 00:00:01,240\nHello from the Tool Factory.\n"}
+## diff jq srt
+diff exit 0
+## byte diff
+cmp 0
+cmp 0
+## schema validation
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import jsonschema;print(jsonschema.__version__)
+    ^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'jsonschema'
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+ModuleNotFoundError: No module named 'jsonschema'
+exit 1
+$ uv run --with jsonschema python validate.py
+errors []
+negative control errors 1
+exit 0

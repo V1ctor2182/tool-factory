@@ -1,0 +1,23 @@
+ atoms/digest/SKILL.md                         |  2 +-
+ atoms/digest/test/fixtures/factory-notes.json |  9 +++++++++
+ atoms/digest/test/test.sh                     | 14 ++++++++++++--
+ atoms/find-url/test/test.sh                   |  2 +-
+ atoms/frames/test/test.sh                     |  2 +-
+ atoms/see/SKILL.md                            |  2 +-
+ atoms/see/test/test.sh                        |  2 +-
+ contracts/check                               | 22 ++++++++++++++++++++++
+ contracts/digest-list.schema.json             |  2 +-
+ contracts/digest.schema.json                  |  2 +-
+ contracts/frame-set.schema.json               |  2 +-
+ contracts/image-notes.schema.json             |  2 +-
+ contracts/media.schema.json                   |  2 +-
+ contracts/transcript.schema.json              |  2 +-
+ contracts/url-list.schema.json                |  2 +-
+ docs/plans/factory-v1-trail.tsv               |  9 +++++++++
+ kit/py/src/factory_kit/model.py               |  2 +-
+ kit/py/test/test_model.py                     |  5 +++--
+ kit/py/uv.lock                                |  8 --------
+ tools/youtube/SKILL.md                        | 14 +++++++++++---
+ tools/youtube/test/routing.sh                 |  2 +-
+ tools/youtube/test/test.sh                    |  2 +-
+ 22 files changed, 81 insertions(+), 30 deletions(-)

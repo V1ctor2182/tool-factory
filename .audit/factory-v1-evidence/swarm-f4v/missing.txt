@@ -1,0 +1,11 @@
+CMD: tools/call digest_make arguments {} and {imageNotes only}
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"factory youtube transcribe digest","version":"1"}}}
+{"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"Invalid arguments: / lacks transcript"}],"isError":true}}
+{"jsonrpc":"2.0","id":4,"result":{"content":[{"type":"text","text":"Invalid arguments: / lacks transcript"}],"isError":true}}
+
+STDERR:
+runs.jsonl after:
+total 0
+drwxr-xr-x@  2 victor  wheel   64 Oct 25 18:47 .
+drwxr-xr-x@ 15 victor  wheel  480 Oct 25 18:47 ..
+cat: home/runs.jsonl: No such file or directory

@@ -1,0 +1,2 @@
+not ok 1 - doctor warns when a model is not in the Hugging Face cache
+not ok 2 - doctor passes a model that is in the Hugging Face cache

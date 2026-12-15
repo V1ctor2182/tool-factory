@@ -1,0 +1,15 @@
+head 6fc6ca479c887000cd039dc4bf8bf5bdc64745fa
+run <url> --no-digest exit 0
+[0:01] All right, so here we are, in front of the elephants
+[0:05] the cool thing about these guys is that they have really...
+[0:07] really really long trunks
+[0:12] and that's cool
+[0:14] (baaaaaaaaaaahhh!!)
+[0:16] and that's pretty much all there is to say
+run transcript <url> --json exit 0, method captions
+digest lines after lane 2 and lane 5: 1 (lane 2 wrote 1)
+run log:
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:00:56Z","ms":1796,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:00:57Z","ms":2944,"ok":true,"cacheHit":false,"costUsd":0.0053872,"caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:01:01Z","ms":35,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:01:01Z","ms":35,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}

@@ -1,0 +1,17 @@
+## run 1: atoms/download/bin/download get https://www.youtube.com/watch?v=jNQXAC9IVRw --audio --json
+--stdout
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "path": "/private/tmp/lanes/f1r2-5/home/download/files/Youtube-jNQXAC9IVRw-audio.m4a", "kind": "audio", "extractor": "Youtube", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "bytes": 309156, "cacheHit": false}
+--stderr
+--exit 0
+## run 2: atoms/download/bin/download get https://www.youtube.com/watch?v=jNQXAC9IVRw --audio --json
+--stdout
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "path": "/private/tmp/lanes/f1r2-5/home/download/files/Youtube-jNQXAC9IVRw-audio.m4a", "kind": "audio", "extractor": "Youtube", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "bytes": 309156, "cacheHit": true}
+--stderr
+--exit 0
+309156
+19.063583
+Youtube-jNQXAC9IVRw-audio.m4a
+ok -- validation done
+rc=0
+ok -- validation done
+rc=0

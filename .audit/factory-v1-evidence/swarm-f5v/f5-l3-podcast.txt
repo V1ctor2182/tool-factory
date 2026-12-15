@@ -1,0 +1,37 @@
+SHA e4c03b076007331c578b4e3dafbf93636e11e977; TOOL_FACTORY_HOME=/private/tmp/lanes/f5-3-home
+== get ==
+cmd: tools/podcast/run '<puissant url>' --json
+exit 0
+-- stderr
+podcast: download get https://podcasts.apple.com/us/podcast/puissant/id164829166?i=1000797883796 --audio
+podcast: transcribe file /private/tmp/lanes/f5-3-home/download/files/ApplePodcasts-1000797883796-audio.mp3
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999902)
+ggml_metal_free: deallocating
+podcast: digest make --transcript /private/tmp/lanes/f5-3-home/podcast/transcripts/773dfcce1fb87976c32f1b57d0833229.json
+-- stdout
+{"source": "https://podcasts.apple.com/us/podcast/puissant/id164829166?i=1000797883796", "transcriptPath": "/private/tmp/lanes/f5-3-home/podcast/transcripts/773dfcce1fb87976c32f1b57d0833229.json", "model": "sonnet", "summary": "Merriam-Webster's Word of the Day is \"puissant,\" an adjective meaning powerful, used to describe something with puissance, that is, strength or power. A sentence from the Mercury News of San Jose shows it in use, describing a pianist's puissant passion for Liszt and Beethoven. The word shares a Latin ancestor, the verb posse (\"to be able\"), with \"potent\" and \"power.\" \"Power\" came through the Anglo-French word poer, and the Anglo-French adjective puissant gave English the word in the 15th century. The episode is hosted by Peter Sokolowski and opens with a Progressive insurance ad.", "chapters": [{"start": 0, "title": "Progressive sponsor message"}, {"start": 41, "title": "Definition of puissant"}, {"start": 58, "title": "Example sentence from the Mercury News"}, {"start": 80, "title": "Etymology: posse, potent, and power"}, {"start": 120, "title": "Sign-off"}], "keyPoints": ["Puissant is an adjective meaning powerful.", "It describes something with puissance, meaning strength or power.", "Puissant feels fancier than the words power and potent.", "Puissant, power, and potent all come from the Latin verb posse, meaning to be able.", "Power came into English through the Anglo-French word poer.", "English borrowed puissant from the Anglo-French adjective in the 15th century.", "In modern French the word is pronounced differently from the English pronunciation."], "costUsd": 0.0083013, "cacheHit": false}
+== search ==
+cmd: tools/podcast/run "word of the day" --limit 1 --json
+exit 0
+-- stderr
+podcast: find-url search word of the day --limit 1
+podcast: download get https://www.youtube.com/watch?v=8JBR6d_RMz0 --audio
+podcast: transcribe file /private/tmp/lanes/f5-3-home/download/files/Youtube-8JBR6d_RMz0-audio.m4a
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.995147)
+ggml_metal_free: deallocating
+podcast: digest make --transcript /private/tmp/lanes/f5-3-home/podcast/transcripts/063d8ab6418bd4b568cad69e5973b180.json
+-- stdout
+{"items": [{"source": "https://www.youtube.com/watch?v=8JBR6d_RMz0", "transcriptPath": "/private/tmp/lanes/f5-3-home/podcast/transcripts/063d8ab6418bd4b568cad69e5973b180.json", "model": "sonnet", "summary": "The recording is a song about \"the word of the day.\" One singer, who sounds impatient, teases Miku for sounding like a nerd. She says she will do the word of the day if the other will go away. The other singer eagerly waits for it and demands a good one, or they won't leave. The song reminds her that teaching vocabulary is her daily job. A rapid run of \"-ation\" words follows, such as animation, irritation, repetition, limitation, aggravation and deprecation. The singer then says the word she has is really something great and that she will first say it and then demonstrate it. The song ends with the word \"Quiet!\"", "chapters": [{"start": 0, "title": "Long opening sustained tone"}, {"start": 30, "title": "Teasing Miku and the word-of-the-day demand"}, {"start": 58, "title": "Reminder of the daily vocabulary job"}, {"start": 65, "title": "Rapid list of -ation words"}, {"start": 94, "title": "The great word and its demonstration"}], "keyPoints": ["Teaching vocabulary is described as the singer's daily job.", "One singer calls Miku a nerd, and Miku agrees to do the word of the day if the other will go away.", "The other singer demands a good word and says they won't go away otherwise.", "The middle of the song is a fast string of -ation words, including animation, irritation, repetition, limitation, aggravation and deprecation.", "The singer promises to say the word first and then demonstrate it.", "The word turns out to be \"Quiet!\""], "costUsd": 0.0146972, "cacheHit": false}], "failed": []}
+== runs.jsonl ==
+{"type":"atom","name":"download","verb":"get","kind":"transform","startedAt":"2026-10-25T23:35:23Z","ms":2010,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"podcast"}
+{"type":"atom","name":"transcribe","verb":"file","kind":"transform","startedAt":"2026-10-25T23:35:25Z","ms":36288,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"podcast"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T23:36:02Z","ms":4875,"ok":true,"cacheHit":false,"costUsd":0.0083013,"caller":"podcast"}
+{"type":"atom","name":"find-url","verb":"search","kind":"observe","startedAt":"2026-10-25T23:36:20Z","ms":908,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"podcast"}
+{"type":"atom","name":"download","verb":"get","kind":"transform","startedAt":"2026-10-25T23:36:21Z","ms":8399,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"podcast"}
+{"type":"atom","name":"transcribe","verb":"file","kind":"transform","startedAt":"2026-10-25T23:36:30Z","ms":14686,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"podcast"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T23:36:45Z","ms":5564,"ok":true,"cacheHit":false,"costUsd":0.0146972,"caller":"podcast"}
+== contracts/check digest get.out, digest-list search.out: both rc 0

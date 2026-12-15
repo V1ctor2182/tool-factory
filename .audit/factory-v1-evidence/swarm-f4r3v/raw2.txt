@@ -1,0 +1,22 @@
+=== SEE-call-target: expect=FAIL got=PASS MISMATCH rc=0
+PASS rules
+
+=== skill-helper-py: expect=FAIL got=FAIL OK rc=1
+FAIL rule tool-kind-shape: tools/sk/helper.py: sk is a skill tool, which holds only manifest.json, SKILL.md, and Markdown.
+
+=== skill-helper-exec: expect=FAIL got=FAIL OK rc=1
+FAIL rule tool-kind-shape: tools/sk/helper.sh: sk is a skill tool, which holds only manifest.json, SKILL.md, and Markdown.
+FAIL rule declare-binaries: tools/sk/helper.sh:1: sk runs x, which needs.bin in tools/sk/manifest.json does not declare.
+
+=== skill-reference-md: expect=PASS got=PASS OK rc=0
+PASS rules
+
+=== skill-adapters-mcp: expect=FAIL got=FAIL OK rc=1
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /adapters/1 is not "skill"
+
+=== skill-contract: expect=FAIL got=FAIL OK rc=1
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: / must not have contract
+
+=== skill-baseline: expect=PASS got=PASS OK rc=0
+PASS rules
+

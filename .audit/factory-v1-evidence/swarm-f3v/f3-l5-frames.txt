@@ -1,0 +1,10 @@
+SHA 02c513f95574b9d22e42bf986339125ecc190685
+--- download
+$ download get --video --json
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "path": "/private/tmp/lanes/f3-5/home/download/files/Youtube-jNQXAC9IVRw-video.mp4", "kind": "video", "extractor": "Youtube", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "bytes": 629172, "cacheHit": false}
+exit 0
+--- frames call1 (exit 0)
+{"source": "/private/tmp/lanes/f3-5/home/download/files/Youtube-jNQXAC9IVRw-video.mp4", "threshold": 0.3, "frames": [{"time": 0.0, "path": "/private/tmp/lanes/f3-5/home/frames/files/280cb385b84657c8cd83c30184a3b3f2c9b0c5e3bc2b46db5a799a50026c7070-0.3/frame-0001.jpg"}], "cacheHit": false}
+--- frames call2 (exit 0)
+{"source": "/private/tmp/lanes/f3-5/home/download/files/Youtube-jNQXAC9IVRw-video.mp4", "threshold": 0.3, "frames": [{"time": 0.0, "path": "/private/tmp/lanes/f3-5/home/frames/files/280cb385b84657c8cd83c30184a3b3f2c9b0c5e3bc2b46db5a799a50026c7070-0.3/frame-0001.jpg"}], "cacheHit": true}
+--- validation: jq manual check against contracts/frame-set.schema.json (no jsonschema validator installed): true,true; frames under TOOL_FACTORY_HOME: true; jpg 320x240 18254 bytes

@@ -1,0 +1,117 @@
+### baseline: unchanged copy
+$ (cd copy) true
+$ node factory/bin/factory.mjs test --rules
+PASS rules
+exit=0
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+### no-contract: atom digest missing required contract
+$ (cd copy) jq 'del(.contract)' atoms/digest/manifest.json > m && mv m atoms/digest/manifest.json
+$ node factory/bin/factory.mjs test --rules
+FAIL rule manifest-matches-schema: atoms/digest/manifest.json: / lacks contract
+FAIL rule tools-call-only-uses: tools/youtube/manifest.json: tool youtube uses digest, which is not an atom.
+exit=1
+$ node factory/bin/factory.mjs list
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+invalid atoms/digest/manifest.json: / lacks contract
+exit=0
+
+### no-needs-paid: atom frames needs lacks paid
+$ (cd copy) jq 'del(.needs.paid)' atoms/frames/manifest.json > m && mv m atoms/frames/manifest.json
+$ node factory/bin/factory.mjs test --rules
+FAIL rule manifest-matches-schema: atoms/frames/manifest.json: /needs lacks paid
+FAIL rule tools-call-only-uses: tools/youtube/manifest.json: tool youtube uses frames, which is not an atom.
+exit=1
+$ node factory/bin/factory.mjs list
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+invalid atoms/frames/manifest.json: /needs lacks paid
+exit=0
+
+### no-adapters: tool youtube missing adapters
+$ (cd copy) jq 'del(.adapters)' tools/youtube/manifest.json > m && mv m tools/youtube/manifest.json
+$ node factory/bin/factory.mjs test --rules
+FAIL rule manifest-matches-schema: tools/youtube/manifest.json: / lacks adapters
+exit=1
+$ node factory/bin/factory.mjs list
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+invalid tools/youtube/manifest.json: / lacks adapters
+exit=0
+
+### bad-kind: atom frames kind=bogus
+$ (cd copy) jq '.kind="bogus"' atoms/frames/manifest.json > m && mv m atoms/frames/manifest.json
+$ node factory/bin/factory.mjs test --rules
+FAIL rule manifest-matches-schema: atoms/frames/manifest.json: /kind is not one of pipeline, skill, transform, model, observe, act
+FAIL rule tools-call-only-uses: tools/youtube/manifest.json: tool youtube uses frames, which is not an atom.
+exit=1
+$ node factory/bin/factory.mjs list
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+invalid atoms/frames/manifest.json: /kind is not one of pipeline, skill, transform, model, observe, act
+exit=0
+
+### atom-tool-kind: atom frames kind=pipeline
+$ (cd copy) jq '.kind="pipeline"' atoms/frames/manifest.json > m && mv m atoms/frames/manifest.json
+$ node factory/bin/factory.mjs test --rules
+FAIL rule manifest-matches-schema: atoms/frames/manifest.json: /kind pipeline is not a kind of atom
+FAIL rule tools-call-only-uses: tools/youtube/manifest.json: tool youtube uses frames, which is not an atom.
+exit=1
+$ node factory/bin/factory.mjs list
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+invalid atoms/frames/manifest.json: /kind pipeline is not a kind of atom
+exit=0
+
+### tool-atom-kind: tool youtube kind=transform
+$ (cd copy) jq '.kind="transform"' tools/youtube/manifest.json > m && mv m tools/youtube/manifest.json
+$ node factory/bin/factory.mjs test --rules
+FAIL rule manifest-matches-schema: tools/youtube/manifest.json: /kind transform is not a kind of tool
+exit=1
+$ node factory/bin/factory.mjs list
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+invalid tools/youtube/manifest.json: /kind transform is not a kind of tool
+exit=0
+
+### atom-uses: atom frames gains uses
+$ (cd copy) jq '.uses=["see"]' atoms/frames/manifest.json > m && mv m atoms/frames/manifest.json
+$ node factory/bin/factory.mjs test --rules
+FAIL rule manifest-matches-schema: atoms/frames/manifest.json: / must not have uses
+FAIL rule tools-call-only-uses: tools/youtube/manifest.json: tool youtube uses frames, which is not an atom.
+exit=1
+$ node factory/bin/factory.mjs list
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+invalid atoms/frames/manifest.json: / must not have uses
+exit=0
+
+### model-no-model: atom digest drops model block
+$ (cd copy) jq 'del(.model)' atoms/digest/manifest.json > m && mv m atoms/digest/manifest.json
+$ node factory/bin/factory.mjs test --rules
+FAIL rule manifest-matches-schema: atoms/digest/manifest.json: / lacks model
+FAIL rule tools-call-only-uses: tools/youtube/manifest.json: tool youtube uses digest, which is not an atom.
+exit=1
+$ node factory/bin/factory.mjs list
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+invalid atoms/digest/manifest.json: / lacks model
+exit=0
+
+### extra-field: atom frames unknown field
+$ (cd copy) jq '.foo=1' atoms/frames/manifest.json > m && mv m atoms/frames/manifest.json
+$ node factory/bin/factory.mjs test --rules
+FAIL rule manifest-matches-schema: atoms/frames/manifest.json: /foo is not a known field
+FAIL rule tools-call-only-uses: tools/youtube/manifest.json: tool youtube uses frames, which is not an atom.
+exit=1
+$ node factory/bin/factory.mjs list
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+invalid atoms/frames/manifest.json: /foo is not a known field
+exit=0
+

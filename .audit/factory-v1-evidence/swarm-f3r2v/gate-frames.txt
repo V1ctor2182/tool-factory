@@ -1,0 +1,2 @@
+PASS frames
+sh $t  0.29s user 0.12s system 67% cpu 0.603 total

@@ -1,0 +1,12 @@
+✔ a corrupt run log line blocks a model atom call and names the file and line (30.637667ms)
+✖ a run log line with a costUsd that is a string blocks a model atom call and names the file and line (26.086417ms)
+✖ a run log line with a line that is a number blocks a model atom call and names the file and line (26.666375ms)
+✖ a run log line with a line that is null blocks a model atom call and names the file and line (25.751542ms)
+✖ a run log line with a startedAt that is a number blocks a model atom call and names the file and line (26.481ms)
+✖ a hook payload it cannot read blocks the call (21.987208ms)
+✖ failing tests:
+✖ a run log line with a costUsd that is a string blocks a model atom call and names the file and line (26.086417ms)
+✖ a run log line with a line that is a number blocks a model atom call and names the file and line (26.666375ms)
+✖ a run log line with a line that is null blocks a model atom call and names the file and line (25.751542ms)
+✖ a run log line with a startedAt that is a number blocks a model atom call and names the file and line (26.481ms)
+✖ a hook payload it cannot read blocks the call (21.987208ms)

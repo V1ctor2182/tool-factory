@@ -1,0 +1,32 @@
+$ digest make --transcript atoms/digest/test/fixtures/factory.json
+{"cacheHit":false,"costUsd":0.001,"visual":false,"err":null}
+exit=0
+$ digest make --transcript atoms/digest/test/fixtures/factory.json
+{"cacheHit":true,"costUsd":0.0,"visual":false,"err":null}
+exit=0
+$ digest make --transcript atoms/digest/test/fixtures/factory.json --image-notes /private/tmp/swarm-f3v/worker-12/notes1.json
+{"cacheHit":false,"costUsd":0.001,"visual":true,"err":null}
+exit=0
+$ digest make --transcript atoms/digest/test/fixtures/factory.json --image-notes /private/tmp/swarm-f3v/worker-12/notes1.json
+{"cacheHit":true,"costUsd":0.0,"visual":true,"err":null}
+exit=0
+$ digest make --transcript atoms/digest/test/fixtures/factory.json --image-notes /private/tmp/swarm-f3v/worker-12/notes2.json
+{"cacheHit":false,"costUsd":0.001,"visual":true,"err":null}
+exit=0
+$ digest make --transcript atoms/digest/test/fixtures/factory.json --image-notes /private/tmp/swarm-f3v/worker-12/notes-notime.json
+{"cacheHit":null,"costUsd":null,"visual":false,"err":"invalid_source"}
+exit=0
+$ append a line to prompts/digest.md in the scratch copy
+$ digest make --transcript atoms/digest/test/fixtures/factory.json --image-notes /private/tmp/swarm-f3v/worker-12/notes1.json
+{"cacheHit":false,"costUsd":0.001,"visual":true,"err":null}
+exit=0
+$ ls digest/cache
+947ffb4601241a21ffb9592fb515c03ef63020faa4b827e1a955a1fd08bdc4bc-sonnet-877434b461ca9285.json
+947ffb4601241a21ffb9592fb515c03ef63020faa4b827e1a955a1fd08bdc4bc-sonnet-c7bd87a1e0724f8a.json
+d7540e9e6b5685c3a8bf44a96d5a2c179b892d492cbd6f30c352ef1e59554bf9-sonnet-c3fe87b5051be86b.json
+e9df2cebbbdf736071625a09a944399c121c46549da2d8b885289449197e4bef-sonnet-c7bd87a1e0724f8a.json
+$ models passed
+sonnet
+sonnet
+sonnet
+sonnet

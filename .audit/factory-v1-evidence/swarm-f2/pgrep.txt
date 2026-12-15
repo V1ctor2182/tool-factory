@@ -1,0 +1,20 @@
+50432 /bin/zsh -c source /Users/victor/.claude/shell-snapshots/snapshot-zsh-1792957564442-igcj9v.sh 2>/dev/null || true && setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL 2>/dev/null || true && { \builtin unalias -- 'unsetenv'; \builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'cd /private/tmp/lanes/f2-7 && export TOOL_FACTORY_HOME=/private/tmp/lanes/f2-7/home && W=/private/tmp/swarm-f2/worker-7 && jq '"'"'.text="Goodbye from the Budget Lane." | .segments|=map(.text="Goodbye from the Budget Lane.")'"'"' $W/t1.json > $W/t2.json && jq -c '"'"'{text,segments}'"'"' $W/t2.json
+# watcher for claude -p processes with safe-mode
+( for i in $(seq 1 300); do pgrep -fl '"'"'safe-mode'"'"' ; sleep 0.01; done ) > $W/pgrep.txt 2>&1 &
+WP=$!
+( time TOOL_FACTORY_BUDGET_USD=0.0001 atoms/digest/bin/digest make --transcript $W/t2.json --json ) > $W/call2.out 2> $W/call2.err; echo exit $? | tee $W/call2.exit
+wait $WP; cat $W/call2.out; cat $W/call2.err; echo pgrep:; cat $W/pgrep.txt | head; tail -1 home/runs.jsonl
+# non-number
+echo ---nan; TOOL_FACTORY_BUDGET_USD=abc atoms/digest/bin/digest make --transcript $W/t2.json --json > $W/nan.out 2>$W/nan.err; echo exit $?; cat $W/nan.out $W/nan.err; tail -1 home/runs.jsonl
+echo ---nan-cached; TOOL_FACTORY_BUDGET_USD=abc atoms/digest/bin/digest make --transcript $W/t1.json --json; echo exit $?
+echo ---nan/inf; TOOL_FACTORY_BUDGET_USD=nan atoms/digest/bin/digest make --transcript $W/t2.json --json; echo exit $?; tail -1 home/runs.jsonl' < /dev/null && pwd -P >| /tmp/claude-b513-cwd
+50432 /bin/zsh -c source /Users/victor/.claude/shell-snapshots/snapshot-zsh-1792957564442-igcj9v.sh 2>/dev/null || true && setopt NO_EXTENDED_GLOB NO_BARE_GLOB_QUAL 2>/dev/null || true && { \builtin unalias -- 'unsetenv'; \builtin unset -f -- 'unsetenv'; } >/dev/null 2>&1 || true && eval 'cd /private/tmp/lanes/f2-7 && export TOOL_FACTORY_HOME=/private/tmp/lanes/f2-7/home && W=/private/tmp/swarm-f2/worker-7 && jq '"'"'.text="Goodbye from the Budget Lane." | .segments|=map(.text="Goodbye from the Budget Lane.")'"'"' $W/t1.json > $W/t2.json && jq -c '"'"'{text,segments}'"'"' $W/t2.json
+# watcher for claude -p processes with safe-mode
+( for i in $(seq 1 300); do pgrep -fl '"'"'safe-mode'"'"' ; sleep 0.01; done ) > $W/pgrep.txt 2>&1 &
+WP=$!
+( time TOOL_FACTORY_BUDGET_USD=0.0001 atoms/digest/bin/digest make --transcript $W/t2.json --json ) > $W/call2.out 2> $W/call2.err; echo exit $? | tee $W/call2.exit
+wait $WP; cat $W/call2.out; cat $W/call2.err; echo pgrep:; cat $W/pgrep.txt | head; tail -1 home/runs.jsonl
+# non-number
+echo ---nan; TOOL_FACTORY_BUDGET_USD=abc atoms/digest/bin/digest make --transcript $W/t2.json --json > $W/nan.out 2>$W/nan.err; echo exit $?; cat $W/nan.out $W/nan.err; tail -1 home/runs.jsonl
+echo ---nan-cached; TOOL_FACTORY_BUDGET_USD=abc atoms/digest/bin/digest make --transcript $W/t1.json --json; echo exit $?
+echo ---nan/inf; TOOL_FACTORY_BUDGET_USD=nan atoms/digest/bin/digest make --transcript $W/t2.json --json; echo exit $?; tail -1 home/runs.jsonl' < /dev/null && pwd -P >| /tmp/claude-b513-cwd

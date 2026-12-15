@@ -1,0 +1,34 @@
+head e2b146aad208054b8bd6f023802aa56eb7bd3185
+$ factory doctor
+ok  youtube
+ok  captions
+ok  digest      paid: claude
+ok  download
+ok  find-url
+ok  frames
+ok  see         paid: claude
+ok  transcribe  downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+ok  budget      spent $0.0000 of the $3.00 daily cap today
+exit=0
+$ PATH without /opt/homebrew/bin factory doctor
+red  youtube     uv is not on PATH. uses find-url, which is red. uses captions, which is red. uses download, which is red. uses transcribe, which is red. uses frames, which is red. uses see, which is red. uses digest, which is red
+red  captions    uv is not on PATH
+red  digest      uv is not on PATH. paid: claude
+red  download    uv is not on PATH
+red  find-url    uv is not on PATH
+red  frames      uv is not on PATH. ffmpeg is not on PATH
+red  see         uv is not on PATH. paid: claude
+red  transcribe  uv is not on PATH. downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+ok   budget      spent $0.0000 of the $3.00 daily cap today
+exit=1
+$ PATH=/private/tmp/f4r1-path (node uv claude security sh, no ffmpeg) factory doctor
+warn  youtube     uses frames, which is red
+ok    captions
+ok    digest      paid: claude
+ok    download
+ok    find-url
+red   frames      ffmpeg is not on PATH
+ok    see         paid: claude
+ok    transcribe  downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+ok    budget      spent $0.0000 of the $3.00 daily cap today
+exit=1

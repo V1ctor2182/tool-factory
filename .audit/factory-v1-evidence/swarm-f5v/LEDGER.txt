@@ -1,0 +1,8 @@
+L5,8,9 PASS
+L1,4,6 PASS
+L3 PASS episode and live search; notes: README says 104 s, real 136 s; podcast search defaults to YouTube and returned a song
+L0 PASS gates; uses checked both directions
+L2,7,10 PASS (recording 109 s)
+L12 PASS; note podcast SKILL.md says find-url lists matches but plain output has no titles (use --json)
+L11 ISSUES: atom() trusts JSON over nonzero exit (3 copies); plain get passes raw digest exit code; runner copied 3x (decision for Victor before a 4th tool)
+L13 perf PASS youtube +6.1% (captions noise), meeting-notes 12.8 s on 120 s

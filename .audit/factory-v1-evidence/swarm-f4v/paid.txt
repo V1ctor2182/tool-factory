@@ -1,0 +1,7 @@
+CMD: tools/call digest_make transcript=/private/tmp/lanes/f4-8/atoms/transcribe/test/expected/hello.json
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"factory youtube transcribe digest","version":"1"}}}
+{"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"{\"source\": \"/private/tmp/lanes/f4-8/atoms/transcribe/test/expected/hello.json\", \"transcriptPath\": \"/private/tmp/lanes/f4-8/atoms/transcribe/test/expected/hello.json\", \"model\": \"sonnet\", \"summary\": \"The recording is a brief greeting: the speaker says \\\"Hello from the Tool Factory.\\\" No further content, subjects, or details are given.\", \"chapters\": [{\"start\": 0, \"title\": \"Greeting from the Tool Factory\"}], \"keyPoints\": [\"The speaker greets the listener with \\\"Hello from the Tool Factory.\\\"\", \"The recording contains no other content.\"], \"costUsd\": 0.005643200000000001, \"cacheHit\": false}"}],"isError":false}}
+
+STDERR:
+--- runs.jsonl
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:48:07Z","ms":2779,"ok":true,"cacheHit":false,"costUsd":0.005643200000000001,"caller":"mcp"}

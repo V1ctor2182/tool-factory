@@ -1,0 +1,9 @@
+call 1:
+{"error": {"code": "model_error", "message": "claude exited 1: 0.250000"}}
+
+call 2:
+{"error": {"code": "model_error", "message": "claude exited 1: 0.250000"}}
+
+run log costUsd:
+{"verb":"make","ok":false,"costUsd":0.25}
+{"verb":"make","ok":false,"costUsd":0.25}

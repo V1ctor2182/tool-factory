@@ -1,0 +1,4 @@
+$ atoms/find-url/bin/find-url --json parse atoms/find-url/test/fixtures/ytsearch3-me-at-the-zoo.json
+{"error": {"code": "invalid_args", "message": "unrecognized arguments: --json"}}
+
+exit 0

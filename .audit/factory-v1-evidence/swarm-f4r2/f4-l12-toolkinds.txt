@@ -1,0 +1,71 @@
+$ zsh /private/tmp/swarm-f4r2/worker-12/scratch/kinds.sh /private/tmp/lanes/f4r2-12 /private/tmp/swarm-f4r2/worker-12/scratch
+=== A skill: manifest + SKILL.md only (expect PASS)
+PASS rules
+exit 0
+=== A2 skill with uses [] (expect PASS)
+PASS rules
+exit 0
+=== B skill with uses [see] (expect FAIL)
+FAIL rule manifest-matches-schema: tools/style/manifest.json: /uses has more than 0 items
+exit 1
+=== C skill with entry only (expect FAIL)
+FAIL rule manifest-matches-schema: tools/style/manifest.json: / must not have entry
+exit 1
+=== D skill with runtime only (expect FAIL)
+FAIL rule manifest-matches-schema: tools/style/manifest.json: / must not have runtime
+exit 1
+=== E skill with verbs only (expect FAIL)
+FAIL rule manifest-matches-schema: tools/style/manifest.json: / must not have verbs
+exit 1
+=== F skill with executable run script (expect FAIL)
+FAIL rule tool-kind-shape: tools/style/run: style is a skill tool, which holds SKILL.md and no script.
+exit 1
+=== G skill with executable nested script (expect FAIL)
+FAIL rule tool-kind-shape: tools/style/scripts/go.sh: style is a skill tool, which holds SKILL.md and no script.
+exit 1
+=== H skill with NON-executable helper.py (rule says no script)
+PASS rules
+exit 0
+=== H2 skill with NON-executable run file
+PASS rules
+exit 0
+=== I skill without SKILL.md (expect FAIL)
+FAIL rule tool-kind-shape: tools/style: style is a skill tool, but it has no SKILL.md.
+exit 1
+=== J skill tool claiming mcp and cli adapters
+PASS rules
+exit 0
+=== K pipeline without SKILL.md (expect FAIL)
+FAIL rule tool-kind-shape: tools/youtube: youtube is a pipeline tool, but it has no SKILL.md.
+exit 1
+=== L pipeline without entry (expect FAIL)
+FAIL rule manifest-matches-schema: tools/youtube/manifest.json: / lacks entry
+exit 1
+=== M pipeline without verbs (expect FAIL)
+FAIL rule manifest-matches-schema: tools/youtube/manifest.json: / lacks verbs
+exit 1
+=== N pipeline without uses (expect FAIL)
+FAIL rule manifest-matches-schema: tools/youtube/manifest.json: / lacks uses
+exit 1
+=== O pipeline with uses [] (expect FAIL)
+FAIL rule manifest-matches-schema: tools/youtube/manifest.json: /uses has fewer than 1 items
+exit 1
+=== P pipeline whose entry file is gone (expect FAIL)
+FAIL rule cli-contract: tools/youtube/run: the entry is missing or not executable.
+exit 1
+=== Q pipeline without runtime (expect FAIL)
+FAIL rule manifest-matches-schema: tools/youtube/manifest.json: / lacks runtime
+exit 1
+=== R atom kinded skill (expect FAIL)
+FAIL rule manifest-matches-schema: atoms/frames/manifest.json: / must not have runtime
+FAIL rule manifest-matches-schema: atoms/frames/manifest.json: / must not have entry
+FAIL rule manifest-matches-schema: atoms/frames/manifest.json: / must not have verbs
+FAIL rule manifest-matches-schema: atoms/frames/manifest.json: /kind skill is not a kind of atom
+exit 1
+=== S tool kinded act (expect FAIL)
+FAIL rule manifest-matches-schema: tools/youtube/manifest.json: /kind act is not a kind of tool
+exit 1
+=== T atom kinded pipeline (expect FAIL)
+FAIL rule manifest-matches-schema: atoms/frames/manifest.json: / lacks uses
+FAIL rule manifest-matches-schema: atoms/frames/manifest.json: /kind pipeline is not a kind of atom
+exit 1

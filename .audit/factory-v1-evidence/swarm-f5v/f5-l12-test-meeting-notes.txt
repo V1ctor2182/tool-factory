@@ -1,0 +1,3 @@
+$ sh tools/meeting-notes/test/test.sh
+PASS meeting-notes
+exit 0

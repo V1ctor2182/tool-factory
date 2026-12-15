@@ -1,0 +1,24 @@
+F2 lane 11, dependency rules. SHA 410566f6d37d8c137c735d8f47246be5a61857fe vs trunk f258edea.
+Verdict: ISSUES (no rule-2 breach; contract and doc drift, small cost and persistence gaps)
+
+Static checks (git diff f258edea..410566f)
+- tools/youtube/run imports only stdlib (run:6-13). It calls atoms only through bin_of() -> atoms/<name>/bin/<name> (run:31-32,38). Names called: captions (run:52), download (run:57), transcribe (run:59), digest (run:105,107). All four are in uses (tools/youtube/manifest.json:10). No factory_kit import, no atom src import, no other tool. PASS.
+- atoms/digest/src/digest.py imports stdlib plus factory_kit cli, paths, cache (digest.py:7-15). It reads contracts/digest.schema.json (digest.py:21), which "Who may use what" allows. No other atom. PASS.
+- kit change: AtomError gains cost_usd (cli.py:15-18), main logs costUsd from result or error (cli.py:64,71,75,89), runs.append adds caller from TOOL_FACTORY_CALLER (runs.py:8). Generic plumbing, no domain logic. PASS.
+- needs: digest declares bin claude and paid claude (atoms/digest/manifest.json:24). Tool declares none (tools/youtube/manifest.json:26), matching the ARCHITECTURE example. PASS.
+- Budget: digest checks it after the cache and before _claude (digest.py:100-105), then caps the call with --max-budget-usd at budget minus spent (digest.py:73). The tool passes no budget or home override, only TOOL_FACTORY_CALLER (run:35). The tool cannot skip it. PASS.
+- Runtime data: the tool writes transcripts to $TOOL_FACTORY_HOME/youtube/transcripts (run:62-67). claude runs with cwd $HOME/digest/tmp (digest.py:78) and --no-session-persistence (digest.py:72).
+
+Live capture /private/tmp/swarm-f2/worker-11/f2-l11-persist.txt (one paid call, $0.0075152)
+- No ~/.claude/projects dir and no ~/.claude.json project key for the lane path, before or after. Data home holds only runs.jsonl and digest/cache/<key>.json. The run log line has costUsd 0.0075152 and caller l11.
+
+Issues
+1. Contract drift. tools/youtube/manifest.json:24 says verb get outputs "digest". With --no-digest, run:100-101 prints a transcript, which is the form the skill uses. That breaks rule 1, one contract each, and an MCP schema derived from the manifest would be wrong. ARCHITECTURE's own flow has the same gap.
+2. The digest input drops "required": ["transcript"] (atoms/digest/manifest.json:16-20; the ARCHITECTURE example has it). The reason is that kit cli.py:41-43 turns required props into positionals, and the spec wants --transcript. So the manifest, the single source of truth, calls a required input optional. digest.py:39 covers it at runtime with invalid_args.
+3. noDigest vs digest. tools/youtube/manifest.json:19 differs from the ARCHITECTURE example "digest": boolean. It is justified, since the ARCHITECTURE flow and the spec both say --no-digest. ARCHITECTURE.md Part 2 Manifests was not updated, so the docs now drift.
+4. uses is [captions, download, transcribe, digest], not the seven in ARCHITECTURE. Justified, since find-url, frames, and see are F3. "visual" is dropped for the same reason. imageNotes and length are dropped from digest. The verb description "Digest for each video" became one video. All fit the F3 scope, but ARCHITECTURE is not marked as the target state.
+5. The cost log misses spend. On TimeoutExpired (digest.py:83-84) or non-JSON stdout (digest.py:87-88), AtomError carries cost 0. Any spend claude made is not logged, so _spent_today undercounts. Concurrent calls each get the full remaining cap (check, then spend), so parallel runs can overshoot the daily budget.
+6. The budget lives in digest, not in the kit. CLAUDE.md says "Model spend goes through the kit's budget", and the ARCHITECTURE kinds table says "Daily budget in the kit". Justified by build order PR 2 (adapter inline) and rule 7, with no second model atom yet. The budget sums runs.jsonl, not the budget.json the ARCHITECTURE layout lists.
+7. tools/youtube/test/skill-form.sh:11 runs claude -p without --no-session-persistence in /private/tmp/youtube-skill-*. ~/.claude/projects now holds -private-tmp-youtube-skill-TxuPTw, -dz35zj, -xxV59R. This is session data outside the data home, from a checked-in test script. It also does not set TOOL_FACTORY_HOME, so it logs to the default home.
+8. File boundary. The spec allows atoms/digest, tools/youtube, contracts/digest.schema.json, and kit/py. The diff also adds docs/plans/media/* for the review gate, which the spec requires, and docs/plans/factory-v1-trail.tsv. docs/plans/media/f2-review-render.py is a 110-line Pillow/pty renderer, code in docs that no boundary names. kit/py/.../cli.py changed, not only runs.py, but it is a run-log fix, so it is in scope.
+9. The skill form calls the tool's run --no-digest (tools/youtube/SKILL.md:12), not the atoms. The spec says "an agent calls the atoms up to the transcript". It is acceptable since it is the same tool, but it differs from the spec's wording.

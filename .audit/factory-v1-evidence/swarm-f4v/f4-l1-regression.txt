@@ -1,0 +1,18 @@
+Lane 1 regression. base=02c513f head=e0a9016. fresh TMPDIR and TOOL_FACTORY_HOME per script.
+base atoms-captions exit=0 last-line: PASS captions => PASS
+base atoms-digest exit=0 last-line: PASS digest => PASS
+base atoms-download exit=0 last-line: PASS download => PASS
+base atoms-find-url exit=0 last-line: PASS find-url => PASS
+base atoms-frames exit=0 last-line: PASS frames => PASS
+base atoms-see exit=0 last-line: PASS see => PASS
+base atoms-transcribe exit=0 last-line: PASS transcribe => PASS
+base tools-youtube exit=0 last-line: PASS youtube => PASS
+head atoms-captions exit=0 last-line: PASS captions => PASS
+head atoms-digest exit=0 last-line: PASS digest => PASS
+head atoms-download exit=0 last-line: PASS download => PASS
+head atoms-find-url exit=0 last-line: PASS find-url => PASS
+head atoms-frames exit=0 last-line: PASS frames => PASS
+head atoms-see exit=0 last-line: PASS see => PASS
+head atoms-transcribe exit=0 last-line: PASS transcribe => PASS
+head tools-youtube exit=0 last-line: PASS youtube => PASS
+head factory test: exit=0 => PASS (all 9 rows PASS)

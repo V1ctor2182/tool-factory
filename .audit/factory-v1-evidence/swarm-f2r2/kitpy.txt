@@ -1,0 +1,17 @@
+$ uv run --with pytest pytest kit/py/test -v
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0 -- /Users/victor/.cache/uv/builds-v0/.tmp4dNrgU/bin/python
+rootdir: /private/tmp/lanes/f2r2-0/kit/py
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+kit/py/test/test_cache.py::test_put_then_get_returns_the_value_marked_as_a_hit PASSED [ 14%]
+kit/py/test/test_cache.py::test_missing_key_returns_none PASSED          [ 28%]
+kit/py/test/test_cache.py::test_write_that_fails_before_rename_leaves_no_entry PASSED [ 42%]
+kit/py/test/test_cache.py::test_process_killed_mid_write_leaves_no_entry_and_a_rerun_converges PASSED [ 57%]
+kit/py/test/test_cli.py::test_a_required_x_flag_input_is_a_flag_and_the_rest_stay_positional PASSED [ 71%]
+kit/py/test/test_cli.py::test_a_missing_required_flag_is_invalid_args PASSED [ 85%]
+kit/py/test/test_cli.py::test_a_missing_required_positional_is_invalid_args PASSED [100%]
+
+============================== 7 passed in 0.10s ===============================
+exit: 0

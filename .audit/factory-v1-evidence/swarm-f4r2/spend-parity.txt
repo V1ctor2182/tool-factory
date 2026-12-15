@@ -1,0 +1,24 @@
+case 1: {"startedAt":"2026-10-25T01:00:00Z","costUsd":1} {"startedAt":"2026-10-25T02:00:00Z","costUsd":null} {"startedAt":"2026-10-25T02:00:00Z"} 
+hook 1
+kit  1.0
+case 2: {"startedAt":"2026-10-25T01:00:00Z","costUsd":1} {"startedAt":"2026-10-25T01:00:00Z","costUsd":"2"} 
+hook "12"
+kit  THROWS TypeError unsupported operand type(s) for +: 'int' and 'str'
+case 3: {"startedAt":"2026-10-25T01:00:00Z","costUsd":1} 5 
+hook 1
+kit  THROWS AttributeError 'int' object has no attribute 'get'
+case 4: {"startedAt":"2026-10-25T01:00:00Z","costUsd":1} null 
+hook THROWS Cannot read properties of null (reading 'startedAt')
+kit  THROWS AttributeError 'NoneType' object has no attribute 'get'
+case 5: {"startedAt":"2026-10-25T01:00:00Z","costUsd":1} {"costUsd":9} 
+hook 1
+kit  1
+case 6: {"startedAt":"2026-10-25T01:00:00Z","costUsd":-5} {"startedAt":"2026-10-25T01:00:00Z","costUsd":4} 
+hook -1
+kit  -1
+case 7: {"startedAt":"2026-10-25T01:00:00Z","costUsd":1} {"startedAt":12,"costUsd":1} 
+hook THROWS r.startedAt?.startsWith is not a function
+kit  THROWS AttributeError 'int' object has no attribute 'startswith'
+case 8: {"startedAt":"2026-10-25T01:00:00Z","costUsd":true} 
+hook 1
+kit  1

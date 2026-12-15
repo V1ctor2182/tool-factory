@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0
+rootdir: /private/tmp/lanes/f3r2v/kit/py
+configfile: pyproject.toml
+collected 33 items
+
+kit/py/test/test_cache.py ....                                           [ 12%]
+kit/py/test/test_cli.py ...                                              [ 21%]
+kit/py/test/test_model.py ..........................                     [100%]
+
+============================== 33 passed in 1.41s ==============================

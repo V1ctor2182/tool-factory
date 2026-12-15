@@ -63,4 +63,30 @@ jq '.states[0].actions[0] = {"do": "hover"}' "$steps" > "$out/bad.json"
 if "$bin" capture "$out/bad.json" --json > "$out/bad-out.json"; then fail "a hover with no selector exited 0"; fi
 [ "$(jq -r .error.code "$out/bad-out.json")" = invalid_args ] || fail "a steps file that breaks the schema did not report invalid_args"
 
+cat > "$out/scroll.json" <<EOF
+{"url": "file://$test_dir/fixtures/scroll-timeline.html", "target": "#bar",
+ "states": [{"name": "top", "actions": []}, {"name": "end", "actions": [{"do": "scroll", "selector": "#end"}]}]}
+EOF
+"$bin" capture "$out/scroll.json" --json > "$out/scroll-out.json" || fail "a scroll-driven animation failed the capture: $(jq -c .error "$out/scroll-out.json")"
+if cmp -s "$(jq -r '.states[0].screenshot' "$out/scroll-out.json")" "$(jq -r '.states[1].screenshot' "$out/scroll-out.json")"; then
+	fail "the scroll-driven bar looks the same at the top and the end of the page"
+fi
+
+echo '<!doctype html><div id="t"><button id="b" style="display: none">hidden</button></div>' > "$out/hidden.html"
+echo '{"url": "file://'"$out"'/hidden.html", "target": "#t", "states": [{"name": "press hidden", "actions": [{"do": "click", "selector": "#b"}]}]}' > "$out/hidden.json"
+start=$(date +%s)
+if "$bin" capture "$out/hidden.json" --json > "$out/hidden-out.json"; then fail "a click on a hidden element exited 0"; fi
+[ $(($(date +%s) - start)) -lt 15 ] || fail "a click on a hidden element took $(($(date +%s) - start))s to fail"
+[ "$(jq -r .error.code "$out/hidden-out.json")" = invalid_source ] || fail "a click on a hidden element did not report invalid_source: $(jq -c .error "$out/hidden-out.json")"
+jq -r .error.message "$out/hidden-out.json" | grep -q "state 'press hidden' action 0 (click).*not visible" || fail "the hidden-element error does not name the state, the action, and why: $(jq -r .error.message "$out/hidden-out.json")"
+
+mkfifo "$out/port"
+python3 -I "$test_dir/fixtures/stream-server.py" > "$out/port" &
+server=$!
+trap 'kill $server; rm -rf "$TOOL_FACTORY_HOME"' EXIT
+port=$(head -n 1 "$out/port")
+echo '{"url": "http://127.0.0.1:'"$port"'/", "target": "#t", "states": [{"name": "open streams", "actions": []}]}' > "$out/streams.json"
+"$bin" capture "$out/streams.json" --json > "$out/streams-out.json" \
+	|| fail "a page that holds a video and an event stream open failed the capture: $(jq -c .error "$out/streams-out.json")"
+
 echo "PASS page-record"

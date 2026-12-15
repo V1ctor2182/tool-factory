@@ -1,0 +1,109 @@
+$ curl http://127.0.0.1:4111/
+code=200
+exit=0 body=<!doctype html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initia
+
+$ curl -X POST -d x=1 http://127.0.0.1:4111/
+code=405
+exit=0 body=The dashboard is read-only. 
+
+$ curl -X PUT -d x=1 http://127.0.0.1:4111/
+code=405
+exit=0 body=The dashboard is read-only. 
+
+$ curl -X DELETE http://127.0.0.1:4111/
+code=405
+exit=0 body=The dashboard is read-only. 
+
+$ curl -X PATCH http://127.0.0.1:4111/
+code=405
+exit=0 body=The dashboard is read-only. 
+
+$ curl -X OPTIONS http://127.0.0.1:4111/
+code=405
+exit=0 body=The dashboard is read-only. 
+
+$ curl -I http://127.0.0.1:4111/
+code=200
+exit=0 body=HTTP/1.1 200 OK content-type: text/html; charset=utf-8 cache-control: no-store x-content-type-options: nosniff Date:
+
+$ curl --path-as-is http://127.0.0.1:4111/../../etc/passwd
+code=404
+exit=0 body=Not found. The dashboard has one page, /. 
+
+$ curl --path-as-is http://127.0.0.1:4111/%2e%2e/%2e%2e/etc/passwd
+code=404
+exit=0 body=Not found. The dashboard has one page, /. 
+
+$ curl --path-as-is http://127.0.0.1:4111/%2e%2e%2f%2e%2e%2fetc%2fpasswd
+code=404
+exit=0 body=Not found. The dashboard has one page, /. 
+
+$ curl --path-as-is http://127.0.0.1:4111/index.html
+code=404
+exit=0 body=Not found. The dashboard has one page, /. 
+
+$ curl --path-as-is http://127.0.0.1:4111/server.mjs
+code=404
+exit=0 body=Not found. The dashboard has one page, /. 
+
+$ curl --path-as-is http://127.0.0.1:4111//etc/passwd
+code=404
+exit=0 body=Not found. The dashboard has one page, /. 
+
+$ curl http://127.0.0.1:4111/?x=../../etc/passwd
+code=200
+exit=0 body=<!doctype html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initia
+
+$ curl -H Host: attacker.example http://127.0.0.1:4111/
+code=421
+exit=0 body=This dashboard answers only on 127.0.0.1 or localhost. 
+
+$ curl -H Host: 127.0.0.1.attacker.example:4111 http://127.0.0.1:4111/
+code=421
+exit=0 body=This dashboard answers only on 127.0.0.1 or localhost. 
+
+$ curl -H Host: localhost:4111 http://127.0.0.1:4111/
+code=200
+exit=0 body=<!doctype html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initia
+
+$ curl -H Host: 127.0.0.1 http://127.0.0.1:4111/
+code=421
+exit=0 body=This dashboard answers only on 127.0.0.1 or localhost. 
+
+$ curl -H Host: http://127.0.0.1:4111/
+code=400
+exit=0 body=
+
+$ curl -H Origin: https://evil.example http://127.0.0.1:4111/
+code=200
+exit=0 body=<!doctype html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initia
+
+$ curl -H Origin: https://evil.example -H Sec-Fetch-Site: cross-site -X POST http://127.0.0.1:4111/
+code=405
+exit=0 body=The dashboard is read-only. 
+
+$ curl -D - -H Origin: https://evil.example http://127.0.0.1:4111/
+HTTP/1.1 200 OK
+content-type: text/html; charset=utf-8
+cache-control: no-store
+x-content-type-options: nosniff
+Date: Sun, 25 Oct 2026 23:59:48 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+code=200
+exit=0 body=<!doctype html> <html lang="en"> <head> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initia
+
+HTTP/1.1 200 OK
+content-type: text/html; charset=utf-8
+cache-control: no-store
+--- absolute-form with path traversal
+HTTP/1.1 404 Not Found
+HTTP/1.1 404 Not Found
+--- other interfaces
+en0=192.168.88.248
+code=000
+exit=7
+code=000
+exit=7

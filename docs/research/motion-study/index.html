@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-page-graph-intro="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#hero" data-jump="hero">victor/studio <span>Motion study</span></a>
+  <span class="bar-note">Atomic parts, plugged together</span>
+</header>
+
+<div class="stage" aria-hidden="true">
+  <canvas class="graph"></canvas>
+  <canvas class="fluid"></canvas>
+  <div class="glabels"></div>
+</div>
+
+<nav class="side" aria-label="Sections"><ol></ol></nav>
+
+<svg class="wires" aria-hidden="true"></svg>
+<div class="page-host">
+<section id="hero" class="hero" tabindex="-1" aria-label="Index">
+  <div class="hero-sticky">
+    <div class="bento">
+      <div class="wordmark"><span class="wm">Atomic</span><span class="tag">Everything small for compounding tools</span></div>
+      <div class="sidebar">
+        <nav class="index card" aria-label="Sections"><ol></ol></nav>
+        <div class="card stat product-card" aria-label="A 3D part. Hover to pull its parts apart, drag to rotate, click for the next part. Data mode pins each field to the part that owns it.">
+          <p class="stat-copy">Every atom owns one noun and returns one contract</p>
+          <div class="product-stage">
+            <canvas></canvas>
+            <svg class="product-wires"></svg>
+            <div class="product-labels"></div>
+          </div>
+          <div class="card-ui">
+            <div class="modes" role="group" aria-label="Mode">
+              <button data-mode="parts" aria-pressed="true">Parts</button>
+              <button data-mode="data" aria-pressed="false">Data</button>
+            </div>
+            <span class="cap product-name"></span>
+            <div class="swatches" role="group" aria-label="Colourway"></div>
+          </div>
+        </div>
+        <div class="card stat stream-card" aria-label="Requests arrive as a loose crowd, meet a guard line, and leave in four ordered lanes. Rejected requests vanish at the line and flash it.">
+          <p class="stat-copy">Every act asks first, on every single run</p>
+          <div class="stream-stage"><canvas></canvas></div>
+        </div>
+      </div>
+      <div class="slot"></div>
+    </div>
+  </div>
+</section>
+
+<main id="sections"></main>
+
+<footer class="foot">
+  <p>An original motion study. It rebuilds, in new code and with its own content, the interaction techniques measured on a scroll-driven marketing page.</p>
+</footer>
+</div>
+</body>
+</html>

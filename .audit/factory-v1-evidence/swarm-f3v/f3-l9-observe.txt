@@ -1,0 +1,28 @@
+### run 1
+$ atoms/find-url/bin/find-url search "me at the zoo" --limit 3 --json
+{"source": "me at the zoo", "items": [{"url": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "channel": "jawed"}, {"url": "https://www.youtube.com/watch?v=baOdXzTKscc", "id": "baOdXzTKscc", "title": "First video uploaded to YouTube turns 20 years old", "durationSec": 52, "channel": "KVUE"}, {"url": "https://www.youtube.com/watch?v=XSnqhM3ipI8", "id": "XSnqhM3ipI8", "title": "Original Video Of Me At The Zoo", "durationSec": 44, "channel": "TopX English • 6.5B views • 5 seconds ago ..."}], "cacheHit": false}
+exit=0
+stderr:
+### run 2
+$ atoms/find-url/bin/find-url search "me at the zoo" --limit 3 --json
+{"source": "me at the zoo", "items": [{"url": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "channel": "jawed"}, {"url": "https://www.youtube.com/watch?v=1sue-qilHTs", "id": "1sue-qilHTs", "title": "Mee at the zoo", "durationSec": 24, "channel": "Mee at the zoo ▷444m views 10days ago"}, {"url": "https://www.youtube.com/watch?v=baOdXzTKscc", "id": "baOdXzTKscc", "title": "First video uploaded to YouTube turns 20 years old", "durationSec": 52, "channel": "KVUE"}], "cacheHit": false}
+exit=0
+stderr:
+### runs.jsonl
+== /private/tmp/lanes/f3-9/home/runs.jsonl
+{"type":"atom","name":"find-url","verb":"search","kind":"observe","startedAt":"2026-10-25T22:42:44Z","ms":1213,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":null}
+{"type":"atom","name":"find-url","verb":"search","kind":"observe","startedAt":"2026-10-25T22:42:45Z","ms":863,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":null}
+### find under home matching find-url or cache
+/private/tmp/lanes/f3-9/home/find-url
+/private/tmp/lanes/f3-9/home/find-url/yt-dlp
+grep exit=0
+### full tree
+/private/tmp/lanes/f3-9/home
+/private/tmp/lanes/f3-9/home/runs.jsonl
+/private/tmp/lanes/f3-9/home/find-url
+/private/tmp/lanes/f3-9/home/find-url/yt-dlp
+### dir listing appended
+ 59968553      0 drwxr-xr-x   4 victor   wheel         128 Oct 25 18:42 home
+ 59980362      4 -rw-r--r--   1 victor   wheel         333 Oct 25 18:42 home/runs.jsonl
+ 59980326      0 drwxr-xr-x   3 victor   wheel          96 Oct 25 18:42 home/find-url
+ 59980327      0 drwxr-xr-x   2 victor   wheel          64 Oct 25 18:42 home/find-url/yt-dlp

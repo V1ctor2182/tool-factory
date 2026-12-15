@@ -1,0 +1,10 @@
+$ XDG_CACHE_HOME=/private/tmp/lanes/f1-11/xdg TOOL_FACTORY_HOME=/private/tmp/lanes/f1-11/home atoms/captions/bin/captions get https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+exit=0
+--- stdout lines:
+       1
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and
+--- stderr:
+--- files under XDG_CACHE_HOME (outside TOOL_FACTORY_HOME):
+--- files under TOOL_FACTORY_HOME:
+/private/tmp/lanes/f1-11/home/runs.jsonl
+/private/tmp/lanes/f1-11/home/captions/cache/Youtube-jNQXAC9IVRw-en.json

@@ -1,0 +1,11 @@
+Welcome everyone to the weekly product sync. We have four topics today: the launch schedule, the budget, hiring, and customer feedback. Let's start with the first one.
+
+Topic one, the launch schedule. The team has finished the beta build and testing is mostly done. Maria reported that two blocking bugs remain, both in the sign in flow. We decided to move the public launch from the third of November to the tenth of November so there is time to fix them. Maria owns the bug fixes and will report progress on Friday.
+
+Topic two, the budget. Daniel walked through the spending for the quarter. Cloud hosting costs came in about fifteen percent under plan, mostly because we shut down unused test servers. Marketing is on target. We agreed to keep the savings in reserve for now, and Daniel will prepare a short forecast for the next quarter by the end of the month.
+
+Topic three, hiring. We have two open roles, a backend engineer and a designer. Priya has screened twelve candidates for the engineering role and scheduled four final interviews next week. For the designer position, we have only three applicants, so we decided to post the job on two more boards. Priya owns both of those tasks.
+
+Topic four, customer feedback. Support received about eighty messages since the beta began. The most common request is a dark mode, followed by faster exports. Several customers praised the new onboarding tutorial. We decided to put dark mode on the roadmap for December. Alex will summarize the feedback into a one page report and share it with the whole team on Monday.
+
+That covers all four topics. Thanks everyone, and see you next week.

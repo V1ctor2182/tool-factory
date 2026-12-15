@@ -1,0 +1,25 @@
+$ cmd unit
+--stdout
+✔ the repo as it stands passes every rule (47.551875ms)
+✔ an atom that imports another atom fails atoms-import-only-kit (43.75725ms)
+✔ an atom that runs a binary its manifest leaves out fails declare-binaries (42.818625ms)
+✔ an observe atom that caches fails kind-decides-caching (56.757458ms)
+✔ a tool that calls an atom outside its uses fails tools-call-only-uses (47.766541ms)
+✔ an atom that runs a sibling CLI by path fails atoms-import-only-kit (44.566875ms)
+✔ a free atom that imports the model adapter under an alias fails kind-decides-cost (44.438083ms)
+✔ initialize answers with the tools capability (1.581625ms)
+✔ tools/list has one tool per verb, with the input schema from the manifest (0.510334ms)
+✔ tools/call runs the CLI and the run log names mcp as the caller (1651.757875ms)
+✔ tools/call with arguments outside the schema fails without running the CLI (0.20925ms)
+✔ an unknown tool is a JSON-RPC error (0.114167ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2070.066917
+--stderr
+--exit
+exit 0

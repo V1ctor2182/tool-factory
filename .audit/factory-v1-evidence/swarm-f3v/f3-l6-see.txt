@@ -1,0 +1,10 @@
+cmd: see describe <frame> --json
+exit 0
+{"model": "haiku", "images": [{"path": "/private/tmp/lanes/f3-6/home/frames/files/280cb385b84657c8cd83c30184a3b3f2c9b0c5e3bc2b46db5a799a50026c7070-0.3/frame-0001.jpg", "description": "A photo of a young man with short brown hair, wearing a dark navy shirt under a red and black zip jacket, standing outdoors in front of a metal railing. Behind him is a rocky wall on the left and a large gray animal, likely an elephant, partly visible in an enclosure with hay on the ground.", "text": ""}], "costUsd": 0.00026462, "cacheHit": false}
+
+--- runs.jsonl
+{"type":"atom","name":"download","verb":"get","kind":"transform","startedAt":"2026-10-25T22:42:48Z","ms":1910,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":null}
+{"type":"atom","name":"frames","verb":"get","kind":"transform","startedAt":"2026-10-25T22:42:52Z","ms":37,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":null}
+{"type":"atom","name":"see","verb":"describe","kind":"model","startedAt":"2026-10-25T22:42:56Z","ms":1909,"ok":true,"cacheHit":false,"costUsd":0.00026462,"caller":null}
+--- validate
+VALID

@@ -1,0 +1,4 @@
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f2r2-11/home-zero TOOL_FACTORY_CALL_BUDGET_USD=0 PATH=stub:$PATH atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-11/home-zero/t.json --json
+{"source": "fixtures/factory.json", "transcriptPath": "/private/tmp/lanes/f2r2-11/home-zero/t.json", "model": "sonnet", "summary": "s", "chapters": [{"start": 0, "title": "t"}], "keyPoints": ["k"], "costUsd": 0.011, "cacheHit": false}
+exit 0
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:12:09Z","ms":153,"ok":true,"cacheHit":false,"costUsd":0.011,"caller":null}

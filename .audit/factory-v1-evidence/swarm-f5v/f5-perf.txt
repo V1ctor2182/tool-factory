@@ -1,0 +1,33 @@
+F5 perf lane (n=13). Trunk F4 6d0d3ee1, head e4c03b07. Machine: 10 cores, load 2.1 to 4.5 (uptime before each run in raw-*.txt).
+Commands: tools/youtube/run 'https://www.youtube.com/watch?v=jNQXAC9IVRw' --json (verbless form works, default verb);
+tools/meeting-notes/run /private/tmp/lanes/f5-13-rec/meeting.aiff --json. /usr/bin/time -p, fresh TOOL_FACTORY_HOME per run
+(/private/tmp/lanes/f5-13-home-<side>-<tool>-<run>), interleaved trunk,head x3. One extra warmup head youtube run (verb "get") was discarded.
+Recording: say -r 100 -f s2.txt, 303 words, ffprobe 120.16 s.
+
+YOUTUBE wall seconds (real), per-atom ms (captions / digest), digest costUsd
+trunk 1: 7.37  (1921 / 3188) $0.005647  load 2.19 (cold uv/first run)
+head  1: 4.75  (1297 / 3046) $0.005513  load 2.10
+trunk 2: 4.68  (1330 / 2915) $0.005477  load 2.09
+head  2: 5.71  (2005 / 3282) $0.005725  load 2.16
+trunk 3: 4.94  (1133 / 3420) $0.005481  load 2.31
+head  3: 5.24  (1730 / 3152) $0.005503  load 3.72
+Median trunk 4.94 s (range 4.68-7.37). Median head 5.24 s (range 4.75-5.71). Delta +6.1%, under the 10% rule.
+Per-atom medians: captions trunk 1330 vs head 1730 ms (+400, network yt-dlp fetch, run-to-run range 1133-2005 overlaps);
+digest trunk 3188 vs head 3152 ms (equal). The whole gap is the captions network call; the code path is the same.
+n=3 per side, ranges overlap: no measurable difference. All runs exit 0, digest returned.
+
+MEETING-NOTES (head only, 120 s recording) wall seconds, transcribe ms / digest ms, digest costUsd
+run 1: 20.62 (14438 / 5707) $0.013963 load 3.83 (cold whisper model load, first run)
+run 2: 12.57 (6955 / 5453)  $0.010554 load 4.46
+run 3: 12.79 (6983 / 5655)  $0.010390 load 4.05
+Median 12.79 s (range 12.57-20.62), limit 90 s. Output checked: transcript 1732 chars, 26 segments, language set;
+digest had 7 chapters, 9 key points, summary names the launch date, budget, Maria and the migration, so the work happened.
+
+What bounds each number
+youtube: roughly 1.2-2 s yt-dlp captions network fetch plus about 3 s Sonnet digest call (network/model latency), plus ~0.3-0.5 s
+uv and process startup. User CPU is only 1.5 s of 5 s wall, so it is I/O bound, not CPU. Not profiled with a CPU profiler.
+meeting-notes: about 7 s whisper.cpp large-v3-turbo-q5_0 transcription of 120 s audio (local CPU/GPU, ~17x realtime; not profiled
+further) plus ~5.5 s Sonnet digest call. First run adds ~7 s of cold model load into page cache.
+Caveats: n=3 per brief (checklist suggests 5); load varied 2.1 to 4.5 and other jobs ran on the box; trunk run 1 cold start inflates trunk mean but not the median.
+
+VERDICT: PASS on both rules (youtube +6.1% median, within noise; meeting-notes 12.79 s median, 20.62 s worst cold).

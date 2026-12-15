@@ -1,0 +1,9 @@
+not ok 1 - at the cap, a bare call is blocked
+not ok 2 - at the cap, a double-quoted entry path is blocked
+not ok 3 - at the cap, a single-quoted entry path is blocked
+not ok 4 - at the cap, factory run is blocked
+ok 5 - under the cap, a model atom call passes
+not ok 6 - a corrupt run log line blocks a model atom call and names the file and line
+not ok 7 - the hook accepts the same caps as the kit
+not ok 8 - a call to an act atom asks for confirmation, directly or through factory run
+ok 9 - the same call passes without a question while find-url is an observe atom

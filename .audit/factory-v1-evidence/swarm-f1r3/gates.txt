@@ -1,0 +1,3 @@
+captions exit 0
+download exit 0
+transcribe exit 0

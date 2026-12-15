@@ -1,0 +1,84 @@
+=== FP-shell-if-fi: expect=PASS got=PASS OK
+PASS rules
+
+=== FP-shell-case-esac: expect=PASS got=PASS OK
+PASS rules
+
+=== FP-shell-for-done: expect=PASS got=PASS OK
+PASS rules
+
+=== FP-shell-elif: expect=PASS got=PASS OK
+PASS rules
+
+=== FP-atom-dict-key-other-name: expect=PASS got=PASS OK
+PASS rules
+
+=== FP-tool-dict-key-other-name: expect=PASS got=FAIL MISMATCH
+FAIL rule cli-contract: tools/probe: probe has no test/test.sh.
+
+=== FP-tool-help-word: expect=PASS got=FAIL MISMATCH
+FAIL rule tools-call-only-uses: tools/probe/run:4: tool probe calls atom see, which its uses does not list.
+FAIL rule cli-contract: tools/probe: probe has no test/test.sh.
+
+=== FP-cache-docstring-free-of-cache: expect=PASS got=FAIL MISMATCH
+FAIL rule kind-decides-caching: atoms/find-url/src/find-url.py:129: find-url is an observe atom, which is never cached, but it builds a Cache.
+
+=== FP-atom-string-in-error: expect=PASS got=PASS OK
+PASS rules
+
+=== N-tuple-command: expect=FAIL got=FAIL OK
+FAIL rule declare-binaries: atoms/frames/src/frames.py:73: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== N-tuple-var: expect=FAIL got=FAIL OK
+FAIL rule declare-binaries: atoms/frames/src/frames.py:73: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== N-multiline-run: expect=FAIL got=FAIL OK
+FAIL rule declare-binaries: atoms/frames/src/frames.py:73: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== N-shlex-split: expect=FAIL got=FAIL OK
+FAIL rule declare-binaries: atoms/frames/src/frames.py:74: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== N-list-concat: expect=FAIL got=FAIL OK
+FAIL rule declare-binaries: atoms/frames/src/frames.py:73: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== N-check-call-alias-from: expect=FAIL got=FAIL OK
+FAIL rule declare-binaries: atoms/frames/src/frames.py:74: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== N-import-subprocess-in-func: expect=FAIL got=FAIL OK
+FAIL rule declare-binaries: atoms/frames/src/frames.py:75: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== N-shell-env-prefix: expect=FAIL got=FAIL OK
+FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs jq, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== N-shell-and-chain: expect=FAIL got=FAIL OK
+FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs jq, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== N-shell-subst-other-atom: expect=FAIL got=FAIL OK
+FAIL rule atoms-import-only-kit: atoms/digest/bin/digest:5: atom digest calls atom frames. Atoms import the kit, never each other.
+
+=== N-import-hyphen-atom: expect=FAIL got=FAIL OK
+FAIL rule atoms-import-only-kit: atoms/digest/src/digest.py:93: atom digest imports atom find-url. Atoms import the kit, never each other.
+
+=== N-from-dot-sibling: expect=FAIL got=FAIL OK
+FAIL rule atoms-import-only-kit: atoms/digest/src/digest.py:93: atom digest imports atom captions. Atoms import the kit, never each other.
+
+=== N-sys-path-insert-other: expect=FAIL got=FAIL OK
+FAIL rule atoms-import-only-kit: atoms/digest/src/digest.py:94: atom digest calls atom captions. Atoms import the kit, never each other.
+
+=== N-tool-imports-kit-from: expect=FAIL got=FAIL OK
+FAIL rule tools-call-only-uses: tools/youtube/run:246: tool youtube imports the kit. Tools call atom CLIs.
+
+=== N-free-atom-model-dotted: expect=FAIL got=FAIL OK
+FAIL rule declare-binaries: kit/py/src/factory_kit/model.py:85: frames runs claude, which needs.bin in atoms/frames/manifest.json does not declare.
+FAIL rule kind-decides-cost: atoms/frames: frames is a transform atom, which is free, but it imports the kit's model adapter.
+
+=== N-observe-cache-module-attr: expect=FAIL got=FAIL OK
+FAIL rule kind-decides-caching: atoms/find-url/src/find-url.py:129: find-url is an observe atom, which is never cached, but it builds a Cache.
+
+=== N-free-atom-claude-in-shell: expect=FAIL got=FAIL OK
+FAIL rule declare-binaries: atoms/frames/bin/frames:5: frames runs claude, which needs.bin in atoms/frames/manifest.json does not declare.
+FAIL rule kind-decides-cost: atoms/frames/bin/frames:5: frames is a transform atom, which is free, but it runs the paid backend claude.
+
+=== N-asyncio-exec: expect=FAIL got=FAIL OK
+FAIL rule declare-binaries: atoms/frames/src/frames.py:74: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+

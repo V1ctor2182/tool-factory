@@ -1,0 +1,10 @@
+## see describe (second frame t=10s)
+{"model": "haiku", "images": [{"path": "/private/tmp/swarm-f3v/worker-10/img/f10.jpg", "description": "A casual photo, likely a video frame, of a young man with short brown hair in a dark navy shirt under a red-and-dark jacket, looking toward the camera with his hands raised near the bottom of the frame. Behind him is a zoo enclosure with a large elephant standing on dirt ground, with metal railings, a rock wall, and trees in the background.", "text": ""}], "costUsd": 0.00034261000000000003, "cacheHit": false}
+exit 0
+## spend after
+0.00060663
+## digest make
+{"error": {"code": "budget_exceeded", "message": "The call reached its $0.0002 cap."}}
+exit 1
+## spend after
+0.006075830000000001

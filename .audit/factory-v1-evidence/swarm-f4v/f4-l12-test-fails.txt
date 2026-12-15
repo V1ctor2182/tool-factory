@@ -1,0 +1,5 @@
+$ (copy, atoms/frames/test/test.sh = exit 1) node factory/bin/factory.mjs test frames
+PASS rules
+FAIL atoms/frames/test/test.sh in 0.0 s
+  planted failure
+exit=1

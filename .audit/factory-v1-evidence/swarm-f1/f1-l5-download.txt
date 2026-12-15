@@ -1,0 +1,16 @@
+=== call 1: atoms/download/bin/download get https://www.youtube.com/watch?v=jNQXAC9IVRw --audio --json
+--- stdout
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "path": "/private/tmp/lanes/f1-5/home/download/files/Youtube-jNQXAC9IVRw-audio.m4a", "kind": "audio", "extractor": "Youtube", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "cacheHit": false}
+--- stderr
+--- exit 0
+=== call 2: atoms/download/bin/download get https://www.youtube.com/watch?v=jNQXAC9IVRw --audio --json
+--- stdout
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "path": "/private/tmp/lanes/f1-5/home/download/files/Youtube-jNQXAC9IVRw-audio.m4a", "kind": "audio", "extractor": "Youtube", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "cacheHit": true}
+--- stderr
+--- exit 0
+/private/tmp/swarm-f1/worker-5/o1.json valid
+/private/tmp/swarm-f1/worker-5/o2.json valid
+=== checks
+duration=19.063583
+-rw-r--r--@ 1 victor  wheel  309156 Oct 25 16:50 /private/tmp/lanes/f1-5/home/download/files/Youtube-jNQXAC9IVRw-audio.m4a
+same-path under-home

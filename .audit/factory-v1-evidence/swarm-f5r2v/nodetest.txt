@@ -1,0 +1,12 @@
+✔ a call to an act atom asks for confirmation, directly or through factory run (103.61ms)
+✔ the same call passes without a question while find-url is an observe atom (30.661875ms)
+✔ doctor warns when a model is not in the Hugging Face cache (46.287708ms)
+✔ doctor passes a model that is in the Hugging Face cache (44.783709ms)
+ℹ tests 77
+ℹ suites 0
+ℹ pass 77
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7497.950666

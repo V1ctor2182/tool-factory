@@ -1,0 +1,24 @@
+== baseline then hit
+$ /private/tmp/swarm-f2r2/worker-12/copy/atoms/digest/bin/digest make --transcript /private/tmp/swarm-f2r2/worker-12/copy/atoms/digest/test/fixtures/factory.json --json
+{"cacheHit":false,"costUsd":0.013,"model":"sonnet"}
+stub calls:        1
+$ /private/tmp/swarm-f2r2/worker-12/copy/atoms/digest/bin/digest make --transcript /private/tmp/swarm-f2r2/worker-12/copy/atoms/digest/test/fixtures/factory.json --json
+{"cacheHit":true,"costUsd":0.0,"model":"sonnet"}
+stub calls:        1
+== append a sentence to prompts/digest.md (in scratch copy)
+$ /private/tmp/swarm-f2r2/worker-12/copy/atoms/digest/bin/digest make --transcript /private/tmp/swarm-f2r2/worker-12/copy/atoms/digest/test/fixtures/factory.json --json
+{"cacheHit":false,"costUsd":0.013,"model":"sonnet"}
+stub calls:        2
+== change model default sonnet->haiku in copy manifest
+$ /private/tmp/swarm-f2r2/worker-12/copy/atoms/digest/bin/digest make --transcript /private/tmp/swarm-f2r2/worker-12/copy/atoms/digest/test/fixtures/factory.json --json
+{"cacheHit":false,"costUsd":0.013,"model":"haiku"}
+stub calls:        3
+== change segment end time only (not part of hashed text)
+$ /private/tmp/swarm-f2r2/worker-12/copy/atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-12/home-b/e.json --json
+{"cacheHit":true,"costUsd":0.0,"model":"haiku"}
+stub calls:        3
+cache files:
+(eval):10: no matches found: /private/tmp/lanes/f2r2-12/home-b/*/digest/cache
+/private/tmp/lanes/f2r2-12/home-b/digest/cache/d7540e9e6b5685c3a8bf44a96d5a2c179b892d492cbd6f30c352ef1e59554bf9-sonnet-a48114f0e8f5136b.json
+/private/tmp/lanes/f2r2-12/home-b/digest/cache/d7540e9e6b5685c3a8bf44a96d5a2c179b892d492cbd6f30c352ef1e59554bf9-haiku-3ff50abe8a9a1376.json
+/private/tmp/lanes/f2r2-12/home-b/digest/cache/d7540e9e6b5685c3a8bf44a96d5a2c179b892d492cbd6f30c352ef1e59554bf9-sonnet-3ff50abe8a9a1376.json

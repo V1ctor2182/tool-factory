@@ -1,0 +1,2 @@
+PASS captions
+sh $t  2.47s user 0.34s system 60% cpu 4.629 total

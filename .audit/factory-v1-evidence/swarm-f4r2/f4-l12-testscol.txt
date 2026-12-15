@@ -1,0 +1,6 @@
+=== rm atoms/frames/test/test.sh; factory test --rules
+FAIL rule cli-contract: atoms/frames: frames has no test/test.sh.
+exit 1
+=== rm tools/youtube/test/test.sh; factory test --rules
+FAIL rule cli-contract: tools/youtube: youtube has no test/test.sh.
+exit 1

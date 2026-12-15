@@ -1,0 +1,22 @@
+SHA bf860b6b1307b29b5e2f24a1a231ba86c3268b8f
+TOOL_FACTORY_HOME=/private/tmp/lanes/f1-10/home
+$ HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 atoms/captions/bin/captions get https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+--- stdout
+{"error": {"code": "network_error", "message": "('Unable to connect to proxy', NewConnectionError(\"HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused\"))"}}
+--- stderr
+WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (1/3)...
+WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (2/3)...
+WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (3/3)...
+WARNING: [youtube] jNQXAC9IVRw: Unable to download webpage: ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")) (caused by ProxyError('(\'Unable to connect to proxy\', NewConnectionError("HTTPSConnection(host=\'127.0.0.1\', port=9): Failed to establish a new connection: [Errno 61] Connection refused"))')); please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U. Giving up after 3 retries
+WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (1/3)...
+WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (2/3)...
+WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (3/3)...
+ERROR: [youtube] jNQXAC9IVRw: Unable to download API page: ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")) (caused by ProxyError('(\'Unable to connect to proxy\', NewConnectionError("HTTPSConnection(host=\'127.0.0.1\', port=9): Failed to establish a new connection: [Errno 61] Connection refused"))')); please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+--- exit 1
+--- data home listing
+/private/tmp/lanes/f1-10/home
+/private/tmp/lanes/f1-10/home/captions
+/private/tmp/lanes/f1-10/home/captions/cache
+/private/tmp/lanes/f1-10/home/captions/tmp
+/private/tmp/lanes/f1-10/home/runs.jsonl
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T20:50:18Z","ms":115,"ok":false,"cacheHit":false,"error":"network_error"}

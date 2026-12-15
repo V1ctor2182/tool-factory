@@ -1,0 +1,25 @@
+neg exit 0
+{"source": "fixtures/factory.json", "transcriptPath": "/private/tmp/lanes/f2r3/atoms/digest/test/fixtures/factory.json", "model": "sonnet", "summary": "Atoms and tools.", "chapters": [{"start": 0, "title": "Intro"}], "keyPoints": ["Tools call atoms."], "costUsd": 0.25, "cacheHit": false}
+
+calls:        1
+runs.jsonl:
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:26:32Z","ms":128,"ok":true,"cacheHit":false,"costUsd":0.25,"caller":null}
+ok -- validation done
+SCHEMA_OK
+cap arg:
+--max-budget-usd
+0.250000
+zero exit 1
+{"error": {"code": "budget_exceeded", "message": "The call cap rounds to $0.000000, and claude needs more than $0. Raise TOOL_FACTORY_CALL_BUDGET_USD or TOOL_FACTORY_BUDGET_USD."}}
+
+run:2: no such file or directory: /private/tmp/swarm-f2r3-verify/calls-zero
+calls: 0
+runs.jsonl:
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:26:33Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"budget_exceeded","caller":null}
+tiny exit 1
+{"error": {"code": "budget_exceeded", "message": "The call cap rounds to $0.000000, and claude needs more than $0. Raise TOOL_FACTORY_CALL_BUDGET_USD or TOOL_FACTORY_BUDGET_USD."}}
+
+run:2: no such file or directory: /private/tmp/swarm-f2r3-verify/calls-tiny
+calls: 0
+runs.jsonl:
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:26:33Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"budget_exceeded","caller":null}

@@ -1,0 +1,32 @@
+$ factory link youtube --bin
+linked /private/tmp/lanes/f4r2-7-bin/youtube -> /private/tmp/lanes/f4r2-6/tools/youtube/run
+exit 0
+total 0
+drwxr-xr-x@   3 victor  wheel    96 Oct 25 19:10 .
+drwxr-xr-x@ 114 victor  wheel  3648 Oct 25 19:10 ..
+lrwxr-xr-x@   1 victor  wheel    43 Oct 25 19:10 youtube -> /private/tmp/lanes/f4r2-6/tools/youtube/run
+[
+  {
+    "name": "youtube",
+    "socket": "bin",
+    "path": "/private/tmp/lanes/f4r2-7-bin/youtube",
+    "target": "/private/tmp/lanes/f4r2-6/tools/youtube/run",
+    "linkedAt": "2026-10-25T23:10:37.347Z"
+  }
+]
+$ youtube <url> --no-digest --json
+exit 0
+--- stdout
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to say", "segments": [{"start": 1.2, "end": 3.36, "text": "All right, so here we are, in front of the elephants"}, {"start": 5.32, "end": 7.97, "text": "the cool thing about these guys is that they have really..."}, {"start": 7.97, "end": 12.62, "text": "really really long trunks"}, {"start": 12.62, "end": 14.37, "text": "and that's cool"}, {"start": 14.42, "end": 15.73, "text": "(baaaaaaaaaaahhh!!)"}, {"start": 16.88, "end": 18.88, "text": "and that's pretty much all there is to say"}], "cacheHit": false}
+
+--- stderr
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+$ contracts/check transcript l7-out.json
+exit 0
+$ unlink
+unlinked /private/tmp/lanes/f4r2-7-bin/youtube
+exit 0
+total 0
+drwxr-xr-x@   2 victor  wheel    64 Oct 25 19:10 .
+drwxr-xr-x@ 114 victor  wheel  3648 Oct 25 19:10 ..
+[]

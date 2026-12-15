@@ -1,0 +1,29 @@
+SHA e2e88915ae3c67044f22b1931da69a2a6c403863
+COMMAND: export TOOL_FACTORY_HOME=/private/tmp/lanes/f2r2-3/home; tools/youtube/run 'https://www.youtube.com/watch?v=7VE8U3Z_av8' --json
+EXIT CODE: 0
+--- STDOUT
+{"source": "https://www.youtube.com/watch?v=7VE8U3Z_av8", "transcriptPath": "/private/tmp/lanes/f2r2-3/home/youtube/transcripts/94e1cf9c564e3d130d50a0cefdaddf68.json", "model": "sonnet", "summary": "This is a recitation of the humorous poem \"Sick\" in which little Peggy Ann McKay says she cannot go to school because she is ill. She lists a long string of exaggerated ailments, including the measles, the mumps, chicken pox, a sprained ankle, a broken leg, a stiff neck and a shrunken brain. At the end she hears that today is Saturday, and she drops the act, says goodbye and goes out to play.", "chapters": [{"start": 0, "title": "Peggy and McKay can't go to school"}, {"start": 15, "title": "Measles, mumps, chicken pox and flu"}, {"start": 42, "title": "Aches, sprains and broken bones"}, {"start": 62, "title": "Numb toes, weak voice and shrunken brain"}, {"start": 98, "title": "The Saturday reveal"}], "keyPoints": ["Peggy and McKay say they cannot go to school because they are sick.", "The listed ailments include measles, mumps, a gash, a rash, purple bumps and 17 chicken pox.", "The complaints grow more absurd, such as a belly button caving in and a temperature of 108.", "The speaker claims to be going blind, to have a broken left leg and to have a hole inside an ear.", "The ailments are cut off when the speaker learns that today is Saturday.", "The speaker then says goodbye and goes out to play."], "costUsd": 0.0089698, "cacheHit": false}
+--- STDERR
+youtube: captions get https://www.youtube.com/watch?v=7VE8U3Z_av8
+youtube: no captions, so downloading the audio
+youtube: transcribe file /private/tmp/lanes/f2r2-3/home/download/files/Youtube-7VE8U3Z_av8-audio.m4a
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999434)
+ggml_metal_free: deallocating
+youtube: digest make --transcript /private/tmp/lanes/f2r2-3/home/youtube/transcripts/94e1cf9c564e3d130d50a0cefdaddf68.json
+--- ffprobe duration
+131.982222
+--- VALIDATION (jsonschema Draft2020-12 vs contracts/*.schema.json)
+digest schema errors: 0 []
+transcript schema errors: 0 []
+duration 131.982222 method whisper
+max seg end 131.98 all<=dur True
+seg starts monotonic True start<end True
+chapter starts [0, 15, 42, 62, 98] sorted True strict True inside True
+chapter starts match a segment start [True, False, False, False, False]
+--- runs.jsonl
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:09:19Z","ms":1989,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"no_captions","caller":"youtube"}
+{"type":"atom","name":"download","verb":"get","kind":"transform","startedAt":"2026-10-25T22:09:27Z","ms":7129,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"transcribe","verb":"file","kind":"transform","startedAt":"2026-10-25T22:09:35Z","ms":27139,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:10:02Z","ms":4646,"ok":true,"cacheHit":false,"costUsd":0.0089698,"caller":"youtube"}

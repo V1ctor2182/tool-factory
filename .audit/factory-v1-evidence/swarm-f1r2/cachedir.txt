@@ -1,0 +1,30 @@
+$ XDG_CACHE_HOME=xdg UV_CACHE_DIR=~/.cache/uv atoms/captions/bin/captions get https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+exit=0
+stdout:
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and
+true
+stdout_lines= 1
+stderr:
+$ ... atoms/download/bin/download get https://www.youtube.com/watch?v=jNQXAC9IVRw --audio --json
+exit=0
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "path": "/private/tmp/lanes/f1r2-11/home/download/files/Youtube-jNQXAC9IVRw-audio.m4a", "kind": "audio", "extractor": "Youtube", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "bytes": 309156, "cacheHit": false}
+
+stdout_lines= 1
+stderr:
+## xdg contents
+/private/tmp/lanes/f1r2-11/xdg
+## home tree
+/private/tmp/lanes/f1r2-11/home
+/private/tmp/lanes/f1r2-11/home/captions
+/private/tmp/lanes/f1r2-11/home/captions/cache
+/private/tmp/lanes/f1r2-11/home/captions/cache/Youtube-jNQXAC9IVRw-en.json
+/private/tmp/lanes/f1r2-11/home/captions/tmp
+/private/tmp/lanes/f1r2-11/home/captions/yt-dlp
+/private/tmp/lanes/f1r2-11/home/download
+/private/tmp/lanes/f1r2-11/home/download/cache
+/private/tmp/lanes/f1r2-11/home/download/cache/Youtube-jNQXAC9IVRw-audio.json
+/private/tmp/lanes/f1r2-11/home/download/files
+/private/tmp/lanes/f1r2-11/home/download/files/Youtube-jNQXAC9IVRw-audio.m4a
+/private/tmp/lanes/f1r2-11/home/download/tmp
+/private/tmp/lanes/f1r2-11/home/download/yt-dlp
+/private/tmp/lanes/f1r2-11/home/runs.jsonl

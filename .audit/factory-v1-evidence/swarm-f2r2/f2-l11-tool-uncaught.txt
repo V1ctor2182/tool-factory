@@ -1,0 +1,8 @@
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f2r2-11/home-blocked (youtube is a file) PATH=stub:$PATH tools/youtube/run get 'https://www.youtube.com/watch?v=jNQXAC9IVRw' --json
+exit 1
+stdout:
+stderr (tail):
+    folder.mkdir(parents=True, exist_ok=True)
+  File "/Users/victor/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+NotADirectoryError: [Errno 20] Not a directory: '/private/tmp/lanes/f2r2-11/home-blocked/youtube/transcripts'

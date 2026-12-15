@@ -1,0 +1,1 @@
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "path": "/private/tmp/lanes/f3-10/home/download/files/Youtube-jNQXAC9IVRw-video.mp4", "kind": "video", "extractor": "Youtube", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "bytes": 629172, "cacheHit": false}

@@ -1,0 +1,24 @@
+=== HOME=/private/tmp/lanes/f2r2-5/homeA CMD: tools/youtube/run https://www.youtube.com/watch?v=jNQXAC9IVRw --no-digest --json
+--- stdout
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to say", "segments": [{"start": 1.2, "end": 3.36, "text": "All right, so here we are, in front of the elephants"}, {"start": 5.32, "end": 7.97, "text": "the cool thing about these guys is that they have really..."}, {"start": 7.97, "end": 12.62, "text": "really really long trunks"}, {"start": 12.62, "end": 14.37, "text": "and that's cool"}, {"start": 14.42, "end": 15.73, "text": "(baaaaaaaaaaahhh!!)"}, {"start": 16.88, "end": 18.88, "text": "and that's pretty much all there is to say"}], "cacheHit": false}
+--- stderr
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+--- exit 0
+--- runs.jsonl
+# /private/tmp/lanes/f2r2-5/homeA/runs.jsonl
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:09:20Z","ms":1856,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+--- digest lines: 0
+=== HOME=/private/tmp/lanes/f2r2-5/homeB CMD: tools/youtube/run transcript https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+--- stdout
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to say", "segments": [{"start": 1.2, "end": 3.36, "text": "All right, so here we are, in front of the elephants"}, {"start": 5.32, "end": 7.97, "text": "the cool thing about these guys is that they have really..."}, {"start": 7.97, "end": 12.62, "text": "really really long trunks"}, {"start": 12.62, "end": 14.37, "text": "and that's cool"}, {"start": 14.42, "end": 15.73, "text": "(baaaaaaaaaaahhh!!)"}, {"start": 16.88, "end": 18.88, "text": "and that's pretty much all there is to say"}], "cacheHit": false}
+--- stderr
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+--- exit 0
+--- runs.jsonl
+# /private/tmp/lanes/f2r2-5/homeB/runs.jsonl
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:09:22Z","ms":1231,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+--- digest lines: 0
+== schema a
+ok -- validation done
+== schema b
+ok -- validation done

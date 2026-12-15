@@ -1,0 +1,120 @@
+$ atoms/transcribe/bin/transcribe --help
+--stdout
+usage: transcribe [-h] {file,srt} ...
+
+Timed transcript of a local audio or video file, from whisper.cpp on this Mac.
+
+positional arguments:
+  {file,srt}
+    file      Transcribe one file. Prints the text, or the transcript with
+              --json. Cached by file hash, model, and language.
+    srt       Same as file, but prints SubRip subtitles. The --json output is
+              the transcript with the same subtitles in its srt field.
+
+options:
+  -h, --help  show this help message and exit
+--stderr
+exit=0
+
+$ atoms/transcribe/bin/transcribe file atoms/transcribe/test/fixtures/hello.aiff --json
+--stdout
+{"source": "/private/tmp/lanes/f2r2-7/atoms/transcribe/test/fixtures/hello.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "Hello from the Tool Factory.", "segments": [{"start": 0.0, "end": 1.24, "text": "Hello from the Tool Factory."}], "cacheHit": false}
+--stderr
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999759)
+ggml_metal_free: deallocating
+exit=0
+
+$ atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-7/home/t1.json --json
+--stdout
+{"source": "hello-real", "transcriptPath": "/private/tmp/lanes/f2r2-7/home/t1.json", "model": "sonnet", "summary": "The recording consists of a single greeting: \"Hello from the Tool Factory.\" No further content, subjects, or details are given.", "chapters": [{"start": 0, "title": "Greeting from the Tool Factory"}], "keyPoints": ["The recording is a brief greeting.", "The greeting says \"Hello from the Tool Factory.\""], "costUsd": 0.0055634, "cacheHit": false}
+--stderr
+exit=0
+
+### cap run, budget 0.0001
+$ atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-7/home/t2.json --json
+--stdout
+{"error": {"code": "budget_exceeded", "message": "Model spend today is $0.0056 of the $0.0001 budget. Set TOOL_FACTORY_BUDGET_USD to raise it."}}
+--stderr
+exit=1
+
+### budget=nan
+$ atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-7/home/t2.json --json
+--stdout
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: nan"}}
+--stderr
+exit=1
+
+### budget=inf
+$ atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-7/home/t2.json --json
+--stdout
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: inf"}}
+--stderr
+exit=1
+
+### budget=-1
+$ atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-7/home/t2.json --json
+--stdout
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: -1"}}
+--stderr
+exit=1
+
+stub argv lines after invalid:        0
+### default run 1
+$ atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-7/home/t2.json --json
+--stdout
+{"error": {"code": "model_error", "message": "claude exited 1: stub plain text failure"}}
+--stderr
+exit=1
+
+### default run 2
+$ atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-7/home/t2.json --json
+--stdout
+{"error": {"code": "model_error", "message": "claude exited 1: stub plain text failure"}}
+--stderr
+exit=1
+
+### small remaining budget 0.0100 (spent .0056 => remaining .0044)
+$ atoms/digest/bin/digest make --transcript /private/tmp/lanes/f2r2-7/home/t2.json --json
+--stdout
+{"error": {"code": "budget_exceeded", "message": "Model spend today is $0.5056 of the $0.0100 budget. Set TOOL_FACTORY_BUDGET_USD to raise it."}}
+--stderr
+exit=1
+
+### stub argv
+-p --safe-mode --model sonnet --output-format json --json-schema {"type": "object", "properties": {"summary": {"type": "string", "minLength": 1, "description": "One paragraph on what the recording says."}, "chapters": {"type": "array", "description": "Sections of the recording in order.", "items": {"type": "object", "properties": {"start": {"type": "number", "minimum": 0, "description": "Start time in seconds, taken from a transcript segment."}, "title": {"type": "string", "minLength": 1}}, "required": ["start", "title"], "additionalProperties": false}}, "keyPoints": {"type": "array", "description": "The claims, facts, or steps worth remembering.", "items": {"type": "string", "minLength": 1}}}, "required": ["summary", "chapters", "keyPoints"], "additionalProperties": false} --system-prompt You write a digest of one recording from its transcript. The user message is the transcript. Each line starts with the segment's start time in whole seconds, in brackets.
+
+Write three things.
+
+- `summary`. One paragraph of three to six sentences on what the recording says. Name the speaker's main subjects with the words the speaker uses for them.
+- `chapters`. The sections of the recording in order. A recording under two minutes gets one or two chapters. A longer one gets one chapter for every few minutes of distinct content. Each `start` is the bracketed number of the transcript line where that section begins, copied as is. Each `title` is a short noun phrase.
+- `keyPoints`. Three to eight short sentences, each one a claim, fact, or step from the recording that a reader would want to remember.
+
+Use only what the transcript says. Write in the transcript's language. Do not mention the transcript, the captions, or yourself.
+ --tools  --no-session-persistence --max-budget-usd 0.250000
+-p --safe-mode --model sonnet --output-format json --json-schema {"type": "object", "properties": {"summary": {"type": "string", "minLength": 1, "description": "One paragraph on what the recording says."}, "chapters": {"type": "array", "description": "Sections of the recording in order.", "items": {"type": "object", "properties": {"start": {"type": "number", "minimum": 0, "description": "Start time in seconds, taken from a transcript segment."}, "title": {"type": "string", "minLength": 1}}, "required": ["start", "title"], "additionalProperties": false}}, "keyPoints": {"type": "array", "description": "The claims, facts, or steps worth remembering.", "items": {"type": "string", "minLength": 1}}}, "required": ["summary", "chapters", "keyPoints"], "additionalProperties": false} --system-prompt You write a digest of one recording from its transcript. The user message is the transcript. Each line starts with the segment's start time in whole seconds, in brackets.
+
+Write three things.
+
+- `summary`. One paragraph of three to six sentences on what the recording says. Name the speaker's main subjects with the words the speaker uses for them.
+- `chapters`. The sections of the recording in order. A recording under two minutes gets one or two chapters. A longer one gets one chapter for every few minutes of distinct content. Each `start` is the bracketed number of the transcript line where that section begins, copied as is. Each `title` is a short noun phrase.
+- `keyPoints`. Three to eight short sentences, each one a claim, fact, or step from the recording that a reader would want to remember.
+
+Use only what the transcript says. Write in the transcript's language. Do not mention the transcript, the captions, or yourself.
+ --tools  --no-session-persistence --max-budget-usd 0.250000
+### runs.jsonl
+{"type":"atom","name":"transcribe","verb":"file","kind":"transform","startedAt":"2026-10-25T22:09:18Z","ms":27202,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:49Z","ms":2594,"ok":true,"cacheHit":false,"costUsd":0.0055634,"caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:10:00Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"budget_exceeded","caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:10:00Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_args","caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:10:00Z","ms":0,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_args","caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:10:00Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_args","caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:10:06Z","ms":128,"ok":false,"cacheHit":false,"costUsd":0.25,"error":"model_error","caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:10:06Z","ms":4,"ok":false,"cacheHit":false,"costUsd":0.25,"error":"model_error","caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:10:06Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"budget_exceeded","caller":null}
+### remaining-smaller: budget 0.51, spent 0.5056 => cap 0.004400
+{"error": {"code": "model_error", "message": "claude exited 1: stub plain text failure"}}
+exit=1
+--max-budget-usd 0.004437
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:10:11Z","ms":4,"ok":false,"cacheHit":false,"costUsd":0.004437,"error":"model_error","caller":null}

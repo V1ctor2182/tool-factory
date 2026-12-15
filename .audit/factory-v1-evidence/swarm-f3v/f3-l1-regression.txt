@@ -1,0 +1,20 @@
+=== f3-1 (02c513f95574b9d22e42bf986339125ecc190685) ===
+$ atoms/digest/bin/digest make --transcript atoms/transcribe/test/expected/hello.json --json
+--- stdout
+{"source": "/private/tmp/lanes/f3-1/atoms/transcribe/test/expected/hello.json", "transcriptPath": "/private/tmp/lanes/f3-1/atoms/transcribe/test/expected/hello.json", "model": "sonnet", "summary": "The recording consists of a single greeting: \"Hello from the Tool Factory.\" No further content, subjects, or details are given.", "chapters": [{"start": 0, "title": "Greeting from the Tool Factory"}], "keyPoints": ["The recording is a brief greeting.", "The greeting says \"Hello from the Tool Factory.\""], "costUsd": 0.0055732, "cacheHit": false}
+--- stderr
+exit=0
+$ uvx check-jsonschema --schemafile contracts/digest.schema.json out.json
+ok -- validation done
+schema_exit=0
+mentions tool factory (case-insens lines): 1
+=== f3-1-base (06ea273ea34b381818ec64d2a43ff77733383dec) ===
+$ atoms/digest/bin/digest make --transcript atoms/transcribe/test/expected/hello.json --json
+--- stdout
+{"source": "/private/tmp/lanes/f3-1-base/atoms/transcribe/test/expected/hello.json", "transcriptPath": "/private/tmp/lanes/f3-1-base/atoms/transcribe/test/expected/hello.json", "model": "sonnet", "summary": "The recording is a single greeting: the speaker says \"Hello from the Tool Factory.\" No other content, subjects, or details are given.", "chapters": [{"start": 0, "title": "Greeting from the Tool Factory"}], "keyPoints": ["The only statement is a greeting: \"Hello from the Tool Factory.\""], "costUsd": 0.0055154, "cacheHit": false}
+--- stderr
+exit=0
+$ uvx check-jsonschema --schemafile contracts/digest.schema.json out.json
+ok -- validation done
+schema_exit=0
+mentions tool factory (case-insens lines): 1

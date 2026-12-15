@@ -1,0 +1,8 @@
+$ tools/meeting-notes/test/test.sh
+PASS meeting-notes
+exit 0
+$ tools/podcast/test/test.sh
+PASS podcast
+exit 0
+$ git status --porcelain --ignored
+exit 0

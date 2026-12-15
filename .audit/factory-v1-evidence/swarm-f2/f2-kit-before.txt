@@ -1,0 +1,15 @@
+
+atom = <function atom.<locals>.run at 0x108e32980>
+
+    def test_a_missing_required_flag_is_invalid_args(atom):
+        code, out = atom("say", "hi")
+        assert code == 1
+        assert out["error"]["code"] == "invalid_args"
+>       assert "--path" in out["error"]["message"]
+E       AssertionError: assert '--path' in 'the following arguments are required: path'
+
+test/test_cli.py:66: AssertionError
+=========================== short test summary info ============================
+FAILED test/test_cli.py::test_a_required_x_flag_input_is_a_flag_and_the_rest_stay_positional
+FAILED test/test_cli.py::test_a_missing_required_flag_is_invalid_args - Asser...
+2 failed, 1 passed in 0.12s

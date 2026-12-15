@@ -1,0 +1,16 @@
+✔ at the cap, a bare call is blocked (39.608ms)
+✔ at the cap, a double-quoted entry path is blocked (26.976917ms)
+✔ at the cap, a single-quoted entry path is blocked (26.79275ms)
+✔ at the cap, factory run is blocked (26.536625ms)
+✔ under the cap, a model atom call passes (31.012833ms)
+✔ a corrupt run log line blocks a model atom call and names the file and line (30.124375ms)
+✔ a run log line with a string costUsd blocks a model atom call and names the file and line (27.418417ms)
+✔ a run log line with a bare number blocks a model atom call and names the file and line (27.076167ms)
+✔ a run log line with a bare null blocks a model atom call and names the file and line (29.049083ms)
+✔ a run log line with a number startedAt blocks a model atom call and names the file and line (31.172709ms)
+✔ a hook payload it cannot read blocks the call (22.848292ms)
+✔ the hook accepts the same caps as the kit (638.11275ms)
+✔ a call to an act atom asks for confirmation, directly or through factory run (95.559ms)
+✔ the same call passes without a question while find-url is an observe atom (26.429375ms)
+ℹ pass 14
+ℹ fail 0

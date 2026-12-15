@@ -1,0 +1,20 @@
+$ node --test factory/test/guard.test.mjs factory/test/doctor.test.mjs factory/test/rules.test.mjs
+✔ a free atom that runs the paid backend fails kind-decides-cost (48.3415ms)
+✔ an invalid atom manifest reports only the schema error (48.856583ms)
+✔ a skill tool with SKILL.md and a manifest only passes (54.71875ms)
+✔ a skill tool with a CLI fails manifest-matches-schema (50.791541ms)
+✔ a skill tool that holds a script fails tool-kind-shape (51.90775ms)
+✔ a tool without SKILL.md fails tool-kind-shape (49.183959ms)
+✔ a pipeline tool with no uses fails manifest-matches-schema (51.510625ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1775.755292
+exit 0
+$ node factory/bin/factory.mjs test --rules
+PASS rules
+exit 0

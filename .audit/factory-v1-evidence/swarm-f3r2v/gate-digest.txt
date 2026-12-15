@@ -1,0 +1,2 @@
+PASS digest
+sh $t  1.95s user 0.72s system 27% cpu 9.737 total

@@ -1,0 +1,11 @@
+total 32
+drwxr-xr-x  10 victor  staff  320 Oct 23 20:56 .
+drwxr-xr-x   5 victor  staff  160 Aug 24 09:06 ..
+-rwxr-xr-x@  1 victor  staff  428 Oct 23 20:56 bumblebee-exec
+-rwxr-xr-x@  1 victor  staff  393 Oct 23 18:21 bumblebee-exec.before-host-agents
+lrwxr-xr-x@  1 victor  staff   50 Oct 23 12:16 claude -> /Users/victor/.local/share/claude/versions/2.1.309
+lrwxr-xr-x@  1 victor  staff   58 Oct 20 00:09 codex -> /Users/victor/.codex/packages/standalone/current/bin/codex
+lrwxr-xr-x@  1 victor  staff   73 Oct 20 00:09 codex-code-mode-host -> /Users/victor/.codex/packages/standalone/current/bin/codex-code-mode-host
+-rwxr-xr-x@  1 victor  staff  125 Oct 20 00:07 harness
+-rwxr-xr-x@  1 victor  staff   59 Oct 20 00:07 hn
+lrwxr-xr-x@  1 victor  staff   76 Sep 15 12:25 session-manager-plugin -> /Users/victor/.local/share/mintage-sessionmanager/bin/session-manager-plugin

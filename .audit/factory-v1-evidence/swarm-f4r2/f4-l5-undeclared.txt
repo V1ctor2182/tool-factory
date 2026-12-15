@@ -1,0 +1,25 @@
+=== PLANT: clean tree
+--- plant command: :
+--- run: node factory/bin/factory.mjs test --rules
+PASS rules
+--- exit code: 0
+
+=== PLANT: remove ffmpeg from frames needs.bin
+--- plant command: jq '.needs.bin=[]' atoms/frames/manifest.json > m && mv m atoms/frames/manifest.json
+--- run: node factory/bin/factory.mjs test --rules
+FAIL rule declare-binaries: atoms/frames/src/frames.py:22: frames runs ffmpeg, which needs.bin in atoms/frames/manifest.json does not declare.
+--- exit code: 1
+
+=== PLANT: remove node>=22 from captions needs.bin
+--- plant command: jq '.needs.bin=[]' atoms/captions/manifest.json > m && mv m atoms/captions/manifest.json
+--- run: node factory/bin/factory.mjs test --rules
+FAIL rule declare-binaries: atoms/captions/src/captions.py:94: captions runs node, which needs.bin in atoms/captions/manifest.json does not declare.
+--- exit code: 1
+
+=== PLANT: frames.py sp.run ffprobe
+--- plant command: printf 'import subprocess as sp; sp.run(["ffprobe", "x"])
+' >> atoms/frames/src/frames.py
+--- run: node factory/bin/factory.mjs test --rules
+FAIL rule declare-binaries: atoms/frames/src/frames.py:72: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+--- exit code: 1
+

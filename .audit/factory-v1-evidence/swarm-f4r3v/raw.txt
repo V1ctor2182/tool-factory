@@ -1,0 +1,65 @@
+=== shell-if-fi: expect=PASS got=PASS OK rc=0
+PASS rules
+
+=== shell-for-do-done: expect=PASS got=PASS OK rc=0
+PASS rules
+
+=== tool-get-captions: expect=PASS got=PASS OK rc=0
+PASS rules
+
+=== atom-get-frames: expect=PASS got=PASS OK rc=0
+PASS rules
+
+=== SEE-call-target: expect=FAIL got=PASS MISMATCH rc=0
+PASS rules
+
+=== tuple-run: expect=FAIL got=FAIL OK rc=1
+FAIL rule declare-binaries: atoms/frames/src/frames.py:74: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== shlex-split: expect=FAIL got=FAIL OK rc=1
+FAIL rule declare-binaries: atoms/frames/src/frames.py:74: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== cmd-tuple-assign: expect=FAIL got=FAIL OK rc=1
+FAIL rule declare-binaries: atoms/frames/src/frames.py:74: frames runs ffprobe, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== env-prefix-jq: expect=FAIL got=FAIL OK rc=1
+FAIL rule declare-binaries: atoms/frames/bin/frames:3: frames runs jq, which needs.bin in atoms/frames/manifest.json does not declare.
+
+=== skill-helper-py: expect=FAIL got=FAIL OK rc=1
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks bin
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks secrets
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks paid
+
+=== skill-helper-exec: expect=FAIL got=FAIL OK rc=1
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks bin
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks secrets
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks paid
+
+=== skill-reference-md: expect=PASS got=FAIL MISMATCH rc=1
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks bin
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks secrets
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks paid
+
+=== skill-adapters-mcp: expect=FAIL got=FAIL OK rc=1
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks bin
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks secrets
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks paid
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /adapters/1 is not "skill"
+
+=== skill-contract: expect=FAIL got=FAIL OK rc=1
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks bin
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks secrets
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks paid
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: / must not have contract
+
+=== skill-baseline: expect=PASS got=FAIL MISMATCH rc=1
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks bin
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks secrets
+FAIL rule manifest-matches-schema: tools/sk/manifest.json: /needs lacks paid
+
+=== symlink-loop: expect=PASS got=PASS OK rc=0
+PASS rules
+
+=== atom-kind-pipeline: expect=FAIL got=FAIL OK rc=1
+FAIL rule manifest-matches-schema: atoms/see/manifest.json: /kind pipeline is not a kind of atom
+

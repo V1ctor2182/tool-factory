@@ -1,0 +1,66 @@
+head dc4041605c93cef0941457b3ca207152f609e473
+cores 10
+fixture 608.45 s aiff
+=== run 1 cold
+uptime: 17:22  up 2 days,  5:10, 2 users, load averages: 4.00 4.91 5.01
+exit 0
+ggml_metal_free: deallocating
+real 44.91
+user 5.44
+sys 0.84
+stdout bytes    22151 head: {"source": "/private/tmp/lanes/f1r2-13/long/ten.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "victor tool factory architecture a personal monorepo of tools victor can use right away build from small atomic parts he reuses across tools this document has two pa
+=== run 1 cached
+uptime: 17:23  up 2 days,  5:11, 2 users, load averages: 3.42 4.65 4.91
+exit 0
+real 0.08
+user 0.04
+sys 0.01
+stdout bytes    22150 head: {"source": "/private/tmp/lanes/f1r2-13/long/ten.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "victor tool factory architecture a personal monorepo of tools victor can use right away build from small atomic parts he reuses across tools this document has two pa
+=== run 2 cold
+uptime: 17:23  up 2 days,  5:11, 2 users, load averages: 3.42 4.65 4.91
+exit 0
+ggml_metal_free: deallocating
+real 30.63
+user 4.99
+sys 0.58
+stdout bytes    22151 head: {"source": "/private/tmp/lanes/f1r2-13/long/ten.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "victor tool factory architecture a personal monorepo of tools victor can use right away build from small atomic parts he reuses across tools this document has two pa
+=== run 2 cached
+uptime: 17:23  up 2 days,  5:12, 2 users, load averages: 3.89 4.64 4.90
+exit 0
+real 0.05
+user 0.03
+sys 0.01
+stdout bytes    22150 head: {"source": "/private/tmp/lanes/f1r2-13/long/ten.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "victor tool factory architecture a personal monorepo of tools victor can use right away build from small atomic parts he reuses across tools this document has two pa
+=== run 3 cold
+uptime: 17:23  up 2 days,  5:12, 2 users, load averages: 3.89 4.64 4.90
+exit 0
+ggml_metal_free: deallocating
+real 30.62
+user 5.01
+sys 0.57
+stdout bytes    22151 head: {"source": "/private/tmp/lanes/f1r2-13/long/ten.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "victor tool factory architecture a personal monorepo of tools victor can use right away build from small atomic parts he reuses across tools this document has two pa
+=== run 3 cached
+uptime: 17:24  up 2 days,  5:12, 2 users, load averages: 3.40 4.44 4.81
+exit 0
+real 0.05
+user 0.03
+sys 0.01
+stdout bytes    22150 head: {"source": "/private/tmp/lanes/f1r2-13/long/ten.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "victor tool factory architecture a personal monorepo of tools victor can use right away build from small atomic parts he reuses across tools this document has two pa
+{"cacheHit":false}
+{"cacheHit":true}
+
+=== faster-whisper small, one run (docs/decisions/0001-whisper-backend/faster_whisper_small.py, setup was under 3 min: deps already cached by uv)
+real 76.09 user 282.17 sys 21.31 (about 400% CPU, CPU-bound on int8 CPU inference); load before: 3.29
+
+=== SUMMARY
+Cold (--json, fresh empty home, weights in shared HF cache): 44.91, 30.63, 30.62 s. Median 30.63, range 30.62 to 44.91.
+Run 1 outlier +14 s: load avg 4.0 vs 3.4 to 3.9 for the others, and first run after the fixture build (cold file cache, first-time compile of Metal pipeline). Not proven which; one sample.
+Cached rerun: 0.08, 0.05, 0.05 s. Median 0.05, range 0.05 to 0.08.
+Baseline: trunk has no atoms; first cold run (44.91 s) recorded as baseline per brief.
+Versus bf860b6 (cold median 30.9, cached 0.06): no difference. Cold median 30.63 vs 30.9 is within the run-to-run spread; cached 0.05 vs 0.06 is within it too.
+Rule: cold max 44.91 < 300 s, cached max 0.08 < 1 s. PASS.
+Limiter, cold: real 30.6 s but user 5.0 s, sys 0.6 s, so the CPU is not the bound; the work is whisper.cpp inference on the Metal GPU (log ends with ggml_metal_free) for 608 s of audio, about 20x realtime. Not profiled with a tracer, inferred from the user/real ratio and the Metal log line.
+Limiter, cached: 0.05 s is process start (uv run of the python script plus node/py startup) plus reading a cached JSON; user 0.03 s. No inference ran.
+Work check: all 6 runs exit 0, 22151/22150 byte JSON, 1630 words each; cached output equals cold modulo the cacheHit field (jq diff). Fixture 608.45 s aiff.
+Load: other agents on the Mac, load avg 3.3 to 4.0 on 10 cores throughout; runs were sequential, interleaved cold/cached per brief. Only 3 cold runs (brief asked for 3), below the checklist's 5, so the spread is thin.
+faster-whisper small comparison: 76.1 s wall at about 400% CPU, so the atom is roughly 2.5x faster wall and uses 56x less user CPU (5.0 vs 282 s). One run.

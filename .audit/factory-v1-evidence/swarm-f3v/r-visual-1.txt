@@ -1,0 +1,14 @@
+=== visual run 1 --visual ===
+uptime: 18:44  up 2 days,  6:33, 2 users, load averages: 2.89 2.83 2.84
+exit: 0
+real 11.72
+user 3.16
+sys 0.69
+bytes stdout:     1077
+runs.jsonl: /private/tmp/lanes/f3-13-home-visual-1/runs.jsonl
+{"atom":"captions","verb":"get","ms":1716,"costUsd":0.0,"cached":null,"ok":true,"code":null}
+{"atom":"download","verb":"get","ms":1933,"costUsd":0.0,"cached":null,"ok":true,"code":null}
+{"atom":"frames","verb":"get","ms":57,"costUsd":0.0,"cached":null,"ok":true,"code":null}
+{"atom":"see","verb":"describe","ms":2077,"costUsd":0.00022852000000000001,"cached":null,"ok":true,"code":null}
+{"atom":"digest","verb":"make","ms":3546,"costUsd":0.0083523,"cached":null,"ok":true,"code":null}
+costUsd sum: 0.00858082

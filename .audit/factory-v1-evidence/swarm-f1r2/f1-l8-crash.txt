@@ -1,0 +1,39 @@
+SHA dc4041605c93cef0941457b3ca207152f609e473
+sha256 d72afb88e38794cdfde11a98edfef9165750daa5c787f41b3091dc3e0b097be8  /private/tmp/lanes/f1r2-8/long/long.aiff
+## cmd: atoms/transcribe/bin/transcribe file /private/tmp/lanes/f1r2-8/long/long.aiff --json  (own process group, SIGKILL group after 2s)
+pid 29606 pgid 29606 delay_s 2
+returncode -9
+survivors in group: none
+## after kill
+ls -la /private/tmp/lanes/f1r2-8/home/transcribe/cache:
+total 0
+drwxr-xr-x@ 2 victor  wheel   64 Oct 25 17:20 .
+drwxr-xr-x@ 4 victor  wheel  128 Oct 25 17:20 ..
+count:        0
+ls -la /private/tmp/lanes/f1r2-8/home/transcribe/tmp:
+total 0
+drwxr-xr-x@ 2 victor  wheel   64 Oct 25 17:20 .
+drwxr-xr-x@ 4 victor  wheel  128 Oct 25 17:20 ..
+count:        0
+## rerun
+exit 0
+{"source": "/private/tmp/lanes/f1r2-8/long/long.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "victor tool factory architecture a personal monorepo of tools victor can use right away build from small atomic parts he reuses across tools this document has two parts part one is the factory it covers tools and atoms where everything lives what code is shared how projects and agents plug in and how victor manages it all part two builds one real tool a youtube tool from seven atoms design date 2026 1014 restructured 2026 1019 rebuilt around tools and atoms 202
+stderr:
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999842)
+ggml_metal_free: deallocating
+## after rerun
+ls -la /private/tmp/lanes/f1r2-8/home/transcribe/cache:
+total 48
+drwxr-xr-x@ 3 victor  wheel     96 Oct 25 17:21 .
+drwxr-xr-x@ 4 victor  wheel    128 Oct 25 17:20 ..
+-rw-------@ 1 victor  wheel  22131 Oct 25 17:21 d72afb88e38794cdfde11a98edfef9165750daa5c787f41b3091dc3e0b097be8-whispercpp-large-v3-turbo-q5_0-auto.json
+count:        1
+ls -la /private/tmp/lanes/f1r2-8/home/transcribe/tmp:
+total 0
+drwxr-xr-x@ 2 victor  wheel   64 Oct 25 17:21 .
+drwxr-xr-x@ 4 victor  wheel  128 Oct 25 17:20 ..
+count:        0
+/private/tmp/lanes/f1r2-8/home/runs.jsonl
+/private/tmp/lanes/f1r2-8/home/transcribe/cache/d72afb88e38794cdfde11a98edfef9165750daa5c787f41b3091dc3e0b097be8-whispercpp-large-v3-turbo-q5_0-auto.json

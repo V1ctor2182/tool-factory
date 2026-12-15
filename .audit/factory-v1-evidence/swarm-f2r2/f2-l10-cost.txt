@@ -1,0 +1,9 @@
+CMD: TOOL_FACTORY_HOME=/private/tmp/lanes/f2r2-10/home tools/youtube/run 'https://www.youtube.com/watch?v=jNQXAC9IVRw' --json  (exit 0)
+== runs.jsonl
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:09:14Z","ms":1879,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:09:17Z","ms":2894,"ok":true,"cacheHit":false,"costUsd":0.0063712000000000005,"caller":"youtube"}
+== stdout
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2r2-10/home/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and points out that their most notable feature is their really, really long trunks. An elephant calls out in the background. The speaker then says that is pretty much all there is to say.", "chapters": [{"start": 1, "title": "In front of the elephants"}, {"start": 14, "title": "Elephant call and wrap-up"}], "keyPoints": ["The speaker is in front of the elephants.", "The elephants have really, really long trunks.", "The speaker finds the trunks cool.", "An elephant calls out in the background.", "The speaker has nothing more to say about the elephants."], "costUsd": 0.0063712000000000005, "cacheHit": false}
+== stderr
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: digest make --transcript /private/tmp/lanes/f2r2-10/home/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json

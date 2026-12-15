@@ -1,0 +1,14 @@
+F5 lane 12, kinds table audit. SHA e4c03b076007331c578b4e3dafbf93636e11e977 (parent 6d0d3ee). Worktree /private/tmp/lanes/f5-12, TOOL_FACTORY_HOME=/private/tmp/lanes/f5-12-home. No paid calls; claude only ever the tests' stub.
+
+Captures: f5-l12-list.txt, f5-l12-test-meeting-notes.txt, f5-l12-test-podcast.txt, f5-l12-rules.txt, f5-l12-plain.txt (meeting-notes part), f5-l12-podcast-plain.txt.
+
+1 Kinds. factory list: meeting-notes tool pipeline uses "transcribe digest"; podcast tool pipeline uses "find-url download transcribe digest"; writing-style tool skill, no uses. tools/meeting-notes and tools/podcast each hold SKILL.md manifest.json run test/. tools/writing-style holds only SKILL.md manifest.json. factory test --rules PASS (tool-kind-shape rule).
+2 Verbs and outputs. meeting-notes/manifest.json:13-36 get->digest, transcript->transcript. podcast/manifest.json:13-48 get->digest, transcript->transcript, search->digest-list. run prints: meeting-notes/run:72 digest atom JSON, :78 transcribe JSON; podcast/run:82 digest, :88 transcript (source overridden to URL, :54), :116 {items,failed}. contracts/check transcript passed on real meeting-notes and podcast --json transcript output. Plain form "[0:00] Hello from the Tool Factory." observed for both, as SKILL.md says.
+3 Reuse table. ARCHITECTURE.md "The same atoms in other tools" columns match each uses exactly. Tests assert the atoms actually run with caller=<tool> equal uses (meeting-notes test.sh:43, podcast test.sh:53 for get + :96 for search).
+4 Tests end to end. Both test.sh drive the run script as a consumer (real transcribe, real download from a 127.0.0.1 server, real digest atom with stubbed claude). PASS meeting-notes, PASS podcast.
+5 Schemas not model text. Every verb output validated via check-jsonschema against the manifest's output contract (meeting-notes test.sh:16-20,24,39; podcast test.sh:26-30,34,49,92). Stub summary text never asserted. Only literal text is the transcribe transcript, normalized, allowed by the transcribe-is-transform note.
+
+Notes, not defects of this diff:
+- ARCHITECTURE.md manifest table says contract is "The shape every verb returns", but transcript/search verbs return other contracts. youtube (F4) already does this; per-verb output is authoritative.
+- rules.mjs tool-kind-shape checks only SKILL.md for pipeline; it does not check a run file or nonempty uses. Both new tools satisfy those by inspection.
+- podcast SKILL.md:25 says find-url "lists the matches" but plain find-url prints URLs only (find-url.py:118-119), no titles.

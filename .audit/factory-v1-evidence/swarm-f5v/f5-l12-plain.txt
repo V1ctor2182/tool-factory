@@ -1,0 +1,16 @@
+$ tools/podcast/run transcript "http://127.0.0.1:/hello.aiff"
+podcast: download get http://127.0.0.1:/hello.aiff --audio
+ERROR: [generic] hello: Unable to download webpage: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1010) (caused by CertificateVerifyError('[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1010)')); please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+podcast: network_error: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1010)
+exit 1
+$ tools/meeting-notes/run transcript hello.aiff --json | contracts/check transcript
+meeting-notes: transcribe file atoms/transcribe/test/fixtures/hello.aiff
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999759)
+ggml_metal_free: deallocating
+exit 0
+$ tools/meeting-notes/run transcript (plain)
+meeting-notes: transcribe file atoms/transcribe/test/fixtures/hello.aiff
+[0:00] Hello from the Tool Factory.
+exit 0

@@ -1,0 +1,14 @@
+L8 PASS one adapter
+L2 PASS 3 distinct (hand schema check)
+L1 PASS
+L5 PASS frames, 1 frame, cache hit
+L3 PASS 12=12
+L9 PASS per plan rule (both cacheHit false, results differ); empty find-url/yt-dlp/ is yt-dlp's own cachedir kept inside the data home by F1 round-1 fix 2, not a result cache; my brief's extra rule was over-strict
+L6 PASS see notes accurate cost 0.00026
+L4 PASS digest-list 2 items
+L7 PASS per plan (visual non-empty); run log has no argv by design, my brief over-specified
+L10 PASS second call budget_exceeded; note claude's --max-budget-usd is soft, a call can overshoot its cap by one turn ($0.0055 here); document in SKILL.md
+L0 PASS gates, 32 kit tests
+L12 ISSUES: digest --image-notes path untested; tool top-level contract vs per-verb outputs (doc follow-up)
+L11 ISSUES: bool total_cost_usd passes as cost; contract mismatch; $ref base; SKILL visual path paid; uv.lock committed
+L13 perf PASS +16.9% (captions network jitter), visual 11.7s $0.009

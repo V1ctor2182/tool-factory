@@ -1,0 +1,50 @@
+TOOL_FACTORY_HOME=/private/tmp/lanes/f1r2-10/home2
+$ HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 atoms/captions/bin/captions get https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+--stdout
+{"error": {"code": "network_error", "message": "('Unable to connect to proxy', NewConnectionError(\"HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused\"))"}}
+--stderr
+WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (1/3)...
+WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (2/3)...
+WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (3/3)...
+WARNING: [youtube] jNQXAC9IVRw: Unable to download webpage: ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")) (caused by ProxyError('(\'Unable to connect to proxy\', NewConnectionError("HTTPSConnection(host=\'127.0.0.1\', port=9): Failed to establish a new connection: [Errno 61] Connection refused"))')); please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U. Giving up after 3 retries
+WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (1/3)...
+WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (2/3)...
+WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (3/3)...
+ERROR: [youtube] jNQXAC9IVRw: Unable to download API page: ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")) (caused by ProxyError('(\'Unable to connect to proxy\', NewConnectionError("HTTPSConnection(host=\'127.0.0.1\', port=9): Failed to establish a new connection: [Errno 61] Connection refused"))')); please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+--exit 1
+--data home listing
+total 8
+drwxr-xr-x@  4 victor  wheel  128 Oct 25 17:19 .
+drwxr-xr-x@ 11 victor  wheel  352 Oct 25 17:19 ..
+drwxr-xr-x@  5 victor  wheel  160 Oct 25 17:19 captions
+-rw-r--r--@  1 victor  wheel  162 Oct 25 17:19 runs.jsonl
+
+/private/tmp/lanes/f1r2-10/home2/captions:
+total 0
+drwxr-xr-x@ 5 victor  wheel  160 Oct 25 17:19 .
+drwxr-xr-x@ 4 victor  wheel  128 Oct 25 17:19 ..
+drwxr-xr-x@ 2 victor  wheel   64 Oct 25 17:19 cache
+drwxr-xr-x@ 2 victor  wheel   64 Oct 25 17:19 tmp
+drwxr-xr-x@ 2 victor  wheel   64 Oct 25 17:19 yt-dlp
+
+/private/tmp/lanes/f1r2-10/home2/captions/cache:
+total 0
+drwxr-xr-x@ 2 victor  wheel   64 Oct 25 17:19 .
+drwxr-xr-x@ 5 victor  wheel  160 Oct 25 17:19 ..
+
+/private/tmp/lanes/f1r2-10/home2/captions/tmp:
+total 0
+drwxr-xr-x@ 2 victor  wheel   64 Oct 25 17:19 .
+drwxr-xr-x@ 5 victor  wheel  160 Oct 25 17:19 ..
+
+/private/tmp/lanes/f1r2-10/home2/captions/yt-dlp:
+total 0
+drwxr-xr-x@ 2 victor  wheel   64 Oct 25 17:19 .
+drwxr-xr-x@ 5 victor  wheel  160 Oct 25 17:19 ..
+--find
+/private/tmp/lanes/f1r2-10/home2
+/private/tmp/lanes/f1r2-10/home2/captions
+/private/tmp/lanes/f1r2-10/home2/runs.jsonl
+/private/tmp/lanes/f1r2-10/home2/captions/cache
+/private/tmp/lanes/f1r2-10/home2/captions/yt-dlp
+/private/tmp/lanes/f1r2-10/home2/captions/tmp

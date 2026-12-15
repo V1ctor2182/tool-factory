@@ -1,0 +1,96 @@
+$ atoms/captions/bin/captions get not-a-url --json
+exit=1
+stdout(       1 lines): {"error": {"code": "invalid_source", "message": "Not an http or https URL: not-a-url"}}
+["error"] ["code","message"] 
+stderr: 
+
+$ atoms/captions/bin/captions get not-a-url
+exit=1
+stdout(       0 lines): 
+
+stderr: captions: invalid_source: Not an http or https URL: not-a-url
+
+$ atoms/captions/bin/captions bogus --json
+exit=1
+stdout(       1 lines): {"error": {"code": "invalid_args", "message": "argument verb: invalid choice: 'bogus' (choose from get, parse)"}}
+["error"] ["code","message"] 
+stderr: 
+
+$ atoms/captions/bin/captions get --json
+exit=1
+stdout(       1 lines): {"error": {"code": "invalid_args", "message": "the following arguments are required: url"}}
+["error"] ["code","message"] 
+stderr: 
+
+$ atoms/captions/bin/captions parse /nope.json3 --json
+exit=1
+stdout(       1 lines): {"error": {"code": "invalid_source", "message": "No such file: /nope.json3"}}
+["error"] ["code","message"] 
+stderr: 
+
+$ atoms/captions/bin/captions parse README.md --json
+exit=1
+stdout(       1 lines): {"error": {"code": "invalid_source", "message": "Not a readable json3 file: README.md: Expecting value: line 1 column 1 (char 0)"}}
+["error"] ["code","message"] 
+stderr: 
+
+$ atoms/captions/bin/captions get https://www.youtube.com/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI --json
+exit=1
+stdout(       1 lines): {"error": {"code": "invalid_source", "message": "A playlist, not one video: https://www.youtube.com/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI"}}
+["error"] ["code","message"] 
+stderr: 
+
+$ atoms/captions/bin/captions get https://example.com/ --json
+exit=1
+stdout(       1 lines): {"error": {"code": "invalid_source", "message": "Unsupported URL: https://example.com/"}}
+["error"] ["code","message"] 
+stderr: WARNING: [generic] Falling back on generic information extractor
+ERROR: Unsupported URL: https://example.com/
+
+$ atoms/download/bin/download get https://x.invalid/v --audio --video --json
+exit=1
+stdout(       1 lines): {"error": {"code": "invalid_args", "message": "Pass --audio or --video, not both."}}
+["error"] ["code","message"] 
+stderr: 
+
+$ atoms/download/bin/download get https://youtube.com/watch?v=aaaaaaaaaaa --json
+exit=1
+stdout(       1 lines): {"error": {"code": "unavailable", "message": "[youtube] aaaaaaaaaaa: This video is unavailable"}}
+["error"] ["code","message"] 
+stderr: ERROR: [youtube] aaaaaaaaaaa: This video is unavailable
+
+$ env HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 atoms/download/bin/download get https://www.youtube.com/watch?v=dQw4w9WgXcQ --json
+exit=1
+stdout(       1 lines): {"error": {"code": "network_error", "message": "('Unable to connect to proxy', NewConnectionError(\"HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused\"))"}}
+["error"] ["code","message"] 
+stderr: WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (1/3)...
+WARNING: [youtube] ('Unable to connect to proxy', NewConnectionError("HTTPSConnection(host='127.0.0.1', port=9): Failed to establish a new connection: [Errno 61] Connection refused")). Retrying (2/
+
+$ env HF_HOME=/private/tmp/lanes/f1r2-11/xdg/hf HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 atoms/transcribe/bin/transcribe file README.md --json
+exit=1
+stdout(       1 lines): {"error": {"code": "invalid_source", "message": "Not an audio or video file: /private/tmp/lanes/f1r2-11/README.md"}}
+["error"] ["code","message"] 
+stderr: 
+
+$ env HF_HOME=/private/tmp/lanes/f1r2-11/xdg/hf HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9 atoms/transcribe/bin/transcribe file atoms/transcribe/test/fixtures/hello.aiff --model tiny --json
+exit=1
+stdout(       1 lines): {"error": {"code": "network_error", "message": "Could not download the tiny weights: An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on."}}
+["error"] ["code","message"] 
+stderr: '[Errno 61] Connection refused' thrown while requesting HEAD https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.bin
+Retrying in 1s [Retry 1/5].
+'[Errno 61] Connection refused' thrown while requesting HEAD https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-tiny.bin
+Retrying in 2s [Retry 2/5].
+'[Errno 61] Connection refused' thrown while requesting HEAD https://huggingfa
+
+$ env HF_HUB_OFFLINE=0 atoms/transcribe/bin/transcribe file atoms/transcribe/test/fixtures/hello.aiff --model nosuchmodel --json
+exit=1
+stdout(       1 lines): {"error": {"code": "invalid_args", "message": "Unknown whisper.cpp model: nosuchmodel"}}
+["error"] ["code","message"] 
+stderr: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+$ atoms/transcribe/bin/transcribe file /nope.wav
+exit=1
+stdout(       0 lines): 
+
+stderr: transcribe: invalid_source: No such file: /nope.wav
+

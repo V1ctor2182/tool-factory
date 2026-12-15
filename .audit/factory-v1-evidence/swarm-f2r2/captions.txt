@@ -1,0 +1,3 @@
+$ sh atoms/captions/test/test.sh
+PASS captions
+exit: 0

@@ -1,0 +1,4 @@
+$ (drop) factory test --rules
+FAIL rule tools-call-only-uses: tools/podcast/run:70: tool podcast calls atom digest, which its uses does not list.
+FAIL rule tools-call-only-uses: tools/podcast/run:71: tool podcast calls atom digest, which its uses does not list.
+exit 1

@@ -1,0 +1,14 @@
+$ tools/youtube/run https://example.com
+--- stdout
+--- stderr
+youtube: captions get https://example.com
+Traceback (most recent call last):
+  File "/private/tmp/lanes/f2-9/kit/py/src/factory_kit/cli.py", line 69, in main
+    result = verbs[verb_name].run(**args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/lanes/f2-9/atoms/captions/bin/../src/captions.py", line 102, in get
+    key = f"{info['extractor_key']}-{info['id']}"
+                                     ~~~~^^^^^^
+KeyError: 'id'
+youtube: internal: KeyError: 'id'
+--- exit 1

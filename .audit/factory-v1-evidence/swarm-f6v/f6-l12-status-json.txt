@@ -1,0 +1,437 @@
+$ date -u: Mon Oct 26 00:00:12 UTC 2026
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f6-12-home node factory/bin/factory.mjs status --json
+--- runs.jsonl
+{"verb":"get","ok":true,"cacheHit":false,"type":"tool","name":"youtube","kind":"pipeline","startedAt":"2026-10-26T01:00:00Z","ms":20000,"costUsd":null,"caller":"factory"}
+{"verb":"get","ok":false,"cacheHit":false,"type":"tool","name":"youtube","kind":"pipeline","startedAt":"2026-10-25T10:00:00Z","ms":30000,"costUsd":null,"caller":"factory"}
+{"verb":"get","ok":true,"cacheHit":true,"type":"tool","name":"youtube","kind":"pipeline","startedAt":"2026-10-24T10:00:00Z","ms":10000,"costUsd":0,"caller":"factory"}
+{"verb":"get","ok":true,"cacheHit":false,"type":"atom","name":"digest","kind":"model","startedAt":"2026-10-26T01:00:05Z","ms":7000,"costUsd":0.0085,"caller":"youtube"}
+{"verb":"get","ok":true,"cacheHit":true,"type":"atom","name":"digest","kind":"model","startedAt":"2026-10-26T02:00:00Z","ms":40,"costUsd":0,"caller":"youtube"}
+{"verb":"get","ok":true,"cacheHit":false,"type":"atom","name":"see","kind":"model","startedAt":"2026-10-25T10:00:01Z","ms":3000,"costUsd":0.0025,"caller":"youtube"}
+{"verb":"get","ok":false,"cacheHit":false,"type":"atom","name":"see","kind":"model","startedAt":"2026-10-25T10:00:02Z","ms":500,"costUsd":0.001,"caller":"youtube"}
+{"verb":"get","ok":true,"cacheHit":false,"type":"atom","name":"digest","kind":"model","startedAt":"2026-10-20T00:00:00Z","ms":5000,"costUsd":0.004,"caller":"podcast"}
+{"verb":"get","ok":true,"cacheHit":false,"type":"atom","name":"digest","kind":"model","startedAt":"2026-10-19T23:59:59Z","ms":5000,"costUsd":1,"caller":"podcast"}
+{"verb":"get","ok":true,"cacheHit":false,"type":"atom","name":"digest","kind":"model","startedAt":"2026-10-18T12:00:00Z","ms":5000,"costUsd":5,"caller":"youtube"}
+{"verb":"get","ok":true,"cacheHit":false,"type":"atom","name":"transcribe","kind":"transform","startedAt":"2026-10-26T03:00:00Z","ms":1500,"caller":null}
+{"verb":"get","ok":false,"cacheHit":false,"type":"atom","name":"transcribe","kind":"transform","startedAt":"2026-10-23T03:00:00Z","ms":2500,"caller":"meeting-notes"}
+{"verb":"get","ok":false,"cacheHit":false,"type":"tool","name":"meeting-notes","kind":"pipeline","startedAt":"2026-10-23T03:00:00Z","ms":3000,"caller":"mcp"}
+--- stdout
+{
+  "days": [
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26"
+  ],
+  "home": "/private/tmp/lanes/f6-12-home",
+  "logLines": 13,
+  "calls": {
+    "runs": 5,
+    "failed": 2
+  },
+  "budget": {
+    "capUsd": 3,
+    "spentTodayUsd": 0.0085
+  },
+  "tools": [
+    {
+      "name": "youtube",
+      "type": "tool",
+      "kind": "pipeline",
+      "status": "alpha",
+      "description": "Summary, chapters, and transcript of a YouTube video, a search, a playlist, or a channel. Falls back to speech recognition when a video has no captions. Optional notes on what appears on screen.",
+      "health": "ok",
+      "notes": [],
+      "runs": 3,
+      "failed": 1,
+      "medianMs": 15000,
+      "lastRunAt": "2026-10-26T01:00:00Z",
+      "links": [
+        {
+          "socket": "into",
+          "where": "/private/tmp/lanes/f6-12-proj"
+        },
+        {
+          "socket": "bin",
+          "where": "/private/tmp/lanes/f6-12-bin/youtube"
+        }
+      ],
+      "spentUsd": 0.012,
+      "uses": [
+        "find-url",
+        "captions",
+        "download",
+        "transcribe",
+        "frames",
+        "see",
+        "digest"
+      ],
+      "perDay": [
+        {
+          "day": "2026-10-20",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-21",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-22",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-23",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-24",
+          "runs": 1,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-25",
+          "runs": 1,
+          "failed": 1
+        },
+        {
+          "day": "2026-10-26",
+          "runs": 1,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "name": "podcast",
+      "type": "tool",
+      "kind": "pipeline",
+      "status": "alpha",
+      "description": "Summary, chapters, and transcript of a podcast episode, from its page URL or from search words. Transcribes the audio on this Mac.",
+      "health": "ok",
+      "notes": [],
+      "runs": 0,
+      "failed": 0,
+      "medianMs": null,
+      "lastRunAt": null,
+      "links": [],
+      "spentUsd": 0.004,
+      "uses": [
+        "find-url",
+        "download",
+        "transcribe",
+        "digest"
+      ],
+      "perDay": [
+        {
+          "day": "2026-10-20",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-21",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-22",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-23",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-24",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-25",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-26",
+          "runs": 0,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "name": "meeting-notes",
+      "type": "tool",
+      "kind": "pipeline",
+      "status": "alpha",
+      "description": "Summary, chapters, and key points of a local meeting recording, from a transcript made on this Mac.",
+      "health": "ok",
+      "notes": [],
+      "runs": 1,
+      "failed": 1,
+      "medianMs": null,
+      "lastRunAt": "2026-10-23T03:00:00Z",
+      "links": [],
+      "spentUsd": 0,
+      "uses": [
+        "transcribe",
+        "digest"
+      ],
+      "perDay": [
+        {
+          "day": "2026-10-20",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-21",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-22",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-23",
+          "runs": 1,
+          "failed": 1
+        },
+        {
+          "day": "2026-10-24",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-25",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-26",
+          "runs": 0,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "name": "writing-style",
+      "type": "tool",
+      "kind": "skill",
+      "status": "alpha",
+      "description": "Victor's house style for replies, docs, commit messages, PR descriptions, and skills. A skill with no code.",
+      "health": "ok",
+      "notes": [],
+      "runs": 0,
+      "failed": 0,
+      "medianMs": null,
+      "lastRunAt": null,
+      "links": [],
+      "spentUsd": 0,
+      "uses": [],
+      "perDay": [
+        {
+          "day": "2026-10-20",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-21",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-22",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-23",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-24",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-25",
+          "runs": 0,
+          "failed": 0
+        },
+        {
+          "day": "2026-10-26",
+          "runs": 0,
+          "failed": 0
+        }
+      ]
+    }
+  ],
+  "atoms": [
+    {
+      "name": "captions",
+      "type": "atom",
+      "kind": "transform",
+      "status": "alpha",
+      "description": "Timed transcript from the captions a video site already publishes, through yt-dlp.",
+      "health": "ok",
+      "notes": [],
+      "runs": 0,
+      "failed": 0,
+      "medianMs": null,
+      "lastRunAt": null,
+      "links": [],
+      "spentUsd": 0,
+      "usedBy": [
+        "youtube"
+      ]
+    },
+    {
+      "name": "digest",
+      "type": "atom",
+      "kind": "model",
+      "status": "alpha",
+      "description": "Summary, chapters with timestamps, and key points from a transcript, optionally with notes on what appears on screen.",
+      "health": "ok",
+      "notes": [
+        "paid: claude"
+      ],
+      "runs": 3,
+      "failed": 0,
+      "medianMs": 5000,
+      "lastRunAt": "2026-10-26T02:00:00Z",
+      "links": [
+        {
+          "socket": "global",
+          "where": "/private/tmp/lanes/f6-12-skills/digest"
+        }
+      ],
+      "spentUsd": 0.0125,
+      "usedBy": [
+        "youtube",
+        "podcast",
+        "meeting-notes"
+      ]
+    },
+    {
+      "name": "download",
+      "type": "atom",
+      "kind": "transform",
+      "status": "alpha",
+      "description": "Local audio or video file of one video URL, through yt-dlp.",
+      "health": "ok",
+      "notes": [],
+      "runs": 0,
+      "failed": 0,
+      "medianMs": null,
+      "lastRunAt": null,
+      "links": [],
+      "spentUsd": 0,
+      "usedBy": [
+        "youtube",
+        "podcast"
+      ]
+    },
+    {
+      "name": "find-url",
+      "type": "atom",
+      "kind": "observe",
+      "status": "alpha",
+      "description": "Video URLs from a site search, a playlist, or a channel, through yt-dlp. Never cached.",
+      "health": "ok",
+      "notes": [],
+      "runs": 0,
+      "failed": 0,
+      "medianMs": null,
+      "lastRunAt": null,
+      "links": [],
+      "spentUsd": 0,
+      "usedBy": [
+        "youtube",
+        "podcast"
+      ]
+    },
+    {
+      "name": "frames",
+      "type": "atom",
+      "kind": "transform",
+      "status": "alpha",
+      "description": "Key frames of a local video file with their timestamps, from ffmpeg scene detection.",
+      "health": "ok",
+      "notes": [],
+      "runs": 0,
+      "failed": 0,
+      "medianMs": null,
+      "lastRunAt": null,
+      "links": [],
+      "spentUsd": 0,
+      "usedBy": [
+        "youtube"
+      ]
+    },
+    {
+      "name": "see",
+      "type": "atom",
+      "kind": "model",
+      "status": "alpha",
+      "description": "A description and the visible text of each image, from one model call.",
+      "health": "ok",
+      "notes": [
+        "paid: claude"
+      ],
+      "runs": 2,
+      "failed": 1,
+      "medianMs": 3000,
+      "lastRunAt": "2026-10-25T10:00:02Z",
+      "links": [],
+      "spentUsd": 0.0035,
+      "usedBy": [
+        "youtube"
+      ]
+    },
+    {
+      "name": "transcribe",
+      "type": "atom",
+      "kind": "transform",
+      "status": "alpha",
+      "description": "Timed transcript of a local audio or video file, from whisper.cpp on this Mac.",
+      "health": "ok",
+      "notes": [
+        "downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>"
+      ],
+      "runs": 2,
+      "failed": 1,
+      "medianMs": 1500,
+      "lastRunAt": "2026-10-26T03:00:00Z",
+      "links": [],
+      "spentUsd": 0,
+      "usedBy": [
+        "youtube",
+        "podcast",
+        "meeting-notes"
+      ]
+    }
+  ],
+  "external": [
+    {
+      "name": "art-desk",
+      "description": "Private dataroom where a game director, a 2D artist, and Claude keep a game's art files and art documents. A hosted Node service on Railway with a thin MCP wrapper.",
+      "where": "~/victor/art-desk"
+    },
+    {
+      "name": "vh-personal",
+      "description": "Personal ticket hub. One zero-dependency Node file that is both the CLI and a local MCP server, so agents manage tickets.",
+      "where": "~/victor/vibehub-personal"
+    }
+  ],
+  "problems": []
+}
+--- exit 0
+--- stderr

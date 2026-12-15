@@ -1,0 +1,6 @@
+load: 19:40  up 2 days,  7:28, 2 users, load averages: 2.19 3.43 3.40
+exit 0
+youtube: digest make --transcript /private/tmp/lanes/f5-13-home-trunk-youtube-1/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 7.37
+user 1.61
+sys 0.36
