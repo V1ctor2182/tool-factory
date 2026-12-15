@@ -1,0 +1,17 @@
+/Users/victor
+/Users/victor/Documents/ChatGPT/portfolio
+/Users/victor/victor
+/Users/victor/victor/fimo
+/Users/victor/victor/happy-victor
+/Users/victor/victor/happy-victor/.context
+/Users/victor/victor/mintage
+/Users/victor/victor/minty
+/Users/victor/victor/minty-dev-2
+/Users/victor/victor/minty-scraping
+/Users/victor/victor/nomi
+/Users/victor/victor/vibehub
+/Users/victor/victor/where2meet
+/Users/victor/victor/zombie-farm
+/Users/victor/victor/zombie-farm/.claude/worktrees/inspiring-lumiere-b88470
+/Users/victor/victor/zombie-farm/.claude/worktrees/objective-euler-91bcd4
+ssh:victor@bumblebee:/home/victor/env/zombie-farm

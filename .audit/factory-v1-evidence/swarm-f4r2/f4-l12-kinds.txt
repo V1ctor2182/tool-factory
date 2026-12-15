@@ -1,0 +1,34 @@
+F4 round 2, lane 12 (kinds table). SHA ff9427252c2a410ec64d968f8b45f78933ff5ad9, worktree /private/tmp/lanes/f4r2-12, TOOL_FACTORY_HOME under the lane.
+
+Captures
+- f4-l12-suite.txt     node --test guard/doctor/rules tests: 40/40 pass; factory test --rules: PASS rules, exit 0
+- f4-l12-toolkinds.txt 22 planted tool-kind cases on temp copies (script scratch/kinds.sh)
+- f4-l12-actguard.txt  act guard cases with find-url re-kinded to act (script scratch/guard.sh)
+- f4-l12-flagfirst.txt atom CLI rejects --json before the verb (so the hook miss there is not a bypass)
+- f4-l12-doctor.txt    doctor with empty HF_HOME vs the real cache
+- f4-l12-testscol.txt  removing test/test.sh fails cli-contract for an atom and for the pipeline
+
+Item 7 tool kinds: PASS with two small gaps
+- skill with manifest + SKILL.md passes (A), uses [] passes (A2)
+- skill with uses [see] / entry / runtime / verbs fails schema (B-E); executable run or nested script fails tool-kind-shape (F, G); no SKILL.md fails (I)
+- pipeline without SKILL.md / entry / verbs / uses / uses [] / runtime fails (K-O, Q); missing entry file fails cli-contract (P)
+- GAP: a NON-executable script in a skill tool passes (H helper.py, H2 run without +x). rules.mjs:172 filters by executable(), so "holds SKILL.md and no script" only catches +x files.
+- GAP: a skill tool may list adapters ["mcp","cli"] and passes (J). factory mcp refuses it only at run time (factory.mjs:165). The schema skill branch (service.schema.json:51-58) does not limit adapters to ["skill"].
+- NOTE: an atom kinded pipeline reports "/ lacks uses" next to "/kind pipeline is not a kind of atom" (T); the atom branch forbids uses, so the first message misleads. Same pattern for an atom kinded skill (R, three "must not have" lines).
+
+Item 8 act guard: PASS for Bash and factory run, MCP gap open
+- ask decision with reason "find-url is an act atom, so every run needs your confirmation." for: direct entry, factory run <atom> <verb>, absolute path, env prefix, cd && ./bin, chained with digest
+- no ask for "find-url --json search" and "factory run find-url" (no verb word); the atom CLI rejects both (f4-l12-flagfirst.txt), so not a bypass
+- GAP (parked by owner): .claude/settings.json matcher is "Bash" only; an mcp__* tool payload gets no decision; `factory mcp find-url` with find-url as act serves find-url_search/list/parse and mcp.mjs:14-19 call() invokes the CLI with no confirmation. CLAUDE.md says "act atoms need confirmation on every run, enforced by a hook", so this path breaks the rule as written.
+- Judgement: factory mcp should refuse act atoms now (one filter next to factory.mjs:165, plus a test), since no act atom exists and an MCP client outside Claude Code sees no hook. Later, add a PreToolUse matcher for mcp__.* that asks, or a confirm handshake, and lift the refusal.
+
+Item 9 tests column: PASS
+- KINDS has tests on every row (registry.mjs:9-14); rules.mjs:237 reads it to demand test/test.sh; removing test.sh fails for frames and youtube (f4-l12-testscol.txt). Only truthiness is read.
+
+Item 10 doctor models: PASS
+- empty HF_HOME: transcribe warn "...ggml-large-v3-turbo-q5_0.bin is not in the Hugging Face cache, so it downloads on first use"; real cache: transcribe ok. doctor.mjs:65-95.
+
+KINDS vs ARCHITECTURE.md "Kinds of atom", row by row: matches
+- transform by content / literal expected output / free / none; model by input, model, and prompt / schema plus required facts / logged / budget; observe never (null) / schema only on a recorded fixture / free / none; act never / dry run returns the planned action / varies / confirm.
+- Wording drift only: "forever", "hash", "per call" dropped. observe "or for a day" encoded as null (dismissed in round 1).
+- NOTE: tool rows carry tests "the run script end to end" and cost "its atoms" (registry.mjs:9-10), which ARCHITECTURE.md "Kinds of tool" (Has, Example only) never states. The code is now the only home of those cells, so the doc table and the lookup are not one copy.

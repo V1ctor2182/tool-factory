@@ -1,0 +1,17 @@
+## git rev-parse origin/main
+536764bc561c0206661794d44c59ce04c7cd0556
+## git ls-tree origin/main atoms
+exit=0
+## git ls-tree output bytes:        0
+## head
+dc4041605c93cef0941457b3ca207152f609e473
+## cmd: atoms/transcribe/bin/transcribe file atoms/transcribe/test/fixtures/hello.aiff --json
+--stdout
+{"source": "/private/tmp/lanes/f1r2-1/atoms/transcribe/test/fixtures/hello.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "Hello from the Tool Factory.", "segments": [{"start": 0.0, "end": 1.24, "text": "Hello from the Tool Factory."}], "cacheHit": false}
+--stderr
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999759)
+ggml_metal_free: deallocating
+exit=0
+## normalized
+hello from the tool factory

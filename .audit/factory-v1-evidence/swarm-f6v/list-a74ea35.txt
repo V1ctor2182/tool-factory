@@ -1,0 +1,13 @@
+name           type  kind       status  uses
+meeting-notes  tool  pipeline   alpha   transcribe digest
+podcast        tool  pipeline   alpha   find-url download transcribe digest
+writing-style  tool  skill      alpha
+youtube        tool  pipeline   alpha   find-url captions download transcribe frames see digest
+captions       atom  transform  alpha
+digest         atom  model      alpha
+download       atom  transform  alpha
+find-url       atom  observe    alpha
+frames         atom  transform  alpha
+see            atom  model      alpha
+transcribe     atom  transform  alpha
+exit 0

@@ -1,0 +1,2 @@
+PASS see
+sh $t  0.82s user 0.38s system 42% cpu 2.838 total

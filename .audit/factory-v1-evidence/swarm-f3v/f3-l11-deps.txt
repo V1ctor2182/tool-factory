@@ -1,0 +1,23 @@
+F3 lane 11, dependency rules. SHA 02c513f95574b9d22e42bf986339125ecc190685 vs F2 06ea273ea34b381818ec64d2a43ff77733383dec.
+Verdict: ISSUES (two minor; every dependency rule otherwise holds).
+
+PASS checks
+- Atom imports (git show 02c513f:atoms/*/src/*.py): find-url = stdlib + yt_dlp + factory_kit.{cli,paths}; frames = stdlib + factory_kit.{cli,paths,cache,hash}; see = stdlib + factory_kit.{cli,model,cache,hash}; digest = stdlib + factory_kit.{cli,model,cache}. No atom imports another atom.
+- Kit users: cli all 7 atoms; paths captions/download/find-url/frames + kit; cache 6 atoms; hash captions/transcribe/frames/see; model see + digest (exactly two); runs is cli-internal (pre-existing). model.py is plumbing: budget, argv, base64 image blocks, result parse. No domain text.
+- Budget rules, stub claude, both atoms (f3-l11-budget-probes.txt): normal cost passes through; missing/negative/NaN cost charged cap 0.25; CALL_BUDGET=0 and 1e-7 refused budget_exceeded before calling claude; BUDGET=0 refused; inf and -0.1 refused invalid_args; CALL_BUDGET=0.05 passes --max-budget-usd 0.050000. kit/py/src/factory_kit/model.py:51,60,66,116-117.
+- Single adapter: git grep "claude -p" in atoms/ and tools/ finds only tools/youtube/test/skill-form.sh:14 (a skill-form test, not an atom).
+- Tool calls only CLIs in uses: tools/youtube/run:56,61,63,83,97,99,101,129,136,155 call captions, download, transcribe, find-url, frames, see, digest. All 7 are in manifest uses.
+- Declarations: frames needs bin ffmpeg; see and digest need bin claude, paid claude, model haiku/sonnet; find-url needs node>=22 (yt-dlp JS runtime). download --video picks single-file formats (atoms/download/src/download.py:17-18), so no hidden ffmpeg.
+- Runtime data: claude cwd = $TOOL_FACTORY_HOME/<atom>/tmp (stub-calls.txt cwd lines), --no-session-persistence on every call (12 of 12); frames JPEGs in frames/files/<hash>-<threshold>; see cache in see/cache; tool writes youtube/transcripts and youtube/image-notes; find-url yt-dlp cachedir in home. git status after all tests shows only my home/ dir.
+- CLI contract: search --json prints one object {items, failed} (tools/youtube/run:166), error object on total failure; routing.sh PASS.
+- File boundary: every changed path is in atoms/{find-url,frames,see,digest}, contracts, kit/py, tools/youtube, docs/plans/factory-v1-trail.tsv.
+- Tests: routing.sh, kit pytest 32 passed, frames, find-url all PASS (f3-l11-tests.txt).
+
+ISSUES
+1. model.py:117 accepts a boolean total_cost_usd, since bool is an int. Stub reply total_cost_usd=true gave "costUsd": true in output and runs.jsonl for see and digest. Breaks the costUsd number contract, and spent_today adds 1 per row. Inherited from F2 digest, now shared. Fix: exclude bool.
+2. tools/youtube/manifest.json:9 says "contract": "digest", but :49 search outputs digest-list (new) and :35 transcript outputs transcript (from F2). ARCHITECTURE Rule 1 and the manifest table call contract "the shape every verb returns".
+
+Follow-ups (not rule breaks)
+- contracts/digest-list.schema.json:3,11: $id "digest-list" is not absolute, so $ref "digest.schema.json" cannot resolve without --base-uri (f3-l11-ref.txt). routing.sh:22 passes --base-uri.
+- ARCHITECTURE drift: :283 frames/<file-hash>/ vs frames/files/<hash>-<threshold>; youtube/ data folders not listed; Manifests example (one get verb) vs real three verbs; :58 and :247 skill form gets image notes with no digest, but SKILL.md:25,27 sends agents to paid get --visual.
+- kit/py/uv.lock is new and only holds the package itself. Harmless.

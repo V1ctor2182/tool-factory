@@ -1,0 +1,11 @@
+$ captions parse /private/tmp/lanes/f1r2-12/home-p/in/list.json3 --json
+{"error": {"code": "internal", "message": "AttributeError: 'list' object has no attribute 'get'"}}
+exit=1
+$ captions parse /private/tmp/lanes/f1r2-12/home-p/in/nostart.json3 --json
+{"error": {"code": "internal", "message": "KeyError: 'tStartMs'"}}
+exit=1
+$ captions parse fixture --lang fr then en
+{"language":"fr","cacheHit":false}
+{"language":"en","cacheHit":false}
+json3-1fea290ac341d2b2c79f26a483e653b5904649dcf8c756cf2c7bcd3543f7931e-en.json
+json3-1fea290ac341d2b2c79f26a483e653b5904649dcf8c756cf2c7bcd3543f7931e-fr.json

@@ -1,0 +1,13 @@
+L10 PASS network_error exit1 no partial; check: runs.jsonl line lacks startedAt?
+L2 PASS captions 6 segs valid. Note: boot recipe puts home/ inside the lane worktree (plan's own path), so lane 9 git status will show home/ unless gitignored
+L4 PASS invalid_source on all three atoms, no traceback
+L5 PASS download 19.06s cacheHit second call
+L1 PASS transcribe regression
+L7 PASS-with-finding: srt plain stdout diff empty; srt --json returns transcript without SRT, so MCP (F4) can never get subtitles
+L9 PASS (home/ untracked is the boot recipe's own data home)
+L6 PASS no ffmpeg
+L0 PASS all four unit gates assert their boxes
+L3 PASS after root probe: lane's bare yt-dlp lacked the atom's settings; root ran download get 7VE8U3Z_av8 --audio -> 132s m4a, exit 0, so the video is public and the atom saw no tracks
+L8 PASS kill leaves no entry, rerun 1 entry
+L11 ISSUES: kit imports yt_dlp (table says stdlib+model backend), node>=22 needed (PATH has 20.20.2?), weights undeclared + fetched before input check, numpy undeclared, network_error undocumented, yt-dlp cachedir outside data home; dismiss hash.py (plan names it) and private API (pinned+tested)
+L13 perf PASS cold median 30.91s cached 0.06s; fw spot 71.6s

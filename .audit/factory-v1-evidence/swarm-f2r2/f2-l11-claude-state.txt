@@ -1,0 +1,20 @@
+$ ls -d ~/.claude/projects/*youtube-skill* ~/.claude/projects/*tool-factory* ~/.claude/projects/*digest-tmp*
+(eval):1: no matches found: /Users/victor/.claude/projects/*tool-factory*
+$ jq projects keys matching youtube-skill|digest/tmp in ~/.claude.json
+count:        0
+runs.jsonl
+$ ls -ld ~/.claude/projects/ entries matching youtube-skill, tool-factory, digest
+-private-tmp-youtube-skill-89goHf
+-private-tmp-youtube-skill-TxuPTw
+-private-tmp-youtube-skill-dz35zj
+-private-tmp-youtube-skill-xxV59R
+--
+Oct 25 17:56:01 2026 /Users/victor/.claude/projects/-private-tmp-youtube-skill-89goHf
+Oct 25 17:29:52 2026 /Users/victor/.claude/projects/-private-tmp-youtube-skill-TxuPTw
+Oct 25 17:29:27 2026 /Users/victor/.claude/projects/-private-tmp-youtube-skill-dz35zj
+Oct 25 17:37:52 2026 /Users/victor/.claude/projects/-private-tmp-youtube-skill-xxV59R
+$ ~/.local/share/tool-factory/runs.jsonl lines and newest
+       4
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:59:50Z","ms":0,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_source","caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:59:51Z","ms":0,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_source","caller":"youtube"}
+Oct 25 17:59:51 2026

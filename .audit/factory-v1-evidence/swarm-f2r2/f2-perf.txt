@@ -1,0 +1,100 @@
+== BASELINE captions get at F1 3fab5b9 (3 runs, fresh home each)
+-- base1
+18:11  up 2 days,  5:59, 2 users, load averages: 2.82 2.75 3.35
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and
+real 4.13
+user 0.94
+sys 0.18
+exit=0
+-- base2
+18:11  up 2 days,  5:59, 2 users, load averages: 2.91 2.78 3.35
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and
+real 1.84
+user 0.90
+sys 0.12
+exit=0
+-- base3
+18:11  up 2 days,  5:59, 2 users, load averages: 2.91 2.78 3.35
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and
+real 1.45
+user 0.93
+sys 0.11
+exit=0
+
+== HEAD e2e8891 tools/youtube/run, cold/cached interleaved
+-- run1 cold
+18:11  up 2 days,  5:59, 2 users, load averages: 2.70 2.73 3.33
+exit=0
+youtube: digest make --transcript /private/tmp/lanes/f2r2-13-home-run1/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 6.95
+user 1.50
+sys 0.43
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2r2-13-home-run1/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and says the cool thing about them is their really, really long trunks. An elephant call is heard, and the speaker ends by saying that's pretty much a
+-- run1 cached
+18:11  up 2 days,  5:59, 2 users, load averages: 2.51 2.69 3.31
+exit=0
+youtube: digest make --transcript /private/tmp/lanes/f2r2-13-home-run1/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 0.42
+user 0.35
+sys 0.05
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2r2-13-home-run1/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and says the cool thing about them is their really, really long trunks. An elephant call is heard, and the speaker ends by saying that's pretty much a
+runs.jsonl run1:
+/private/tmp/lanes/f2r2-13-home-run1/runs.jsonl
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:11:22Z","ms":1740,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:11:24Z","ms":3319,"ok":true,"cacheHit":false,"costUsd":0.0054772,"caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:11:28Z","ms":35,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:11:28Z","ms":1,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+-- run2 cold
+18:11  up 2 days,  5:59, 2 users, load averages: 2.51 2.69 3.31
+exit=0
+youtube: digest make --transcript /private/tmp/lanes/f2r2-13-home-run2/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 4.96
+user 1.52
+sys 0.28
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2r2-13-home-run2/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and says the cool thing about them is their really, really long trunks. An elephant calls out in the background. The speaker then says that's pretty m
+-- run2 cached
+18:11  up 2 days,  5:59, 2 users, load averages: 2.39 2.66 3.29
+exit=0
+youtube: digest make --transcript /private/tmp/lanes/f2r2-13-home-run2/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 0.38
+user 0.32
+sys 0.04
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2r2-13-home-run2/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and says the cool thing about them is their really, really long trunks. An elephant calls out in the background. The speaker then says that's pretty m
+runs.jsonl run2:
+/private/tmp/lanes/f2r2-13-home-run2/runs.jsonl
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:11:28Z","ms":1371,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:11:30Z","ms":3205,"ok":true,"cacheHit":false,"costUsd":0.0054092,"caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:11:33Z","ms":35,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:11:33Z","ms":0,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+-- run3 cold
+18:11  up 2 days,  5:59, 2 users, load averages: 2.39 2.66 3.29
+exit=0
+youtube: digest make --transcript /private/tmp/lanes/f2r2-13-home-run3/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 4.70
+user 1.34
+sys 0.25
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2r2-13-home-run3/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and points out that their most notable feature is their really, really long trunks. An elephant sound is heard, and the speaker ends by saying that's 
+-- run3 cached
+18:11  up 2 days, 6 hrs, 2 users, load averages: 2.28 2.64 3.28
+exit=0
+youtube: digest make --transcript /private/tmp/lanes/f2r2-13-home-run3/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 0.39
+user 0.33
+sys 0.04
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2r2-13-home-run3/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and points out that their most notable feature is their really, really long trunks. An elephant sound is heard, and the speaker ends by saying that's 
+runs.jsonl run3:
+/private/tmp/lanes/f2r2-13-home-run3/runs.jsonl
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:11:34Z","ms":1165,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:11:35Z","ms":3186,"ok":true,"cacheHit":false,"costUsd":0.0052992000000000004,"caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:11:39Z","ms":36,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:11:39Z","ms":1,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+
+== SUMMARY (10 cores; load avg 2.3-2.9 throughout, steady; interleaved cold/cached per run)
+Verdict: PASS. Head e2e8891 vs prior head: no meaningful difference.
+Cold wall (s): 6.95, 4.96, 4.70  median 4.96 (range 4.70-6.95); prior head median 6.6. Limit 60.
+Cached wall (s): 0.42, 0.38, 0.39 median 0.39; prior 0.38. Limit 2.
+Digest costUsd: 0.0054772, 0.0054092, 0.0052992 (median 0.00541; prior 0.0054). Limit 0.10. Captions cost 0.
+Baseline captions get at F1 3fab5b9 (fresh home): 4.13, 1.84, 1.45 s (median 1.84). Run 1 was cold-start (uv/network warmup); floor ~1.5 s.
+Limiters (from runs.jsonl atom ms, not a profile): cold = captions ~1.2-1.7 s (YouTube network fetch, matches baseline floor) + digest ~3.2 s (one sonnet model call) + ~0.3-2 s process/uv startup (wall minus atoms; run1 had the extra ~2 s, like base1). Cached = two atom cacheHits (35 ms + 1 ms) plus uv/python and node startup; user CPU 0.33 s, so startup-bound, no network or model call.
+Work happened: exit 0 each run, summary text present in --json output, cacheHit false on cold and true on cached, model charged only on cold.
+Caveats: n=3 per side (checklist asks 5); first run of each series slower, consistent with warmup noise. Profiler not run, limiter attribution is from per-atom ms.

@@ -1,0 +1,4 @@
+CMD: sh atoms/digest/test/test.sh
+PASS digest
+sh atoms/$a/test/test.sh  1.58s user 0.55s system 35% cpu 5.980 total
+EXIT: 0

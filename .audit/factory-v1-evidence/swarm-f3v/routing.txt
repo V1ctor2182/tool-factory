@@ -1,0 +1,3 @@
+$ sh tools/youtube/test/routing.sh
+PASS youtube routing
+exit=0

@@ -1,0 +1,5 @@
+$ tools/youtube/run
+--- stdout
+--- stderr
+youtube: invalid_args: the following arguments are required: input
+--- exit 1

@@ -1,0 +1,12 @@
+$ TOOL_FACTORY_HOME=/private/tmp/lanes/f2r2-11/home-skill sh tools/youtube/test/skill-form.sh
+exit 0
+stderr:
+data home: /private/tmp/lanes/f2r2-11/home-skill
+project: /private/tmp/youtube-skill-1kqYDU
+stdout (jq):
+{"is_error":false,"total_cost_usd":0.1195083,"num_turns":4,"result":"This is \"Me at the zoo,\" the first video uploaded to YouTube. It's about 19 seconds long. The speaker stands in front of the elephants at a zoo and says the cool thing about them is their really, really long trunks. After a brief pause and an exclamation, they say that's about all there is to say.\n\n"}
+--- projects dir diff
+--- ~/.claude.json projects diff
+--- real runs.jsonl lines before/after:        4        4
+--- lane runs.jsonl
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T22:12:50Z","ms":1626,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}

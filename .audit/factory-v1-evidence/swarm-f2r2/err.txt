@@ -1,0 +1,2 @@
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: digest make --transcript /private/tmp/lanes/f2r2-10/home/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json

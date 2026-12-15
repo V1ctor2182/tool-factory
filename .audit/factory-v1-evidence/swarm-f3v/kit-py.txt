@@ -1,0 +1,13 @@
+CMD: uv run --with pytest pytest kit/py/test
+============================= test session starts ==============================
+platform darwin -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0
+rootdir: /private/tmp/lanes/f3-0/kit/py
+configfile: pyproject.toml
+collected 32 items
+
+kit/py/test/test_cache.py ....                                           [ 12%]
+kit/py/test/test_cli.py ...                                              [ 21%]
+kit/py/test/test_model.py .........................                      [100%]
+
+============================== 32 passed in 1.30s ==============================
+EXIT: 0

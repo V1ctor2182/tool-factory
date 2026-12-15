@@ -1,0 +1,39 @@
+F6 round 2 perf, worker 13. PASS
+Head 710c5b25e6fcc007929f45d3a98fe9472c1ce07d (worktree /private/tmp/lanes/f6r2-13). Trunk F5 1af0891b3712a2005aea9c9183cdf94f400f19d0 (worktree /private/tmp/lanes/f6r2-13-base, older status that only reads today).
+Data: /private/tmp/lanes/f6r2-13-home/runs.jsonl, 10,000 lines (1.6 MB), 7 days, tool lines ~25%, atom lines ~75% (60% of those caller=tool names, rest cli, so atom lines without tool lines), ~10% ok:false, model atoms carry costUsd. Generator: gen.mjs here. Readlog: 10000 records, 0 unreadable.
+Machine: 10 cores, load average 5.7 / 5.9 / 6.0 before and after (other lanes busy). Sides were interleaved base, head, list per round, so all saw the same noise.
+
+STATUS WALL TIME, ten interleaved runs each (python perf_counter, ms; fine.txt)
+base status median 37 ms range 36-40 [38, 37, 37, 36, 37, 36, 36, 36, 40, 37]
+head status median 61 ms range 59-67 [61, 61, 61, 62, 60, 59, 59, 67, 63, 61]
+head list median 31 ms range 29-34 [31, 32, 32, 31, 29, 30, 32, 34, 32, 31]
+
+Same ten with /usr/bin/time -p (10 ms resolution, s_base.txt s_head.txt l_head.txt): base status 0.03-0.07 (median 0.035), head status 0.06 all ten, head list 0.03 all ten.
+
+DASHBOARD FIRST RENDER (server on 127.0.0.1:4199, curl time_total, 10 loads, all HTTP 200, 21768 bytes; curl.txt)
+0.032730 200 21768
+0.028501 200 21768
+0.025785 200 21768
+0.025705 200 21768
+0.024502 200 21768
+0.028385 200 21768
+0.024930 200 21768
+0.025138 200 21768
+0.024525 200 21768
+0.024126 200 21768
+curl median 25.4 ms, range 24.1-32.7 ms (first load slowest).
+Server-side model build (load registry + statusModel + JSON.stringify, in process, 10 calls, model.txt): median 27.8 ms, range 24.6-32.0 ms, 6947 byte JSON. Page handler rebuilds the model on every request (no cache), so every load pays it.
+Client render is not measured here (browser lanes own it). The page embeds the model, so it needs no second request.
+
+Work happened (checklist 4 and 7): status printed 527 youtube runs, 592+950 writing-style, 924 digest etc, spend $23.9 digest, matching the generated lines (status table in session). Page body contains the status JSON script tag (grep count 1). Zero errors, zero non-200.
+
+WHAT BOUNDS EACH NUMBER
+- list 31 ms: node startup plus ESM load plus registry read, the floor.
+- head status 61 ms = floor 31 + about 30 ms. CPU profile (prof-top.txt, node --cpu-prof, run not reported): 13.8 ms spawnSync (doctor health checks spawning child processes), 3.8 ms parsing runs.jsonl lines (runs.mjs:27 readLog callback), 2.2 ms status.mjs model code, rest node bootstrap. Log read itself is 6 ms for 10,000 lines cold, so the 10k log adds only a few ms; the health checks, not the log, are the extra cost.
+- base status 37 ms: only reads and filters today, does no health spawn.
+- page response 25 ms: same model build, minus node startup since the server is already running; bound by the model build (spawnSync health checks plus log parse), single core.
+- Scaling: log parse is linear. At ~0.6 ms per 1,000 lines cold, 1 s would need well over 1 million lines. Not a risk at 10k.
+
+RULE: FAIL if status > 1 s or page > 1 s with 10,000 lines. Observed 61 ms and 32.7 ms worst. Margin 16x and 30x. PASS.
+Verdict: head status is 1.65x slower than trunk status (61 vs 37 ms, medians of 10), 2x the list floor; absolute cost is small. Caveat: trunk status was timed on a log that it mostly ignores, so the gap is the new 7-day model plus health checks, not log size alone. Single machine, loaded at ~6 on 10 cores, one generated log shape.
+Cleanup: server killed (port 4199 free), worktrees removed after this file saved.

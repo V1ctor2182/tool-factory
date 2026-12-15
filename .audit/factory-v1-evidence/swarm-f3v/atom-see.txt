@@ -1,0 +1,4 @@
+CMD: sh atoms/see/test/test.sh
+PASS see
+sh atoms/$a/test/test.sh  0.85s user 0.27s system 42% cpu 2.619 total
+EXIT: 0

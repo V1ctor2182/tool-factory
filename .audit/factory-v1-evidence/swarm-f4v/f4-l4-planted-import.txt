@@ -1,0 +1,9 @@
+head e2b146aad208054b8bd6f023802aa56eb7bd3185
+### planted: import captions
+FAIL rule atoms-import-only-kit: atoms/digest/src/digest.py:93: atom digest imports atom captions. Atoms import the kit, never each other.
+SKIP test scripts, since a rule failed
+exit=1
+### planted: from atoms.captions.src import captions
+FAIL rule atoms-import-only-kit: atoms/digest/src/digest.py:93: atom digest imports atom captions. Atoms import the kit, never each other.
+SKIP test scripts, since a rule failed
+exit=1

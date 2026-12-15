@@ -1,0 +1,72 @@
+=== run 1 cold ===
+16:53  up 2 days,  4:42, 2 users, load averages: 7.19 5.25 5.39
+exit 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999842)
+ggml_metal_free: deallocating
+real 40.02
+user 5.17
+sys 0.85
+cacheHit: [false,9044]
+=== run 1 cached ===
+16:54  up 2 days,  4:42, 2 users, load averages: 5.94 5.12 5.33
+exit 0
+real 0.08
+user 0.04
+sys 0.01
+cacheHit: [true,9044]
+=== run 2 cold ===
+16:54  up 2 days,  4:42, 2 users, load averages: 5.94 5.12 5.33
+exit 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999842)
+ggml_metal_free: deallocating
+real 30.59
+user 5.17
+sys 0.55
+cacheHit: [false,9044]
+=== run 2 cached ===
+16:54  up 2 days,  4:43, 2 users, load averages: 7.96 5.67 5.52
+exit 0
+real 0.06
+user 0.03
+sys 0.01
+cacheHit: [true,9044]
+=== run 3 cold ===
+16:54  up 2 days,  4:43, 2 users, load averages: 7.96 5.67 5.52
+exit 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999842)
+ggml_metal_free: deallocating
+real 30.91
+user 5.21
+sys 0.61
+cacheHit: [false,9044]
+=== run 3 cached ===
+16:55  up 2 days,  4:43, 2 users, load averages: 6.39 5.49 5.47
+exit 0
+real 0.06
+user 0.03
+sys 0.01
+cacheHit: [true,9044]
+=== faster-whisper @481fa3d cold ===
+16:55  up 2 days,  4:43, 2 users, load averages: 6.03 5.44 5.44
+exit 0
+real 71.63
+user 258.39
+sys 19.50
+          1765539840  maximum resident set size
+cacheHit/len: [false,9029]
+
+=== SUMMARY ===
+SHA bf860b6; fixture long.aiff 608.45 s audio (make-long-fixture.sh); machine Mac17,2, 10 cores; each cold run in a fresh empty data home outside the worktree, HF weights shared.
+Cold (shipped default, large-v3-turbo-q5_0): 40.02, 30.59, 30.91 s. Median 30.91 s, range 30.59 to 40.02. The 40.02 s run had load 7.19 at start. n=3.
+Cached rerun: 0.08, 0.06, 0.06 s. Median 0.06 s. cacheHit false on every cold run, true on every cached run, same 9044-char text.
+faster-whisper @481fa3d, small, one cold run: 71.63 s (owner claims about 65 s; same order, load 6.03). user 258.4 s CPU in 71.6 s wall (about 3.6 cores busy), RSS 1.77 GB, 9029 chars.
+Ratio fw/default about 2.3x on single samples (owner claims 2.1x).
+Rule: cold <= 300 s and cached <= 1 s. PASS (cold max 40.02 s, cached max 0.08 s).
+Limiters: default backend user CPU about 5.2 s in about 31 s wall, so CPU is idle and the Metal GPU does the work (GPU not directly profiled; inferred from CPU time; model load vs inference not split). Cached run is bound by process start plus reading one JSON and hashing the input (0.06 s, so uv startup is under that); no model loads. faster-whisper is CPU-bound on 4 threads (CTranslate2, no Metal).
+Notes: cold runs print an HF Hub unauthenticated-request warning, so a cold run touches the network for a weights check even with weights on disk. Only one faster-whisper sample, so its range is unknown. Machine load 4 to 8 throughout from other work.

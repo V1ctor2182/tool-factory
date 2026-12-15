@@ -1,0 +1,6 @@
+$ sh atoms/find-url/test/test.sh
+PASS find-url
+exit=0
+$ sh atoms/frames/test/test.sh
+PASS frames
+exit=0

@@ -1,0 +1,4 @@
+CMD: sh atoms/download/test/test.sh
+PASS download
+sh atoms/$a/test/test.sh  1.99s user 0.26s system 51% cpu 4.348 total
+EXIT: 0

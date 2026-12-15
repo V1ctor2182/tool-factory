@@ -1,0 +1,20 @@
+HEAD: dc4041605c93cef0941457b3ca207152f609e473
+cwd: /private/tmp/lanes/f1r2-6
+env: TOOL_FACTORY_HOME=/private/tmp/lanes/f1r2-6/home PATH=/private/tmp/lanes/f1r2-6/pathbin:/usr/bin:/bin
+pathbin contents:
+total 0
+drwxr-xr-x@  3 victor  wheel   96 Oct 25 17:19 .
+drwxr-xr-x@ 11 victor  wheel  352 Oct 25 17:19 ..
+lrwxr-xr-x@  1 victor  wheel   20 Oct 25 17:19 uv -> /opt/homebrew/bin/uv
+$ PATH=.../pathbin:/usr/bin:/bin /usr/bin/which ffmpeg; echo which-exit=$?
+which-exit=1
+$ PATH=... atoms/transcribe/bin/transcribe file atoms/transcribe/test/fixtures/hello.aiff --json
+exit=0
+--- stdout
+{"source": "/private/tmp/lanes/f1r2-6/atoms/transcribe/test/fixtures/hello.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "Hello from the Tool Factory.", "segments": [{"start": 0.0, "end": 1.24, "text": "Hello from the Tool Factory."}], "cacheHit": false}
+--- stderr
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999759)
+ggml_metal_free: deallocating
+normalized: hello from the tool factory

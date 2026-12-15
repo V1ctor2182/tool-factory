@@ -1,0 +1,1 @@
+linked /private/tmp/lanes/f6-10-proj/.claude/skills/youtube -> /private/tmp/lanes/f6-2/tools/youtube

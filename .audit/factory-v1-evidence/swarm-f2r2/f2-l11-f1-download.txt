@@ -1,0 +1,3 @@
+$ atoms/download/test/test.sh
+PASS download
+exit 0

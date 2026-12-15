@@ -1,0 +1,9 @@
+$ env TOOL_FACTORY_BUDGET_USD=0.0001 atoms/digest/bin/digest make --transcript /private/tmp/f2proto/hello2.json --json
+TOOL_FACTORY_HOME=/private/tmp/f2proto/home-l6  head=906aaf8  at=2026-10-25T21:31:40Z
+--- stdout ---
+{"error": {"code": "budget_exceeded", "message": "Model spend today is $0.0055 of the $0.0001 budget. Set TOOL_FACTORY_BUDGET_USD to raise it."}}
+--- stderr ---
+--- exit 1, wall .069 s ---
+--- runs.jsonl ---
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:31:37Z","ms":2562,"ok":true,"cacheHit":false,"costUsd":0.0054792,"caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:31:40Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"budget_exceeded","caller":null}

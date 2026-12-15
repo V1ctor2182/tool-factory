@@ -1,0 +1,9 @@
+head e2b146aad208054b8bd6f023802aa56eb7bd3185
+### ffmpeg removed from frames
+FAIL rule declare-binaries: atoms/frames/src/frames.py:22: frames runs ffmpeg, which needs.bin in atoms/frames/manifest.json does not declare.
+SKIP test scripts, since a rule failed
+exit=1
+### node>=22 removed from captions
+FAIL rule declare-binaries: atoms/captions/src/captions.py:94: captions runs node, which needs.bin in atoms/captions/manifest.json does not declare.
+SKIP test scripts, since a rule failed
+exit=1

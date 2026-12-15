@@ -1,0 +1,1 @@
+FAIL digest: a reply that is not JSON logged 0.0, not the 0.5 cap of the call

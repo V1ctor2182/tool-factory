@@ -1,0 +1,57 @@
+== stub claude on PATH (/private/tmp/swarm-f2/worker-12/stub/claude), no paid calls ==
+$ atoms/digest/bin/digest make --transcript atoms/digest/test/fixtures/factory.json --json
+{"source": "fixtures/factory.json", "transcriptPath": "/private/tmp/lanes/f2-12/atoms/digest/test/fixtures/factory.json", "model": "sonnet", "summary": "Atoms and tools.", "chapters": [{"start": 0, "title": "Intro"}], "keyPoints": ["One."], "costUsd": 0.01, "cacheHit": false}
+exit 0
+$ atoms/digest/bin/digest make --transcript atoms/digest/test/fixtures/factory.json --json
+{"source": "fixtures/factory.json", "transcriptPath": "/private/tmp/lanes/f2-12/atoms/digest/test/fixtures/factory.json", "model": "sonnet", "summary": "Atoms and tools.", "chapters": [{"start": 0, "title": "Intro"}], "keyPoints": ["One."], "costUsd": 0.0, "cacheHit": true}
+exit 0
+stub calls so far:       10
+d7540e9e6b5685c3a8bf44a96d5a2c179b892d492cbd6f30c352ef1e59554bf9-sonnet-a48114f0e8f5136b.json
+== same timed text, different float start 0.4 (int() floors) ==
+jq: parse error: Invalid numeric literal at line 1, column 2
+Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+== edit prompt (scratch worktree only) ==
+jq: parse error: Invalid numeric literal at line 1, column 2
+Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+== restored prompt hits old key again ==
+jq: parse error: Invalid numeric literal at line 1, column 2
+Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+d7540e9e6b5685c3a8bf44a96d5a2c179b892d492cbd6f30c352ef1e59554bf9-sonnet-3ff50abe8a9a1376.json
+d7540e9e6b5685c3a8bf44a96d5a2c179b892d492cbd6f30c352ef1e59554bf9-sonnet-a48114f0e8f5136b.json
+stub calls:       21
+== model in key: manifest default changed to opus in scratch worktree ==
+jq: parse error: Invalid numeric literal at line 1, column 2
+Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+stub calls:       31
+--max-budget-usd 2.980000
+== runs.jsonl ==
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:46:11Z","ms":144,"ok":true,"cacheHit":false,"costUsd":0.01,"caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:46:11Z","ms":1,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:46:11Z","ms":0,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:46:11Z","ms":6,"ok":true,"cacheHit":false,"costUsd":0.01,"caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:46:11Z","ms":0,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:46:11Z","ms":5,"ok":true,"cacheHit":false,"costUsd":0.01,"caller":null}
+== budget: spent today = sum costUsd ==
+0.03
+{"error": {"code": "budget_exceeded", "message": "Model spend today is $0.0300 of the $0.0300 budget. Set TOOL_FACTORY_BUDGET_USD to raise it."}}
+exit 1 (budget 0.03, spent 0.03)
+{"cacheHit":false,"costUsd":0.01}
+--max-budget-usd 0.005000
+== cache hit works over budget ==
+{"cacheHit":true,"costUsd":0.0}
+== default budget 3 ==
+--max-budget-usd 2.960000
+== bad budget ==
+{"source": "fixtures/factory.json", "transcriptPath": "/private/tmp/swarm-f2/worker-12/new2.json", "model": "sonnet", "summary": "Atoms and tools.", "chapters": [{"start": 0, "title": "Intro"}], "keyPoints": ["One."], "costUsd": 0.0, "cacheHit": true}
+ exit 0
+== nan budget, uncached input ==
+{"cacheHit":false,"costUsd":0.01}
+--max-budget-usd nan
+== negative budget, uncached ==
+{"error": {"code": "budget_exceeded", "message": "Model spend today is $0.0600 of the $-1.0000 budget. Set TOOL_FACTORY_BUDGET_USD to raise it."}}
+ exit 1
+== max-budget reply path ==

@@ -1,0 +1,3 @@
+base status median 37 ms range 36-40 [38, 37, 37, 36, 37, 36, 36, 36, 40, 37]
+head status median 61 ms range 59-67 [61, 61, 61, 62, 60, 59, 59, 67, 63, 61]
+head list median 31 ms range 29-34 [31, 32, 32, 31, 29, 30, 32, 34, 32, 31]

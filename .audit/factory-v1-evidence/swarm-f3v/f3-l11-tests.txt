@@ -1,0 +1,16 @@
+$ sh tools/youtube/test/routing.sh
+PASS youtube routing
+exit=0
+$ uv run --with pytest pytest -q kit/py/test
+................................                                         [100%]
+32 passed in 1.35s
+exit=0
+$ sh atoms/frames/test/test.sh
+PASS frames
+exit=0
+$ sh atoms/find-url/test/test.sh
+PASS find-url
+exit=0
+$ git status --porcelain
+?? home/
+exit=0

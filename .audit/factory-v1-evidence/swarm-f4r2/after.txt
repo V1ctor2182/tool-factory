@@ -1,0 +1,141 @@
+/Users/victor/.claude/skills:
+total 0
+drwxr-xr-x@ 126 victor  staff  4032 Oct 19 22:40 .
+drwxr-xr-x   31 victor  staff   992 Oct 25 16:11 ..
+drwx------@   3 victor  staff    96 Aug 27 14:58 _gstack-command
+drwxr-xr-x@   4 victor  staff   128 Oct 18 00:43 architect
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 arena
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 automate-me
+drwx------@   4 victor  staff   128 Aug 27 14:58 autoplan
+drwx------@   3 victor  staff    96 Aug 27 14:58 benchmark
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 benchmark-checklist
+drwx------@   3 victor  staff    96 Aug 27 14:58 benchmark-models
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 blast-radius
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 bro
+drwx------@   8 victor  staff   256 Aug 27 14:58 browse
+drwx------@   3 victor  staff    96 Aug 27 14:58 canary
+drwx------@   4 victor  staff   128 Aug 27 14:58 careful
+drwx------@   4 victor  staff   128 Aug 27 14:58 codex
+drwx------@   3 victor  staff    96 Aug 27 14:58 connect-chrome
+drwx------@   3 victor  staff    96 Aug 27 14:58 context-restore
+drwx------@   3 victor  staff    96 Aug 27 14:58 context-save
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 correct
+drwxr-xr-x@   4 victor  staff   128 Oct 18 00:43 create-verification-skill
+drwx------@   5 victor  staff   160 Aug 27 14:58 cso
+drwx------@   4 victor  staff   128 Aug 27 14:58 design-consultation
+drwx------@   5 victor  staff   160 Aug 27 14:58 design-html
+drwx------@   3 victor  staff    96 Aug 27 14:58 design-review
+drwx------@   4 victor  staff   128 Aug 27 14:58 design-shotgun
+drwx------@   3 victor  staff    96 Aug 27 14:58 devex-review
+drwx------@   3 victor  staff    96 Aug 27 14:58 diagram
+drwx------@   3 victor  staff    96 Aug 27 14:58 document-generate
+drwx------@   4 victor  staff   128 Aug 27 14:58 document-release
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 figure-it-out
+drwx------@   4 victor  staff   128 Aug 27 14:58 freeze
+drwxr-xr-x@ 112 victor  staff  3584 Aug 27 14:58 gstack
+drwx------@   4 victor  staff   128 Aug 27 14:58 gstack-upgrade
+drwx------@   3 victor  staff    96 Aug 27 14:58 guard
+drwx------@   3 victor  staff    96 Aug 27 14:58 health
+drwxr-xr-x@   4 victor  staff   128 Oct 18 00:43 how
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 in-your-own-words
+drwxr-xr-x@   4 victor  staff   128 Oct 18 00:43 interrogate
+drwx------@   3 victor  staff    96 Aug 27 14:58 investigate
+drwx------@   3 victor  staff    96 Aug 27 14:58 ios-clean
+drwx------@   3 victor  staff    96 Aug 27 14:58 ios-design-review
+drwx------@   3 victor  staff    96 Aug 27 14:58 ios-fix
+drwx------@   7 victor  staff   224 Aug 27 14:58 ios-qa
+drwx------@   3 victor  staff    96 Aug 27 14:58 ios-sync
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 ketchup
+drwx------@   4 victor  staff   128 Aug 27 14:58 land-and-deploy
+drwx------@   3 victor  staff    96 Aug 27 14:58 landing-report
+drwx------@   3 victor  staff    96 Aug 27 14:58 learn
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 maintain-verification-skill
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 make-bot-ui
+drwx------@   4 victor  staff   128 Aug 27 14:58 make-pdf
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 no-comments
+drwx------@   4 victor  staff   128 Aug 27 14:58 office-hours
+drwx------@   3 victor  staff    96 Aug 27 14:58 open-gstack-browser
+drwx------@   3 victor  staff    96 Aug 27 14:58 pair-agent
+drwx------@   4 victor  staff   128 Aug 27 14:58 plan-ceo-review
+drwx------@   4 victor  staff   128 Aug 27 14:58 plan-design-review
+drwx------@   5 victor  staff   160 Aug 27 14:58 plan-devex-review
+drwx------@   4 victor  staff   128 Aug 27 14:58 plan-eng-review
+drwx------@   3 victor  staff    96 Aug 27 14:58 plan-tune
+drwxr-xr-x@   4 victor  staff   128 Oct 18 00:43 poteto-help
+drwxr-xr-x@   6 victor  staff   192 Oct 18 00:43 poteto-mode
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-attack-the-premise
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-boundary-discipline
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-build-the-lever
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-encode-lessons-in-structure
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-exhaust-the-design-space
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-experience-first
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-explain-the-number
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-fix-root-causes
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-foundational-thinking
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-guard-the-context-window
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-laziness-protocol
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-make-operations-idempotent
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-migrate-callers-then-delete-legacy-apis
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-minimize-reader-load
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-model-the-domain
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-never-block-on-the-human
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-outcome-oriented-execution
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-prove-it-works
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-redesign-from-first-principles
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-separate-before-serializing-shared-state
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-sequence-verifiable-units
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-subtract-before-you-add
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-test-behavior-not-implementation
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 principle-type-system-discipline
+drwx------@   6 victor  staff   192 Aug 27 14:58 qa
+drwx------@   3 victor  staff    96 Aug 27 14:58 qa-only
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 recall
+drwxr-xr-x@   4 victor  staff   128 Oct 18 00:43 reflect
+drwxr-xr-x@   3 victor  staff    96 Oct 19 22:40 resume-bullet-writer
+drwx------@   4 victor  staff   128 Aug 27 14:58 retro
+drwx------@   9 victor  staff   288 Aug 27 14:58 review
+drwx------@   3 victor  staff    96 Aug 27 14:58 scrape
+drwx------@   3 victor  staff    96 Aug 27 14:58 setup-browser-cookies
+drwx------@   3 victor  staff    96 Aug 27 14:58 setup-deploy
+drwx------@   5 victor  staff   160 Aug 27 14:58 setup-gbrain
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 setup-pstack
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 sharpen
+drwx------@   4 victor  staff   128 Aug 27 14:58 ship
+drwxr-xr-x@   5 victor  staff   160 Oct 18 00:43 show-me-your-work
+drwx------@   3 victor  staff    96 Aug 27 14:58 skillify
+drwx------@   4 victor  staff   128 Aug 27 14:58 spec
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 swarm
+drwx------@   3 victor  staff    96 Aug 27 14:58 sync-gbrain
+drwxr-xr-x@   4 victor  staff   128 Sep 17 11:39 synced
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 tdd
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 teach
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 technical-writing
+drwxr-xr-x@   4 victor  staff   128 Oct 18 00:43 typescript-best-practices
+drwx------@   3 victor  staff    96 Aug 27 14:58 unfreeze
+drwxr-xr-x@   3 victor  staff    96 Oct 18 00:43 unslop
+lrwxr-xr-x@   1 victor  staff    33 Sep 10 16:14 vibehub-core -> ../../.agents/skills/vibehub-core
+lrwxr-xr-x@   1 victor  staff    36 Sep 10 16:14 vibehub-distill -> ../../.agents/skills/vibehub-distill
+lrwxr-xr-x@   1 victor  staff    35 Sep 10 16:14 vibehub-ingest -> ../../.agents/skills/vibehub-ingest
+lrwxr-xr-x@   1 victor  staff    36 Sep 10 16:14 vibehub-migrate -> ../../.agents/skills/vibehub-migrate
+lrwxr-xr-x@   1 victor  staff    31 Sep 10 16:14 vibehub-pr -> ../../.agents/skills/vibehub-pr
+lrwxr-xr-x@   1 victor  staff    34 Sep 10 16:14 vibehub-query -> ../../.agents/skills/vibehub-query
+lrwxr-xr-x@   1 victor  staff    35 Sep 10 16:14 vibehub-review -> ../../.agents/skills/vibehub-review
+lrwxr-xr-x@   1 victor  staff    34 Sep 10 16:14 vibehub-setup -> ../../.agents/skills/vibehub-setup
+lrwxr-xr-x@   1 victor  staff    44 Sep 10 16:14 vibehub-ticket-closeout -> ../../.agents/skills/vibehub-ticket-closeout
+lrwxr-xr-x@   1 victor  staff    40 Sep 10 16:14 vibehub-ticket-plan -> ../../.agents/skills/vibehub-ticket-plan
+lrwxr-xr-x@   1 victor  staff    39 Sep 10 16:14 vibehub-ticket-run -> ../../.agents/skills/vibehub-ticket-run
+lrwxr-xr-x@   1 victor  staff    44 Sep 10 16:14 vibehub-ticket-validate -> ../../.agents/skills/vibehub-ticket-validate
+drwxr-xr-x@   4 victor  staff   128 Oct 18 00:43 why
+
+/Users/victor/.local/bin:
+total 32
+drwxr-xr-x  10 victor  staff  320 Oct 23 20:56 .
+drwxr-xr-x   5 victor  staff  160 Aug 24 09:06 ..
+-rwxr-xr-x@  1 victor  staff  428 Oct 23 20:56 bumblebee-exec
+-rwxr-xr-x@  1 victor  staff  393 Oct 23 18:21 bumblebee-exec.before-host-agents
+lrwxr-xr-x@  1 victor  staff   50 Oct 23 12:16 claude -> /Users/victor/.local/share/claude/versions/2.1.309
+lrwxr-xr-x@  1 victor  staff   58 Oct 20 00:09 codex -> /Users/victor/.codex/packages/standalone/current/bin/codex
+lrwxr-xr-x@  1 victor  staff   73 Oct 20 00:09 codex-code-mode-host -> /Users/victor/.codex/packages/standalone/current/bin/codex-code-mode-host
+-rwxr-xr-x@  1 victor  staff  125 Oct 20 00:07 harness
+-rwxr-xr-x@  1 victor  staff   59 Oct 20 00:07 hn
+lrwxr-xr-x@  1 victor  staff   76 Sep 15 12:25 session-manager-plugin -> /Users/victor/.local/share/mintage-sessionmanager/bin/session-manager-plugin

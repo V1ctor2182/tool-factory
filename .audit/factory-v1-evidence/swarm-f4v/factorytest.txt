@@ -1,0 +1,15 @@
+$ cmd factorytest
+--stdout
+PASS rules
+PASS factory/test in 1.2 s
+PASS atoms/captions/test/test.sh in 3.9 s
+PASS atoms/find-url/test/test.sh in 2.8 s
+PASS atoms/frames/test/test.sh in 1.2 s
+PASS atoms/download/test/test.sh in 5.7 s
+PASS atoms/see/test/test.sh in 2.6 s
+PASS atoms/digest/test/test.sh in 7.2 s
+PASS tools/youtube/test/test.sh in 13.9 s
+PASS atoms/transcribe/test/test.sh in 63.5 s
+--stderr
+--exit
+exit 0

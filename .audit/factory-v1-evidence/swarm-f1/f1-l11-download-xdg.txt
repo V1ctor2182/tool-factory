@@ -1,0 +1,11 @@
+$ XDG_CACHE_HOME=/private/tmp/lanes/f1-11/xdg TOOL_FACTORY_HOME=/private/tmp/lanes/f1-11/home atoms/download/bin/download get https://www.youtube.com/watch?v=jNQXAC9IVRw --audio --json
+exit=0
+--- stdout:
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "path": "/private/tmp/lanes/f1-11/home/download/files/Youtube-jNQXAC9IVRw-audio.m4a", "kind": "audio", "extractor": "Youtube", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "cacheHit": false}
+--- stderr:
+--- files under XDG_CACHE_HOME (outside TOOL_FACTORY_HOME):
+--- files under TOOL_FACTORY_HOME:
+/private/tmp/lanes/f1-11/home/runs.jsonl
+/private/tmp/lanes/f1-11/home/captions/cache/Youtube-jNQXAC9IVRw-en.json
+/private/tmp/lanes/f1-11/home/download/cache/Youtube-jNQXAC9IVRw-audio.json
+/private/tmp/lanes/f1-11/home/download/files/Youtube-jNQXAC9IVRw-audio.m4a

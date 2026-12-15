@@ -1,0 +1,330 @@
+cwd=/private/tmp/lanes/f3-11/home/ok-see/see/tmp
+arg=-p
+arg=--safe-mode
+arg=--model
+arg=haiku
+arg=--input-format
+arg=stream-json
+arg=--output-format
+arg=stream-json
+arg=--verbose
+arg=--json-schema
+arg={"type": "object", "properties": {"images": {"type": "array", "items": {"type": 
+arg=--system-prompt
+arg=You write notes on images for someone who cannot see them. The user message hold
+
+Return one entry in `images` for each image, in the order of the labels.
+
+- `description`. One to three sentences on what the image shows. Name the people
+- `text`. Every piece of text visible in the image, copied as written, with spac
+
+Describe only what is visible. Do not guess names that the image does not show. 
+arg=--tools
+arg=
+arg=--no-session-persistence
+arg=--max-budget-usd
+arg=0.250000
+cwd=/private/tmp/lanes/f3-11/home/ok-digest/digest/tmp
+arg=-p
+arg=--safe-mode
+arg=--model
+arg=sonnet
+arg=--input-format
+arg=stream-json
+arg=--output-format
+arg=stream-json
+arg=--verbose
+arg=--json-schema
+arg={"type": "object", "properties": {"summary": {"type": "string", "minLength": 1, 
+arg=--system-prompt
+arg=You write a digest of one recording from its transcript. The user message is the
+
+Write three things.
+
+- `summary`. One paragraph of three to six sentences on what the recording says.
+- `chapters`. The sections of the recording in order. A recording under two minu
+- `keyPoints`. Three to eight short sentences, each one a claim, fact, or step f
+
+Use only what the transcript and any visual notes say. Write in the transcript's
+
+The user message may instead hold a `Transcript` section and a `Visual notes` se
+arg=--tools
+arg=
+arg=--no-session-persistence
+arg=--max-budget-usd
+arg=0.250000
+cwd=/private/tmp/lanes/f3-11/home/missing-see/see/tmp
+arg=-p
+arg=--safe-mode
+arg=--model
+arg=haiku
+arg=--input-format
+arg=stream-json
+arg=--output-format
+arg=stream-json
+arg=--verbose
+arg=--json-schema
+arg={"type": "object", "properties": {"images": {"type": "array", "items": {"type": 
+arg=--system-prompt
+arg=You write notes on images for someone who cannot see them. The user message hold
+
+Return one entry in `images` for each image, in the order of the labels.
+
+- `description`. One to three sentences on what the image shows. Name the people
+- `text`. Every piece of text visible in the image, copied as written, with spac
+
+Describe only what is visible. Do not guess names that the image does not show. 
+arg=--tools
+arg=
+arg=--no-session-persistence
+arg=--max-budget-usd
+arg=0.250000
+cwd=/private/tmp/lanes/f3-11/home/missing-digest/digest/tmp
+arg=-p
+arg=--safe-mode
+arg=--model
+arg=sonnet
+arg=--input-format
+arg=stream-json
+arg=--output-format
+arg=stream-json
+arg=--verbose
+arg=--json-schema
+arg={"type": "object", "properties": {"summary": {"type": "string", "minLength": 1, 
+arg=--system-prompt
+arg=You write a digest of one recording from its transcript. The user message is the
+
+Write three things.
+
+- `summary`. One paragraph of three to six sentences on what the recording says.
+- `chapters`. The sections of the recording in order. A recording under two minu
+- `keyPoints`. Three to eight short sentences, each one a claim, fact, or step f
+
+Use only what the transcript and any visual notes say. Write in the transcript's
+
+The user message may instead hold a `Transcript` section and a `Visual notes` se
+arg=--tools
+arg=
+arg=--no-session-persistence
+arg=--max-budget-usd
+arg=0.250000
+cwd=/private/tmp/lanes/f3-11/home/negative-see/see/tmp
+arg=-p
+arg=--safe-mode
+arg=--model
+arg=haiku
+arg=--input-format
+arg=stream-json
+arg=--output-format
+arg=stream-json
+arg=--verbose
+arg=--json-schema
+arg={"type": "object", "properties": {"images": {"type": "array", "items": {"type": 
+arg=--system-prompt
+arg=You write notes on images for someone who cannot see them. The user message hold
+
+Return one entry in `images` for each image, in the order of the labels.
+
+- `description`. One to three sentences on what the image shows. Name the people
+- `text`. Every piece of text visible in the image, copied as written, with spac
+
+Describe only what is visible. Do not guess names that the image does not show. 
+arg=--tools
+arg=
+arg=--no-session-persistence
+arg=--max-budget-usd
+arg=0.250000
+cwd=/private/tmp/lanes/f3-11/home/negative-digest/digest/tmp
+arg=-p
+arg=--safe-mode
+arg=--model
+arg=sonnet
+arg=--input-format
+arg=stream-json
+arg=--output-format
+arg=stream-json
+arg=--verbose
+arg=--json-schema
+arg={"type": "object", "properties": {"summary": {"type": "string", "minLength": 1, 
+arg=--system-prompt
+arg=You write a digest of one recording from its transcript. The user message is the
+
+Write three things.
+
+- `summary`. One paragraph of three to six sentences on what the recording says.
+- `chapters`. The sections of the recording in order. A recording under two minu
+- `keyPoints`. Three to eight short sentences, each one a claim, fact, or step f
+
+Use only what the transcript and any visual notes say. Write in the transcript's
+
+The user message may instead hold a `Transcript` section and a `Visual notes` se
+arg=--tools
+arg=
+arg=--no-session-persistence
+arg=--max-budget-usd
+arg=0.250000
+cwd=/private/tmp/lanes/f3-11/home/nan-see/see/tmp
+arg=-p
+arg=--safe-mode
+arg=--model
+arg=haiku
+arg=--input-format
+arg=stream-json
+arg=--output-format
+arg=stream-json
+arg=--verbose
+arg=--json-schema
+arg={"type": "object", "properties": {"images": {"type": "array", "items": {"type": 
+arg=--system-prompt
+arg=You write notes on images for someone who cannot see them. The user message hold
+
+Return one entry in `images` for each image, in the order of the labels.
+
+- `description`. One to three sentences on what the image shows. Name the people
+- `text`. Every piece of text visible in the image, copied as written, with spac
+
+Describe only what is visible. Do not guess names that the image does not show. 
+arg=--tools
+arg=
+arg=--no-session-persistence
+arg=--max-budget-usd
+arg=0.250000
+cwd=/private/tmp/lanes/f3-11/home/nan-digest/digest/tmp
+arg=-p
+arg=--safe-mode
+arg=--model
+arg=sonnet
+arg=--input-format
+arg=stream-json
+arg=--output-format
+arg=stream-json
+arg=--verbose
+arg=--json-schema
+arg={"type": "object", "properties": {"summary": {"type": "string", "minLength": 1, 
+arg=--system-prompt
+arg=You write a digest of one recording from its transcript. The user message is the
+
+Write three things.
+
+- `summary`. One paragraph of three to six sentences on what the recording says.
+- `chapters`. The sections of the recording in order. A recording under two minu
+- `keyPoints`. Three to eight short sentences, each one a claim, fact, or step f
+
+Use only what the transcript and any visual notes say. Write in the transcript's
+
+The user message may instead hold a `Transcript` section and a `Visual notes` se
+arg=--tools
+arg=
+arg=--no-session-persistence
+arg=--max-budget-usd
+arg=0.250000
+cwd=/private/tmp/lanes/f3-11/home/bool-see/see/tmp
+arg=-p
+arg=--safe-mode
+arg=--model
+arg=haiku
+arg=--input-format
+arg=stream-json
+arg=--output-format
+arg=stream-json
+arg=--verbose
+arg=--json-schema
+arg={"type": "object", "properties": {"images": {"type": "array", "items": {"type": 
+arg=--system-prompt
+arg=You write notes on images for someone who cannot see them. The user message hold
+
+Return one entry in `images` for each image, in the order of the labels.
+
+- `description`. One to three sentences on what the image shows. Name the people
+- `text`. Every piece of text visible in the image, copied as written, with spac
+
+Describe only what is visible. Do not guess names that the image does not show. 
+arg=--tools
+arg=
+arg=--no-session-persistence
+arg=--max-budget-usd
+arg=0.250000
+cwd=/private/tmp/lanes/f3-11/home/bool-digest/digest/tmp
+arg=-p
+arg=--safe-mode
+arg=--model
+arg=sonnet
+arg=--input-format
+arg=stream-json
+arg=--output-format
+arg=stream-json
+arg=--verbose
+arg=--json-schema
+arg={"type": "object", "properties": {"summary": {"type": "string", "minLength": 1, 
+arg=--system-prompt
+arg=You write a digest of one recording from its transcript. The user message is the
+
+Write three things.
+
+- `summary`. One paragraph of three to six sentences on what the recording says.
+- `chapters`. The sections of the recording in order. A recording under two minu
+- `keyPoints`. Three to eight short sentences, each one a claim, fact, or step f
+
+Use only what the transcript and any visual notes say. Write in the transcript's
+
+The user message may instead hold a `Transcript` section and a `Visual notes` se
+arg=--tools
+arg=
+arg=--no-session-persistence
+arg=--max-budget-usd
+arg=0.250000
+cwd=/private/tmp/lanes/f3-11/home/ceiling-see/see/tmp
+arg=-p
+arg=--safe-mode
+arg=--model
+arg=haiku
+arg=--input-format
+arg=stream-json
+arg=--output-format
+arg=stream-json
+arg=--verbose
+arg=--json-schema
+arg={"type": "object", "properties": {"images": {"type": "array", "items": {"type": 
+arg=--system-prompt
+arg=You write notes on images for someone who cannot see them. The user message hold
+
+Return one entry in `images` for each image, in the order of the labels.
+
+- `description`. One to three sentences on what the image shows. Name the people
+- `text`. Every piece of text visible in the image, copied as written, with spac
+
+Describe only what is visible. Do not guess names that the image does not show. 
+arg=--tools
+arg=
+arg=--no-session-persistence
+arg=--max-budget-usd
+arg=0.050000
+cwd=/private/tmp/lanes/f3-11/home/ceiling-digest/digest/tmp
+arg=-p
+arg=--safe-mode
+arg=--model
+arg=sonnet
+arg=--input-format
+arg=stream-json
+arg=--output-format
+arg=stream-json
+arg=--verbose
+arg=--json-schema
+arg={"type": "object", "properties": {"summary": {"type": "string", "minLength": 1, 
+arg=--system-prompt
+arg=You write a digest of one recording from its transcript. The user message is the
+
+Write three things.
+
+- `summary`. One paragraph of three to six sentences on what the recording says.
+- `chapters`. The sections of the recording in order. A recording under two minu
+- `keyPoints`. Three to eight short sentences, each one a claim, fact, or step f
+
+Use only what the transcript and any visual notes say. Write in the transcript's
+
+The user message may instead hold a `Transcript` section and a `Visual notes` se
+arg=--tools
+arg=
+arg=--no-session-persistence
+arg=--max-budget-usd
+arg=0.050000

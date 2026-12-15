@@ -1,0 +1,45 @@
+TOOL_FACTORY_HOME=/private/tmp/lanes/f1r2-9-home
+SHA dc4041605c93cef0941457b3ca207152f609e473
+== SNAPSHOT before ==
+ls: /Users/victor/.local/share/tool-factory: No such file or directory
+/Users/victor/.cache/yt-dlp:
+total 0
+drwxr-xr-x@  3 victor  staff   96 Oct 25 15:51:08 2026 .
+drwxr-xr-x  14 victor  staff  448 Oct 25 15:51:08 2026 ..
+drwxr-xr-x@  4 victor  staff  128 Oct 25 15:51:08 2026 youtube-sigfuncs
+== captions
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to say", "segments": [{"start": 1.2, "end": 3.36, "text": "All right, so here we are, in front of the elephants"}, {"start": 5.32, "end": 7.97, "text": "the cool thing about these guys is that they have really..."}, {"start": 7.97, "end": 12.62, "text": "really really long trunks"}, {"start": 12.62, "end": 14.37, "text": "and that's cool"}, {"start": 14.42, "end": 15.73, "text": "(baaaaaaaaaaahhh!!)"}, {"start": 16.88, "end": 18.88, "text": "and that's pretty much all there is to say"}], "cacheHit": false}
+exit 0
+== download
+exit 0
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "path": "/private/tmp/lanes/f1r2-9-home/download/files/Youtube-jNQXAC9IVRw-audio.m4a", "kind": "audio", "extractor": "Youtube", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "bytes": 309156, "cacheHit": false}
+PATH=/private/tmp/lanes/f1r2-9-home/download/files/Youtube-jNQXAC9IVRw-audio.m4a
+== transcribe file
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999642)
+ggml_metal_free: deallocating
+{"source": "/private/tmp/lanes/f1r2-9-home/download/files/Youtube-jNQXAC9IVRw-audio.m4a", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "Alright, so here we are, one of the elephants. The cool thing about these guys is that they have really, really, really long fronts, and that's cool. And that's pretty much all there is to say.", "segments": [{"start": 1.0, "end": 5.0, "text": "Alright, so here we are, one of the elephants."}, {"start": 5.0, "end": 14.0, "text": "The cool thing about these guys is that they have really, really, really long fronts, and that's cool."}, {"start": 17.0, "end": 19.0, "text": "And that's pretty much all there is to say."}], "cacheHit": false}
+exit 0
+== transcribe srt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999759)
+ggml_metal_free: deallocating
+{"source": "/private/tmp/lanes/f1r2-9/atoms/transcribe/test/fixtures/hello.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "Hello from the Tool Factory.", "segments": [{"start": 0.0, "end": 1.24, "text": "Hello from the Tool Factory."}], "srt": "1\n00:00:00,000 --> 00:00:01,240\nHello from the Tool Factory.\n", "cacheHit": false}
+exit 0
+== git status --porcelain --ignored
+(end)
+== find home
+/private/tmp/lanes/f1r2-9-home/runs.jsonl
+/private/tmp/lanes/f1r2-9-home/captions/cache/Youtube-jNQXAC9IVRw-en.json
+/private/tmp/lanes/f1r2-9-home/download/cache/Youtube-jNQXAC9IVRw-audio.json
+/private/tmp/lanes/f1r2-9-home/download/files/Youtube-jNQXAC9IVRw-audio.m4a
+/private/tmp/lanes/f1r2-9-home/transcribe/cache/b3922f929354c54e0c7705b97ce1c7c653471ccbdae74fcb72fe6d20c1f773f8-whispercpp-large-v3-turbo-q5_0-auto.json
+/private/tmp/lanes/f1r2-9-home/transcribe/cache/de1cd07a2fd7ad17ec4121797ac516848aac9550b352e29baf1b540d6c99b0c3-whispercpp-large-v3-turbo-q5_0-auto.json
+== SNAPSHOT after ==
+ls: /Users/victor/.local/share/tool-factory: No such file or directory
+/Users/victor/.cache/yt-dlp:
+total 0
+drwxr-xr-x@  3 victor  staff   96 Oct 25 15:51:08 2026 .
+drwxr-xr-x  14 victor  staff  448 Oct 25 15:51:08 2026 ..
+drwxr-xr-x@  4 victor  staff  128 Oct 25 15:51:08 2026 youtube-sigfuncs

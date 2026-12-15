@@ -1,0 +1,26 @@
+SHA 410566f6d37d8c137c735d8f47246be5a61857fe
+--- run 1: plain claude -p (no --allowedTools): Skill denied, no tool run, cost 0.132014
+I couldn't summarize the video. The youtube skill failed to run, and I don't have permission to read its file at `~/.claude/skills/youtube/SKILL.md`. The Bash call to check for the skill directory and `yt-dlp` was also blocked.
+
+I haven't worked around this by fetching the page or transcript another way, since you asked for the skill specifically.
+
+To get past it, you could do either of these:
+- Approve read access to `~/.claude/skills/youtube/`, and I'll follow the skill's instructions.
+- Tell me to fall back to `yt-dlp` or a web fetch for the transcript, and I'll do that instead.
+denials: Skill,Bash,Read
+--- run 2 command (cwd /private/tmp/lanes/f2-8-proj, TOOL_FACTORY_HOME=/private/tmp/lanes/f2-8/home):
+claude -p "Summarize https://www.youtube.com/watch?v=jNQXAC9IVRw using the youtube skill" --model sonnet --output-format json --allowedTools "Skill(youtube)" "Bash(<proj>/.claude/skills/youtube/run:*)" "Bash(.claude/skills/youtube/run:*)" "Bash(<tool>/run:*)" </dev/null
+exit 0, cost_usd 0.1301553
+--- reply
+**Summary:** This is "Me at the zoo", the first video uploaded to YouTube. It's about 19 seconds long. The speaker stands in front of the elephants at a zoo. They say the notable thing about the elephants is their very long trunks, and that this is cool. There's a short noise (captioned "baaaaaahhh"), and then they say that's about all there is to say.
+
+**Chapters**
+- **0:01** Introduction: standing in front of the elephants
+- **0:05** The elephants' really long trunks
+- **0:12** "That's cool"
+- **0:14** A noise
+- **0:16** Sign-off
+
+The transcript came from the video's captions, so no audio transcription was needed.
+--- runs.jsonl
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:44:55Z","ms":1388,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}

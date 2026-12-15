@@ -1,0 +1,2 @@
+linked /private/tmp/lanes/f6r2-scratch/.claude/skills/youtube -> /private/tmp/lanes/f6r2-v/tools/youtube
+unlinked /private/tmp/lanes/f6r2-scratch/.claude/skills/youtube

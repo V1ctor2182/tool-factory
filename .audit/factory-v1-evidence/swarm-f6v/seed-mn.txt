@@ -1,0 +1,8 @@
+meeting-notes: transcribe file atoms/transcribe/test/fixtures/hello.aiff
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999759)
+ggml_metal_free: deallocating
+meeting-notes: digest make --transcript /private/tmp/lanes/f6-2-home/meeting-notes/transcripts/d49f1ce1e356b6b8730a7693f344be24.json
+{"source": "/private/tmp/lanes/f6-2/atoms/transcribe/test/fixtures/hello.aiff", "transcriptPath": "/private/tmp/lanes/f6-2-home/meeting-notes/transcripts/d49f1ce1e356b6b8730a7693f344be24.json", "model": "sonnet", "summary": "The recording consists of a single greeting: \"Hello from the Tool Factory.\" No further content, subjects, or details are given.", "chapters": [{"start": 0, "title": "Greeting from the Tool Factory"}], "keyPoints": ["The recording is a brief greeting.", "The greeting says \"Hello from the Tool Factory.\""], "costUsd": 0.0045672, "cacheHit": false}
+exit 0

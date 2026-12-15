@@ -1,0 +1,4 @@
+== stub returns error_max_budget_usd with cost 0.02 ==
+{"error": {"code": "budget_exceeded", "message": "The call reached the rest of today's model budget."}}
+ exit 1
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:46:41Z","ms":214,"ok":false,"cacheHit":false,"costUsd":0.02,"error":"budget_exceeded","caller":null}

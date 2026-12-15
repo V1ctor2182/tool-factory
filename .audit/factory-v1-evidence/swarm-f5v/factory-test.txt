@@ -1,0 +1,14 @@
+$ factory test
+PASS rules
+PASS atoms/captions/test/test.sh in 3.6 s
+PASS factory/test in 5.5 s
+PASS atoms/download/test/test.sh in 3.2 s
+PASS atoms/find-url/test/test.sh in 2.2 s
+PASS atoms/frames/test/test.sh in 0.8 s
+PASS atoms/digest/test/test.sh in 9.9 s
+PASS atoms/see/test/test.sh in 3.2 s
+PASS tools/youtube/test/test.sh in 15.6 s
+PASS tools/meeting-notes/test/test.sh in 31.6 s
+PASS atoms/transcribe/test/test.sh in 24.8 s
+PASS tools/podcast/test/test.sh in 39.0 s
+exit 0

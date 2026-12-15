@@ -1,0 +1,37 @@
+$ node factory/bin/factory.mjs test --rules
+PASS rules
+exit 0
+
+$ grep atom-name call sites
+== meeting-notes uses: ["transcribe","digest"]
+51:atom("transcribe"
+71:bin_of("digest")
+72:atom("digest"
+== podcast uses: ["find-url","download","transcribe","digest"]
+52:atom("download"
+54:atom("transcribe"
+70:atom("digest"
+71:bin_of("digest")
+95:atom("find-url"
+== import / path refs to atoms src, kit, other tools
+tools/meeting-notes/run:6:import argparse
+tools/meeting-notes/run:7:import hashlib
+tools/meeting-notes/run:8:import json
+tools/meeting-notes/run:9:import os
+tools/meeting-notes/run:10:import re
+tools/meeting-notes/run:11:import subprocess
+tools/meeting-notes/run:12:import sys
+tools/meeting-notes/run:13:import traceback
+tools/meeting-notes/run:14:from pathlib import Path
+tools/podcast/run:6:import argparse
+tools/podcast/run:7:import hashlib
+tools/podcast/run:8:import json
+tools/podcast/run:9:import os
+tools/podcast/run:10:import re
+tools/podcast/run:11:import subprocess
+tools/podcast/run:12:import sys
+tools/podcast/run:13:import traceback
+tools/podcast/run:14:from pathlib import Path
+
+$ git diff --name-only 6d0d3ee e4c03b0 -- atoms kit factory contracts
+exit 0 (empty = untouched)

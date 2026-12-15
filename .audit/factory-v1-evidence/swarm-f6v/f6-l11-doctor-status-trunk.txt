@@ -1,0 +1,42 @@
+trunk doctor:
+ok  meeting-notes
+ok  podcast
+ok  writing-style
+ok  youtube
+ok  captions
+ok  digest         paid: claude
+ok  download
+ok  find-url
+ok  frames
+ok  see            paid: claude
+ok  transcribe     downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+ok  budget         spent $0.0000 of the $3.00 daily cap today
+exit=0
+head doctor:
+ok  meeting-notes
+ok  podcast
+ok  writing-style
+ok  youtube
+ok  captions
+ok  digest         paid: claude
+ok  download
+ok  find-url
+ok  frames
+ok  see            paid: claude
+ok  transcribe     downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+ok  budget         spent $0.0000 of the $3.00 daily cap today
+exit=0
+trunk status:
+name           runs today  failed  spent    last run  links
+meeting-notes  0           0       $0.0000
+podcast        0           0       $0.0000
+writing-style  0           0       $0.0000
+youtube        0           0       $0.0000
+captions       0           0       $0.0000
+digest         0           0       $0.0000
+download       0           0       $0.0000
+find-url       0           0       $0.0000
+frames         0           0       $0.0000
+see            0           0       $0.0000
+transcribe     0           0       $0.0000
+exit=0

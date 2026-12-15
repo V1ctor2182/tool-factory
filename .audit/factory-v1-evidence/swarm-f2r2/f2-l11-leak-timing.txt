@@ -1,0 +1,17 @@
+6564ae6 2026-10-25 17:55:50 -0400 2026-10-25 18:07:27 -0400 fix(youtube): keep the skill-form run out of ~/.claude and the real data home
+734441b 2026-10-25 17:57:12 -0400 fix(youtube): stop the skill-form run from making a memory folder
+410566f 2026-10-25 17:41:05 -0400 docs(plans): save the missing F2 evidence and correct trail rows
+$ ls -la ~/.claude/projects/-private-tmp-youtube-skill-89goHf
+total 0
+drwxr-xr-x@  3 victor  staff    96 Oct 25 17:56 .
+drwxr-xr-x@ 44 victor  staff  1408 Oct 25 17:56 ..
+drwxr-xr-x@  2 victor  staff    64 Oct 25 17:56 memory
+
+/Users/victor/.claude/projects/-private-tmp-youtube-skill-89goHf/memory:
+total 0
+drwxr-xr-x@ 2 victor  staff  64 Oct 25 17:56 .
+drwxr-xr-x@ 3 victor  staff  96 Oct 25 17:56 ..
+{"type":"atom","name":"transcribe","verb":null,"kind":"transform","startedAt":"2026-10-25T21:46:32Z","ms":1,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_args","caller":null}
+{"type":"atom","name":"transcribe","verb":null,"kind":"transform","startedAt":"2026-10-25T21:54:40Z","ms":1,"ok":false,"cacheHit":false,"error":"invalid_args"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:59:50Z","ms":0,"ok":false,"cacheHit":false,"costUsd":0.0,"error":"invalid_source","caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"tran

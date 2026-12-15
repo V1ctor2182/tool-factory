@@ -1,0 +1,29 @@
+$ factory link youtube --into /private/tmp/lanes/f4r2-6-proj
+linked /private/tmp/lanes/f4r2-6-proj/.claude/skills/youtube -> /private/tmp/lanes/f4r2-6/tools/youtube
+exit 0
+--- find
+ 60220694      0 drwxr-xr-x   3 victor   wheel          96 Oct 25 19:10 /private/tmp/lanes/f4r2-6-proj
+ 60220700      0 drwxr-xr-x   3 victor   wheel          96 Oct 25 19:10 /private/tmp/lanes/f4r2-6-proj/.claude
+ 60220701      0 drwxr-xr-x   3 victor   wheel          96 Oct 25 19:10 /private/tmp/lanes/f4r2-6-proj/.claude/skills
+ 60220702      0 lrwxr-xr-x   1 victor   wheel          39 Oct 25 19:10 /private/tmp/lanes/f4r2-6-proj/.claude/skills/youtube -> /private/tmp/lanes/f4r2-6/tools/youtube
+--- readlink
+/private/tmp/lanes/f4r2-6-proj/.claude/skills/youtube -> /private/tmp/lanes/f4r2-6/tools/youtube
+--- links.json
+[
+  {
+    "name": "youtube",
+    "socket": "into",
+    "path": "/private/tmp/lanes/f4r2-6-proj/.claude/skills/youtube",
+    "target": "/private/tmp/lanes/f4r2-6/tools/youtube",
+    "linkedAt": "2026-10-25T23:10:32.661Z"
+  }
+]
+$ unlink
+unlinked /private/tmp/lanes/f4r2-6-proj/.claude/skills/youtube
+exit 0
+--- find
+ 60220694      0 drwxr-xr-x   3 victor   wheel          96 Oct 25 19:10 /private/tmp/lanes/f4r2-6-proj
+ 60220700      0 drwxr-xr-x   3 victor   wheel          96 Oct 25 19:10 /private/tmp/lanes/f4r2-6-proj/.claude
+ 60220701      0 drwxr-xr-x   2 victor   wheel          64 Oct 25 19:10 /private/tmp/lanes/f4r2-6-proj/.claude/skills
+--- links.json
+[]

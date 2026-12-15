@@ -1,0 +1,4 @@
+CMD: sh tools/youtube/test/test.sh
+PASS youtube routing
+PASS youtube
+EXIT: 0

@@ -1,0 +1,60 @@
+$ atoms/transcribe/bin/transcribe file atoms/transcribe/test/fixtures/hello.aiff --json
+exit=0
+stdout (1 lines):
+{"source": "/private/tmp/lanes/f1-11/atoms/transcribe/test/fixtures/hello.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "Hello from the Tool Factory.", "segments": [{"start": 0.0, "end": 1.24, "text": "Hello from the Tool Factory."}], "cacheHit": false}
+stderr (first 5 lines):
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999759)
+ggml_metal_free: deallocating
+
+$ atoms/transcribe/bin/transcribe file README.md --json
+exit=1
+stdout (1 lines):
+{"error": {"code": "invalid_source", "message": "Not an audio or video file: /private/tmp/lanes/f1-11/README.md"}}
+stderr (first 5 lines):
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+$ atoms/transcribe/bin/transcribe file atoms/transcribe/test/fixtures/hello.aiff --model nope --json
+exit=1
+stdout (1 lines):
+{"error": {"code": "invalid_args", "message": "Unknown whisper.cpp model: nope"}}
+stderr (first 5 lines):
+
+$ atoms/download/bin/download get https://example.com/x --audio --video --json
+exit=1
+stdout (1 lines):
+{"error": {"code": "invalid_args", "message": "Pass --audio or --video, not both."}}
+stderr (first 5 lines):
+
+$ atoms/captions/bin/captions get --json
+exit=1
+stdout (1 lines):
+{"error": {"code": "invalid_args", "message": "the following arguments are required: url"}}
+stderr (first 5 lines):
+
+$ atoms/captions/bin/captions bogus --json
+exit=1
+stdout (1 lines):
+{"error": {"code": "invalid_args", "message": "argument verb: invalid choice: 'bogus' (choose from get, parse)"}}
+stderr (first 5 lines):
+
+$ atoms/captions/bin/captions get not-a-url
+exit=1
+stdout (0 lines):
+stderr (first 5 lines):
+captions: invalid_source: Not an http or https URL: not-a-url
+
+--- runs.jsonl
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T20:52:13Z","ms":1883,"ok":true,"cacheHit":false}
+{"type":"atom","name":"download","verb":"get","kind":"transform","startedAt":"2026-10-25T20:52:27Z","ms":1804,"ok":true,"cacheHit":false}
+{"type":"atom","name":"transcribe","verb":"file","kind":"transform","startedAt":"2026-10-25T20:52:47Z","ms":10302,"ok":true,"cacheHit":false}
+{"type":"atom","name":"transcribe","verb":"file","kind":"transform","startedAt":"2026-10-25T20:52:57Z","ms":452,"ok":false,"cacheHit":false,"error":"invalid_source"}
+{"type":"atom","name":"transcribe","verb":"file","kind":"transform","startedAt":"2026-10-25T20:52:58Z","ms":404,"ok":false,"cacheHit":false,"error":"invalid_args"}
+{"type":"atom","name":"download","verb":"get","kind":"transform","startedAt":"2026-10-25T20:52:59Z","ms":0,"ok":false,"cacheHit":false,"error":"invalid_args"}
+{"type":"atom","name":"captions","verb":null,"kind":"transform","startedAt":"2026-10-25T20:52:59Z","ms":0,"ok":false,"cacheHit":false,"error":"invalid_args"}
+{"type":"atom","name":"captions","verb":null,"kind":"transform","startedAt":"2026-10-25T20:52:59Z","ms":0,"ok":false,"cacheHit":false,"error":"invalid_args"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T20:53:00Z","ms":0,"ok":false,"cacheHit":false,"error":"invalid_source"}
+--- XDG files
+--- git status
+?? home/

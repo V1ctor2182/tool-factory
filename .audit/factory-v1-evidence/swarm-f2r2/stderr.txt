@@ -1,0 +1,2 @@
+data home: /private/tmp/lanes/f2r2-8b-home
+project: /private/tmp/youtube-skill-ZHnPhQ

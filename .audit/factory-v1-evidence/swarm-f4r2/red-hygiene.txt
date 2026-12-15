@@ -1,0 +1,37 @@
+✖ the hook accepts the same caps as the kit, and checking leaves kit/py as it was (131.799792ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 167.463166
+
+✖ failing tests:
+
+test at factory/test/guard.test.mjs:106:1
+✖ the hook accepts the same caps as the kit, and checking leaves kit/py as it was (131.799792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '.venv',
+      'pyproject.toml',
+      'src',
+      'test',
+  +   'uv.lock'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/guard.test.mjs:109:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.start (node:internal/test_runner/test:1257:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '.venv', 'pyproject.toml', 'src', 'test', 'uv.lock' ],
+    expected: [ 'pyproject.toml', 'src', 'test' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

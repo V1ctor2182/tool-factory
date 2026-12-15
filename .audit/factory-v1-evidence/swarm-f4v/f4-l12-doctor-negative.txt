@@ -1,0 +1,19 @@
+$ PATH=<only node uv sh security> node factory/bin/factory.mjs doctor
+warn  youtube     uses frames, which is red. uses see, which is red. uses digest, which is red
+ok    captions
+red   digest      claude is not on PATH. paid: claude
+ok    download
+ok    find-url
+red   frames      ffmpeg is not on PATH
+red   see         claude is not on PATH. paid: claude
+ok    transcribe  downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-large-v3-turbo-q5_0.bin; huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+ok    budget      spent $0.0000 of the $3.00 daily cap today
+exit=1
+
+$ HF_HOME=<empty> HUGGINGFACE_HUB_CACHE=<empty> XDG_CACHE_HOME=<empty> node factory/bin/factory.mjs doctor
+ok  transcribe  downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-large-v3-turbo-q5_0.bin; huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+exit=0
+
+$ grep -n "models\|paid" factory/lib/doctor.mjs
+74:    if (entry.manifest.needs.models?.length) notes.push(`downloads on first use: ${entry.manifest.needs.models.join('; ')}`);
+75:    if (entry.manifest.needs.paid.length) notes.push(`paid: ${entry.manifest.needs.paid.join(', ')}`);

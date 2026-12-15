@@ -1,0 +1,20 @@
+$ /private/tmp/lanes/f5-2-rec-wt/tools/podcast/run 'https://podcasts.apple.com/us/podcast/puissant/id164829166?i=1000797883796' --json
+exit 0
+--stdout
+{"source": "https://podcasts.apple.com/us/podcast/puissant/id164829166?i=1000797883796", "transcriptPath": "/private/tmp/lanes/f5-10-home/podcast/transcripts/773dfcce1fb87976c32f1b57d0833229.json", "model": "sonnet", "summary": "Merriam-Webster's Word of the Day is \"puissant,\" an adjective meaning powerful, possessing strength or power. It is illustrated with a Mercury News of San Jose sentence about a show's images and a performer's puissant passion for Liszt and Beethoven. The word shares a Latin ancestor, \"posse\" (to be able), with \"potent\" and \"power,\" though it feels fancier. It came through Anglo-French \"poer\" and the adjective \"puissant,\" which English speakers borrowed in the 15th century. Peter Sokolowski hosts, and an insurance sponsor message opens the episode.", "chapters": [{"start": 0, "title": "Sponsor message"}, {"start": 41, "title": "Definition and example sentence"}, {"start": 80, "title": "Etymology: from Latin posse to English"}], "keyPoints": ["Puissant is an adjective meaning powerful, having strength or power.", "It is spelled p-u-i-s-s-a-n-t and can be pronounced two ways.", "Puissant, potent, and power all descend from the Latin verb posse, meaning to be able.", "Power came through Anglo-French poer, an alteration of posse.", "Anglo-French puissant meant able or powerful, and English borrowed it in the 15th century.", "Puissant feels considerably fancier than power or potent."], "costUsd": 0.0078393, "cacheHit": false}
+
+--stderr
+podcast: download get https://podcasts.apple.com/us/podcast/puissant/id164829166?i=1000797883796 --audio
+podcast: transcribe file /private/tmp/lanes/f5-10-home/download/files/ApplePodcasts-1000797883796-audio.mp3
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999902)
+ggml_metal_free: deallocating
+podcast: digest make --transcript /private/tmp/lanes/f5-10-home/podcast/transcripts/773dfcce1fb87976c32f1b57d0833229.json
+--runs.jsonl (podcast, fresh home)
+{"type":"atom","name":"download","verb":"get","kind":"transform","startedAt":"2026-10-25T23:37:27Z","ms":615,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"podcast"}
+{"type":"atom","name":"transcribe","verb":"file","kind":"transform","startedAt":"2026-10-25T23:37:27Z","ms":8783,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"podcast"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T23:37:36Z","ms":4750,"ok":true,"cacheHit":false,"costUsd":0.0078393,"caller":"podcast"}
+
+--runs.jsonl (meeting-notes lane 2 home)
+{"type":"atom","name":"transcribe","verb":"file","kind":"transform","startedAt":"2026-10-25T23:36:10Z","ms":31845,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"meeting-notes"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T23:36:42Z","ms":5842,"ok":true,"cacheHit":false,"costUsd":0.012669199999999999,"caller":"meeting-notes"}

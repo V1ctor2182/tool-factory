@@ -1,0 +1,47 @@
+$ zsh /private/tmp/swarm-f4r2/worker-12/scratch/guard.sh /private/tmp/lanes/f4r2-12 /private/tmp/swarm-f4r2/worker-12/scratch
+=== direct entry
+command: atoms/find-url/bin/find-url search cats --json
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"find-url is an act atom, so every run needs your confirmation."}}
+exit 0
+=== factory run
+command: node factory/bin/factory.mjs run find-url search cats
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"find-url is an act atom, so every run needs your confirmation."}}
+exit 0
+=== absolute entry path
+command: /private/tmp/swarm-f4r2/worker-12/scratch/g/atoms/find-url/bin/find-url list 'https://x'
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"find-url is an act atom, so every run needs your confirmation."}}
+exit 0
+=== env prefix
+command: FOO=1 find-url parse a.json
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"find-url is an act atom, so every run needs your confirmation."}}
+exit 0
+=== after cd &&
+command: cd atoms/find-url && ./bin/find-url search x
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"find-url is an act atom, so every run needs your confirmation."}}
+exit 0
+=== flag before verb
+command: find-url --json search cats
+exit 0
+=== factory run, no verb word
+command: node factory/bin/factory.mjs run find-url
+exit 0
+=== factory mcp over Bash
+command: node factory/bin/factory.mjs mcp find-url
+exit 0
+=== not a run
+command: ls atoms/find-url
+exit 0
+=== act plus model at cap is both?
+command: find-url search x && digest make y
+{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"find-url is an act atom, so every run needs your confirmation."}}
+exit 0
+=== MCP tool call payload (not Bash)
+exit 0
+=== settings.json PreToolUse matchers
+"Bash"
+=== factory mcp refuses act atom? (initialize + tools/list, stdin closed)
+{"name":"factory find-url","version":"1"}
+"find-url_search"
+"find-url_list"
+"find-url_parse"
+exit 0

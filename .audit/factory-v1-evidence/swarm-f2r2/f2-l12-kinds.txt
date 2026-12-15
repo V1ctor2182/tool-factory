@@ -1,0 +1,18 @@
+Lane 12, kinds table audit. SHA e2e88915ae3c67044f22b1931da69a2a6c403863. Worktree /private/tmp/lanes/f2r2-12, TOOL_FACTORY_HOME under it. Stub claude only, no paid calls.
+Captures: f2-l12-digest-probes.txt, f2-l12-cache-key.txt, f2-l12-youtube.txt (this dir).
+
+PASS items
+- digest kind model + model block: atoms/digest/manifest.json:4,10.
+- Cache key = sha256(timed text) + MODEL + PROMPT_HASH (prompt + output schema): digest.py:30,107. Probe: prompt edit -> miss (stub calls 1->2), model edit -> miss, end-time-only edit -> hit. 3 cache files with distinct prompt/model suffixes.
+- Cache hit returns costUsd 0, cacheHit true, skips budget read: digest.py:110-111; probe A.
+- Tests: schema via check-jsonschema + facts atoms/tools + chapter starts: atoms/digest/test/test.sh:17-23.
+- Cost logged per call: cli.py:77,81,95. Failed non-JSON reply logs 0.25 ceiling (probe E). error_max_budget_usd logs reported cost 0.26. Timeout charges cap: digest.py:86.
+- Daily budget: today's UTC costUsd sum digest.py:50-57; default 3 digest.py:112; env override works (BUDGET=10 proceeds); spent 3.003 -> budget_exceeded; 2020 record ignored; nan/inf/-inf/-1/abc/"" -> invalid_args, no call.
+- youtube kind pipeline, SKILL.md, run, uses [captions,download,transcribe,digest] = atoms run calls (run:51,56,58,117-118). get --json validates digest contract; transcript --json validates transcript contract. Text form prints [m:ss] lines / digest text.
+- Skill form: SKILL.md:9 tells agent not to call digest; allowed-tools only run; documents transcript verb.
+
+ISSUES
+1. digest.py:96 accepts any finite total_cost_usd, including negative. Stub reply total_cost_usd -5 -> exit 0, output costUsd -5 (violates contracts/digest.schema.json:30 minimum 0), runs.jsonl logs -5, which lowers today's sum by $5 and loosens the daily budget. Fix: require cost >= 0, else charge cap.
+2. (doc divergence, minor) ARCHITECTURE.md:45 says model guard is "Daily budget in the kit, plus a PreToolUse hook"; CLAUDE.md says spend "goes through the kit's budget". Budget lives in atoms/digest/src/digest.py:50-68,112-119, no hook. The F2 spec explicitly says "inside digest", and the kit rule allows it until a second atom, so not a spec defect, but the docs now disagree with the code.
+3. (minor) tools/youtube/manifest.json:37 needs.paid is [] though get makes a paid claude call via digest. Matches ARCHITECTURE.md example, so a note.
+4. (minor) `run transcript <url> --no-digest` -> invalid_args "unrecognized arguments: --no-digest" (run:100-103 passes it through when a verb is named). SKILL.md:25 only promises the verb-less form, so a note.

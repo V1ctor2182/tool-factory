@@ -1,0 +1,13 @@
+$ uvx -q check-jsonschema --schemafile contracts/digest-list.schema.json bad-list.json
+Failure resolving $ref within schema
+
+_WrappedReferencingError: Unresolvable: digest.schema.json
+  in "/Users/victor/.cache/uv/archive-v0/fLlNaWkVA2nhbfiG/lib/python3.12/site-packages/check_jsonschema/checker.py", line 86
+  >>> result = self._build_result()
+exit=0
+$ ... --base-uri file://$PWD/contracts/
+Schema validation errors were encountered.
+  /private/tmp/swarm-f3v/worker-11/bad-list.json::$.items[0]: 'source' is a required property
+  /private/tmp/swarm-f3v/worker-11/bad-list.json::$.items[0]: 'transcriptPath' is a required property
+  /private/tmp/swarm-f3v/worker-11/bad-list.json::$.items[0]: 'model' is a required property
+  /private/tmp/swarm-f3v/worker-11/bad-list.json::$.items[0]: 'summary' is a required property

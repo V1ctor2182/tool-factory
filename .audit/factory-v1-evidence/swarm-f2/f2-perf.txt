@@ -1,0 +1,139 @@
+=== baseline captions get #1 (F1 tip, fresh home)
+uptime: 17:47  up 2 days,  5:35, 2 users, load averages: 5.67 4.82 4.90
+cmd: TOOL_FACTORY_HOME=/private/tmp/lanes/f2-13-home-base1 /private/tmp/lanes/f2-13-base/atoms/captions/bin/captions get https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+exit: 0
+--- stdout (head 40 lines, 3000 chars)
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to say", "segments": [{"start": 1.2, "end": 3.36, "text": "All right, so here we are, in front of the elephants"}, {"start": 5.32, "end": 7.97, "text": "the cool thing about these guys is that they have really..."}, {"start": 7.97, "end": 12.62, "text": "really really long trunks"}, {"start": 12.62, "end": 14.37, "text": "and that's cool"}, {"start": 14.42, "end": 15.73, "text": "(baaaaaaaaaaahhh!!)"}, {"start": 16.88, "end": 18.88, "text": "and that's pretty much all there is to say"}], "cacheHit": false}
+--- stderr
+real 3.94
+user 1.02
+sys 0.21
+--- runs.jsonl (new tail)
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:47:28Z","ms":1874,"ok":true,"cacheHit":false}
+=== baseline captions get #2 (F1 tip, fresh home)
+uptime: 17:47  up 2 days,  5:35, 2 users, load averages: 5.78 4.85 4.91
+cmd: TOOL_FACTORY_HOME=/private/tmp/lanes/f2-13-home-base2 /private/tmp/lanes/f2-13-base/atoms/captions/bin/captions get https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+exit: 0
+--- stdout (head 40 lines, 3000 chars)
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to say", "segments": [{"start": 1.2, "end": 3.36, "text": "All right, so here we are, in front of the elephants"}, {"start": 5.32, "end": 7.97, "text": "the cool thing about these guys is that they have really..."}, {"start": 7.97, "end": 12.62, "text": "really really long trunks"}, {"start": 12.62, "end": 14.37, "text": "and that's cool"}, {"start": 14.42, "end": 15.73, "text": "(baaaaaaaaaaahhh!!)"}, {"start": 16.88, "end": 18.88, "text": "and that's pretty much all there is to say"}], "cacheHit": false}
+--- stderr
+real 2.25
+user 0.92
+sys 0.10
+--- runs.jsonl (new tail)
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:47:30Z","ms":1948,"ok":true,"cacheHit":false}
+=== baseline captions get #3 (F1 tip, fresh home)
+uptime: 17:47  up 2 days,  5:35, 2 users, load averages: 5.78 4.85 4.91
+cmd: TOOL_FACTORY_HOME=/private/tmp/lanes/f2-13-home-base3 /private/tmp/lanes/f2-13-base/atoms/captions/bin/captions get https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+exit: 0
+--- stdout (head 40 lines, 3000 chars)
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to say", "segments": [{"start": 1.2, "end": 3.36, "text": "All right, so here we are, in front of the elephants"}, {"start": 5.32, "end": 7.97, "text": "the cool thing about these guys is that they have really..."}, {"start": 7.97, "end": 12.62, "text": "really really long trunks"}, {"start": 12.62, "end": 14.37, "text": "and that's cool"}, {"start": 14.42, "end": 15.73, "text": "(baaaaaaaaaaahhh!!)"}, {"start": 16.88, "end": 18.88, "text": "and that's pretty much all there is to say"}], "cacheHit": false}
+--- stderr
+real 1.94
+user 0.95
+sys 0.11
+--- runs.jsonl (new tail)
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:47:32Z","ms":1635,"ok":true,"cacheHit":false}
+=== youtube COLD #1
+uptime: 17:47  up 2 days,  5:35, 2 users, load averages: 5.40 4.79 4.89
+cmd: TOOL_FACTORY_HOME=/private/tmp/lanes/f2-13-home-1 /private/tmp/lanes/f2-13/tools/youtube/run https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+exit: 0
+--- stdout (head 40 lines, 3000 chars)
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2-13-home-1/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and points out that their most notable feature is their really, really long trunks. An elephant sound is heard, and the speaker then says that's pretty much all there is to say.", "chapters": [{"start": 1, "title": "In front of the elephants"}, {"start": 14, "title": "Elephant sound and wrap-up"}], "keyPoints": ["The speaker is in front of the elephants.", "The elephants have really, really long trunks.", "The speaker finds the long trunks cool.", "The speaker has nothing more to add."], "costUsd": 0.0052332, "cacheHit": false}
+--- stderr
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: digest make --transcript /private/tmp/lanes/f2-13-home-1/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 6.63
+user 1.65
+sys 0.39
+--- runs.jsonl (new tail)
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:47:36Z","ms":1223,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:47:37Z","ms":3278,"ok":true,"cacheHit":false,"costUsd":0.0052332,"caller":"youtube"}
+=== youtube CACHED #1
+uptime: 17:47  up 2 days,  5:36, 2 users, load averages: 5.20 4.76 4.88
+cmd: TOOL_FACTORY_HOME=/private/tmp/lanes/f2-13-home-1 /private/tmp/lanes/f2-13/tools/youtube/run https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+exit: 0
+--- stdout (head 40 lines, 3000 chars)
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2-13-home-1/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and points out that their most notable feature is their really, really long trunks. An elephant sound is heard, and the speaker then says that's pretty much all there is to say.", "chapters": [{"start": 1, "title": "In front of the elephants"}, {"start": 14, "title": "Elephant sound and wrap-up"}], "keyPoints": ["The speaker is in front of the elephants.", "The elephants have really, really long trunks.", "The speaker finds the long trunks cool.", "The speaker has nothing more to add."], "costUsd": 0.0, "cacheHit": true}
+--- stderr
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: digest make --transcript /private/tmp/lanes/f2-13-home-1/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 0.41
+user 0.34
+sys 0.05
+--- runs.jsonl (new tail)
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:47:37Z","ms":3278,"ok":true,"cacheHit":false,"costUsd":0.0052332,"caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:47:41Z","ms":34,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:47:41Z","ms":1,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+=== youtube COLD #2
+uptime: 17:47  up 2 days,  5:36, 2 users, load averages: 5.20 4.76 4.88
+cmd: TOOL_FACTORY_HOME=/private/tmp/lanes/f2-13-home-2 /private/tmp/lanes/f2-13/tools/youtube/run https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+exit: 0
+--- stdout (head 40 lines, 3000 chars)
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2-13-home-2/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and says the cool thing about them is that they have really, really, really long trunks. An elephant sound is heard, and the speaker ends by saying that is pretty much all there is to say.", "chapters": [{"start": 1, "title": "In front of the elephants"}, {"start": 14, "title": "Elephant sound and sign-off"}], "keyPoints": ["The speaker is in front of the elephants.", "The cool thing about elephants, according to the speaker, is their really, really, really long trunks.", "An elephant call is heard near the end.", "The speaker says that is pretty much all there is to say."], "costUsd": 0.005457200000000001, "cacheHit": false}
+--- stderr
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: digest make --transcript /private/tmp/lanes/f2-13-home-2/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 6.63
+user 1.52
+sys 0.31
+--- runs.jsonl (new tail)
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:47:41Z","ms":3189,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:47:45Z","ms":3082,"ok":true,"cacheHit":false,"costUsd":0.005457200000000001,"caller":"youtube"}
+=== youtube CACHED #2
+uptime: 17:47  up 2 days,  5:36, 2 users, load averages: 5.11 4.75 4.87
+cmd: TOOL_FACTORY_HOME=/private/tmp/lanes/f2-13-home-2 /private/tmp/lanes/f2-13/tools/youtube/run https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+exit: 0
+--- stdout (head 40 lines, 3000 chars)
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2-13-home-2/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and says the cool thing about them is that they have really, really, really long trunks. An elephant sound is heard, and the speaker ends by saying that is pretty much all there is to say.", "chapters": [{"start": 1, "title": "In front of the elephants"}, {"start": 14, "title": "Elephant sound and sign-off"}], "keyPoints": ["The speaker is in front of the elephants.", "The cool thing about elephants, according to the speaker, is their really, really, really long trunks.", "An elephant call is heard near the end.", "The speaker says that is pretty much all there is to say."], "costUsd": 0.0, "cacheHit": true}
+--- stderr
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: digest make --transcript /private/tmp/lanes/f2-13-home-2/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 0.38
+user 0.32
+sys 0.04
+--- runs.jsonl (new tail)
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:47:45Z","ms":3082,"ok":true,"cacheHit":false,"costUsd":0.005457200000000001,"caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:47:48Z","ms":35,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:47:48Z","ms":0,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+=== youtube COLD #3
+uptime: 17:47  up 2 days,  5:36, 2 users, load averages: 4.78 4.68 4.85
+cmd: TOOL_FACTORY_HOME=/private/tmp/lanes/f2-13-home-3 /private/tmp/lanes/f2-13/tools/youtube/run https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+exit: 0
+--- stdout (head 40 lines, 3000 chars)
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2-13-home-3/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and points out that the cool thing about them is their really, really long trunks. An elephant call is heard, and the speaker closes by saying that's pretty much all there is to say.", "chapters": [{"start": 1, "title": "In front of the elephants"}, {"start": 14, "title": "Elephant call and wrap-up"}], "keyPoints": ["The speaker is standing in front of the elephants.", "The speaker thinks the cool thing about elephants is their really, really long trunks.", "An elephant call is heard near the end.", "The speaker says that's pretty much all there is to say."], "costUsd": 0.005433200000000001, "cacheHit": false}
+--- stderr
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: digest make --transcript /private/tmp/lanes/f2-13-home-3/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 5.32
+user 1.41
+sys 0.28
+--- runs.jsonl (new tail)
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:47:49Z","ms":1832,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:47:50Z","ms":3129,"ok":true,"cacheHit":false,"costUsd":0.005433200000000001,"caller":"youtube"}
+=== youtube CACHED #3
+uptime: 17:47  up 2 days,  5:36, 2 users, load averages: 4.56 4.64 4.83
+cmd: TOOL_FACTORY_HOME=/private/tmp/lanes/f2-13-home-3 /private/tmp/lanes/f2-13/tools/youtube/run https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+exit: 0
+--- stdout (head 40 lines, 3000 chars)
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f2-13-home-3/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and points out that the cool thing about them is their really, really long trunks. An elephant call is heard, and the speaker closes by saying that's pretty much all there is to say.", "chapters": [{"start": 1, "title": "In front of the elephants"}, {"start": 14, "title": "Elephant call and wrap-up"}], "keyPoints": ["The speaker is standing in front of the elephants.", "The speaker thinks the cool thing about elephants is their really, really long trunks.", "An elephant call is heard near the end.", "The speaker says that's pretty much all there is to say."], "costUsd": 0.0, "cacheHit": true}
+--- stderr
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: digest make --transcript /private/tmp/lanes/f2-13-home-3/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+real 0.37
+user 0.32
+sys 0.04
+--- runs.jsonl (new tail)
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:47:50Z","ms":3129,"ok":true,"cacheHit":false,"costUsd":0.005433200000000001,"caller":"youtube"}
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:47:54Z","ms":35,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T21:47:54Z","ms":0,"ok":true,"cacheHit":true,"costUsd":0.0,"caller":"youtube"}
+DONE
+
+=== SUMMARY (SHA 410566f, F1 base f258ede; 10 cores; load 4.6-5.8 throughout, other processes on machine, not controllable; runs not interleaved with baseline beyond the stated order)
+Baseline captions get (fresh home, F1 tip): 3.94, 2.25, 1.94 s (median 2.25, n=3). Bound by network (yt fetch, atom ms 1.2-3.2 s varies run to run).
+youtube COLD: 6.63, 6.63, 5.32 s (median 6.63, limit 60 s). Atom ms: captions 1223/3189/1832 (network), digest 3278/3082/3129 (model latency, sonnet call). Atoms sum 4.5/6.3/4.96 s; remainder (~0.1-2 s) is uv/python startup of the tool plus each atom CLI.
+youtube CACHED: 0.41, 0.38, 0.37 s (median 0.38, limit 2 s). captions cacheHit 34-35 ms, digest cacheHit 0-1 ms; the rest is uv startup of tool and two atom processes.
+costUsd per digest (runs.jsonl, cold): 0.0052332, 0.0054572, 0.0054332 (limit 0.10). Cached: 0.0 each. captions costUsd 0.0.
+Checks: all exit 0; summaries returned each cold run (digest cacheHit false on cold, true on cached, so the model work happened cold and was skipped cached); caching proven by cacheHit true and the cost zero.
+Caveats: n=3 per cell per brief (checklist suggests 5); cold wall variance driven by network; no profiler run.
+VERDICT: PASS (cold max 6.63 s < 60, cached max 0.41 s < 2, max digest cost $0.0055 < $0.10)

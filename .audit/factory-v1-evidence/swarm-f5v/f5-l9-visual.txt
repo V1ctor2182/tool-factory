@@ -1,0 +1,10 @@
+$ tools/youtube/run --visual URL --json
+--- stdout
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f5-5-home/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and says the cool thing about them is their really, really long trunks. An elephant bellows, and the speaker wraps up by saying that's pretty much all there is to say. The video shows a young man outdoors in front of a railing with a large gray animal, likely an elephant, behind it.", "chapters": [{"start": 1, "title": "In front of the elephants"}, {"start": 14, "title": "Elephant call and wrap-up"}], "keyPoints": ["The speaker is standing in front of the elephants.", "The speaker says the cool thing about elephants is their really, really long trunks.", "An elephant call is heard partway through.", "The speaker ends by saying that's pretty much all there is to say."], "visual": [{"start": 0, "note": "A young man in a navy shirt and red and gray jacket stands outdoors before a metal railing and rocky wall, with a large gray animal, likely an elephant, in an enclosure behind him."}], "costUsd": 0.008606299999999999, "cacheHit": false}
+--- stderr
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: downloading the video for --visual
+youtube: frames get /private/tmp/lanes/f5-5-home/download/files/Youtube-jNQXAC9IVRw-video.mp4
+youtube: see describe 1 frames
+youtube: digest make --transcript /private/tmp/lanes/f5-5-home/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json --image-notes /private/tmp/lanes/f5-5-home/youtube/image-notes/4d2bb393312a9a9c02c1ba7524f42ab0.json
+exit 0

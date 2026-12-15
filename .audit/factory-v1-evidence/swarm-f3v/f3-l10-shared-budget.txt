@@ -1,0 +1,25 @@
+# lane 10 shared budget. SHA 02c513f; S=0.00026402 after first see; cap=0.00076402
+## dl
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "path": "/private/tmp/lanes/f3-10/home/download/files/Youtube-jNQXAC9IVRw-video.mp4", "kind": "video", "extractor": "Youtube", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "bytes": 629172, "cacheHit": false}
+## frames
+{"source": "/private/tmp/lanes/f3-10/home/download/files/Youtube-jNQXAC9IVRw-video.mp4", "threshold": 0.3, "frames": [{"time": 0.0, "path": "/private/tmp/lanes/f3-10/home/frames/files/280cb385b84657c8cd83c30184a3b3f2c9b0c5e3bc2b46db5a799a50026c7070-0.3/frame-0001.jpg"}], "cacheHit": false}
+## see1
+{"model": "haiku", "images": [{"path": "/private/tmp/lanes/f3-10/home/frames/files/280cb385b84657c8cd83c30184a3b3f2c9b0c5e3bc2b46db5a799a50026c7070-0.3/frame-0001.jpg", "description": "A photo of a young man with short brown hair, wearing a dark navy shirt under a red and black jacket, standing outdoors in front of a metal fence. Behind him are a rock wall on the left and a large gray animal, likely an elephant, in an enclosure on the right, suggesting a zoo.", "text": ""}], "costUsd": 0.00026402, "cacheHit": false}
+exit 0
+## second
+## see describe (second frame t=10s)
+{"model": "haiku", "images": [{"path": "/private/tmp/swarm-f3v/worker-10/img/f10.jpg", "description": "A casual photo, likely a video frame, of a young man with short brown hair in a dark navy shirt under a red-and-dark jacket, looking toward the camera with his hands raised near the bottom of the frame. Behind him is a zoo enclosure with a large elephant standing on dirt ground, with metal railings, a rock wall, and trees in the background.", "text": ""}], "costUsd": 0.00034261000000000003, "cacheHit": false}
+exit 0
+## spend after
+0.00060663
+## digest make
+{"error": {"code": "budget_exceeded", "message": "The call reached its $0.0002 cap."}}
+exit 1
+## spend after
+0.006075830000000001
+## runs.jsonl
+{"type":"atom","name":"download","verb":"get","kind":"transform","startedAt":"2026-10-25T22:42:53Z","ms":1771,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":null}
+{"type":"atom","name":"frames","verb":"get","kind":"transform","startedAt":"2026-10-25T22:42:57Z","ms":46,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":null}
+{"type":"atom","name":"see","verb":"describe","kind":"model","startedAt":"2026-10-25T22:43:01Z","ms":1720,"ok":true,"cacheHit":false,"costUsd":0.00026402,"caller":null}
+{"type":"atom","name":"see","verb":"describe","kind":"model","startedAt":"2026-10-25T22:43:08Z","ms":1872,"ok":true,"cacheHit":false,"costUsd":0.00034261000000000003,"caller":null}
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:43:10Z","ms":2480,"ok":false,"cacheHit":false,"costUsd":0.0054692000000000005,"error":"budget_exceeded","caller":null}

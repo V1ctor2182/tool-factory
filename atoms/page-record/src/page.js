@@ -37,7 +37,7 @@
   const drive = () => {
     const now = Math.round(performance.now());
     for (const a of document.getAnimations()) {
-      if (a.playState !== 'running' || driven.has(a)) continue;
+      if (a.playState !== 'running' || driven.has(a) || a.timeline !== document.timeline) continue;
       driven.set(a, now);
       a.pause();
     }

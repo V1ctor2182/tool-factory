@@ -1,0 +1,13 @@
+$ find-url parse fixture --json (run 1)
+{"cacheHit":false,"n":3}
+exit=0
+$ find-url parse fixture --json (run 2)
+{"cacheHit":false,"n":3}
+exit=0
+$ find $TOOL_FACTORY_HOME/find-url
+bfs: error: /private/tmp/lanes/f3-12/home/find-url: No such file or directory.
+$ grep -n -i cache atoms/find-url/src/find-url.py
+74:        "cachedir": str(paths.atom_dir("find-url", "yt-dlp")),
+95:    return {"source": words, "items": _videos(info.get("entries"))[:limit], "cacheHit": False}
+106:    return {"source": url, "items": _videos(info.get("entries"))[:limit], "cacheHit": False}
+115:    return {"source": info.get("webpage_url") or info.get("title") or path, "items": items, "cacheHit": False}

@@ -1,0 +1,3 @@
+$ sh atoms/digest/test/test.sh
+PASS digest
+exit: 0

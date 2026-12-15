@@ -27,7 +27,10 @@ LOAD_VIRTUAL_MS = 10_000
 STALL_S = 20
 SETTLE_STEP_MS = 100
 SETTLE_CAP_MS = 5_000
+# Page time stands still while Playwright waits for an element to become actionable, so a longer wait cannot change the answer.
+ACTION_MS = 2_000
 MARGIN_PX = 8
+LIVE_RESOURCES = ("Media", "EventSource")
 # Without these, transform and opacity animations run on the compositor thread on real time, outside the virtual clock.
 CHROMIUM_ARGS = ["--disable-threaded-animation", "--disable-threaded-scrolling", "--run-all-compositor-stages-before-draw", "--disable-checker-imaging"]
 CONTEXT = {"device_scale_factor": 2, "locale": "en-US", "timezone_id": "UTC", "reduced_motion": "no-preference", "service_workers": "block"}
@@ -57,6 +60,10 @@ class Session:
         self.cdp = page.context.new_cdp_session(page)
         self.expired = 0
         self.cdp.on("Emulation.virtualTimeBudgetExpired", lambda _: setattr(self, "expired", self.expired + 1))
+        # A video or an event stream can stay open for the life of the page, which would hold virtual time still forever, and
+        # media plays on real time anyway. So both fail as if blocked, and a video shows its poster.
+        self.cdp.on("Fetch.requestPaused", lambda e: self.cdp.send("Fetch.failRequest", {"requestId": e["requestId"], "errorReason": "BlockedByClient"}))
+        self.cdp.send("Fetch.enable", {"patterns": [{"resourceType": t} for t in LIVE_RESOURCES]})
 
     def js(self, call: str, *args):
         return self.page.evaluate(f"(args) => window.__uiRecord.{call}(...args)", list(args))
@@ -90,7 +97,7 @@ class Session:
             self.seen.setdefault(json.dumps(a, sort_keys=True), a)
 
     def screenshot(self, path: Path) -> str:
-        self.page.screenshot(path=path, clip=self.js("box", self.target, MARGIN_PX), caret="hide")
+        self.page.screenshot(path=path, clip=self.js("box", self.target, MARGIN_PX), caret="hide", timeout=LOAD_MS)
         return str(path)
 
     def locate(self, selector: str, where: str):
@@ -121,6 +128,11 @@ ACTIONS = {
     "paste": _paste,
     "wait": lambda s, a, w: s.advance(a["ms"]),
 }
+
+
+def _why(e: PlaywrightTimeout) -> str:
+    reasons = [line.strip(" -") for line in e.message.splitlines() if line.strip(" -").startswith("element is")]
+    return reasons[-1] if reasons else e.message.splitlines()[0]
 
 
 def _blocked(page, response) -> str | None:
@@ -169,6 +181,7 @@ def _tracks(samples: list[dict]) -> dict:
 
 def _record(page, steps: dict, url: str, out: Path) -> list[dict]:
     page.add_init_script(PAGE_JS)
+    page.set_default_timeout(ACTION_MS)
     s = Session(page, steps["target"])
     _load(s, url)
     s.page.evaluate("document.fonts.ready.then(() => true)")
@@ -179,7 +192,11 @@ def _record(page, steps: dict, url: str, out: Path) -> list[dict]:
         slug = _slug(i, state["name"])
         s.seen = {}
         for j, action in enumerate(state["actions"]):
-            ACTIONS[action["do"]](s, action, f"state {state['name']!r} action {j} ({action['do']})")
+            where = f"state {state['name']!r} action {j} ({action['do']})"
+            try:
+                ACTIONS[action["do"]](s, action, where)
+            except PlaywrightTimeout as e:
+                raise cli.AtomError("invalid_source", f"{where}: {_why(e)}") from None
         s.js("drive")
         s.collect()
         frames, samples, every = [], [], None

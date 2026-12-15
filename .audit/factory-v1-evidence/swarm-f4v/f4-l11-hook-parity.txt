@@ -1,0 +1,26 @@
+--- at cap, plain | command: atoms/digest/bin/digest make x | env: 
+Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. Set TOOL_FACTORY_BUDGET_USD to raise the cap, or wait for the next UTC day.
+exit=2
+--- at cap, quoted path | command: "atoms/digest/bin/digest" make x | env: 
+exit=0
+--- at cap, single-quoted path | command: '/x/atoms/see/bin/see' describe a.png | env: 
+exit=0
+--- at cap, factory run | command: node factory/bin/factory.mjs run digest make x | env: 
+Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. Set TOOL_FACTORY_BUDGET_USD to raise the cap, or wait for the next UTC day.
+exit=2
+--- at cap, youtube tool | command: tools/youtube/run https://youtu.be/x | env: 
+exit=0
+--- at cap, env prefix | command: TOOL_FACTORY_BUDGET_USD=3 digest make x | env: 
+Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. Set TOOL_FACTORY_BUDGET_USD to raise the cap, or wait for the next UTC day.
+exit=2
+--- corrupt line, spend 1 | command: digest make x | env: 
+exit=0
+--- budget 0x10, spend 5 | command: digest make x | env: TOOL_FACTORY_BUDGET_USD=0x10
+exit=0
+--- budget 1_000, spend 5 | command: digest make x | env: TOOL_FACTORY_BUDGET_USD=1_000
+Blocked digest: TOOL_FACTORY_BUDGET_USD is not a number of dollars at or above 0: 1_000
+exit=2
+--- python semantics of kit/py/src/factory_kit/model.py:41-42 and :46-53
+0x10 -> ValueError (kit raises invalid_args)
+1_000 -> 1000.0
+corrupt line -> JSONDecodeError (kit sum raises, cli.py reports internal)

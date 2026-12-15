@@ -1,0 +1,15 @@
+L3 PASS doctor red frames without ffmpeg
+L6 PASS link/unlink, ~/.claude/skills untouched
+L10 PASS hook blocks at cap, fails closed on nan
+L7 PASS bin link, ~/.local/bin untouched
+L8 PASS mcp tools/list equals manifests, x-flag reaches CLI; note: protocolVersion echoed
+L9 PASS mcp call get and search, caller mcp
+root check: null costUsd on tool lines is summed as 0 by kit and factory (model.py:42, runs.mjs:43)
+L2 PASS list 7+1, run byte-identical to direct CLI
+L0 PASS 12/12 unit, factory test green; notes: mcp test covers 3 servers, binary test uses regex for line number
+L5 PASS ffmpeg; finding: js_runtimes node launched by yt-dlp not caught by declare-binaries (cheap fix: scan js_runtimes keys)
+L4 ISSUES: plain import caught; dotted 'from atoms.captions.src import captions' bypasses atoms-import-only-kit (rules.mjs:~70)
+L12 ISSUES: no tests column; act guard unenforced; tool kinds unenforced (skill vs pipeline, SKILL.md); doctor does not check models; misleading 'not an atom' error; observe day-cache and model key coverage dismissed
+L1 PASS regression all 8 scripts both sides
+L11 ISSUES: many lexical rule bypasses; hook parity gaps (quoted paths, corrupt lines, number grammar, inline env advice)
+L13 perf PASS list 30ms, MCP overhead 30ms

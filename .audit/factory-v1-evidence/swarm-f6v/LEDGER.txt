@@ -1,0 +1,4 @@
+L0+L1 PASS 83/83, list identical
+L11 PASS; side: links.json {} crash (predates), no frame-ancestors header, double blank line in doctor.mjs, plan perf baseline line wrong
+L12 ISSUES: one corrupt runs.jsonl line zeroes every row's history; notes: spend label lacks '7 days', budget 0 meter red at width 0, skill tools show empty run stats; media honest, video is a 9-still slideshow (Victor's call)
+L2-10 PASS all browser lanes; non-defect worth fixing: tools show 0 runs when called via tools/<x>/run (only factory run writes tool lines)

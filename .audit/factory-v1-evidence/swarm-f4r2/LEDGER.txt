@@ -1,0 +1,8 @@
+L4-5 PASS all 8 plants caught
+L10 PASS guard hook: cap, quoted paths, corrupt line, grammar, act ask
+L6-7 PASS links; note unlink leaves empty .claude/skills dirs (dismiss: harmless)
+L8-9 PASS mcp list, version negotiation, call with caller mcp
+L0 ISSUES: gates green, red-then-green proven for items 1-8,10-14,16; defect: guard.test.mjs kitAccepts() runs uv run --project kit/py in the checkout, leaving kit/py/uv.lock and .venv
+L1-3 PASS regression, list/run, doctor incl model warn
+L12 ISSUES: skill tool may hold non-executable scripts; skill tool may claim mcp/cli adapters; factory mcp serves act atoms without confirmation (decide: refuse); misleading lacks-uses error; tool KINDS rows not in ARCH (doc follow-up)
+L11 ISSUES: D1 shell keyword FP, D2 quoted atom-name FP, D3 tuple/shlex/env-prefix bypasses, D4 hook typed-cost fails open, D5 uv.lock, D6 symlink loop, D7 derived errors, D8 over-match (dismiss)

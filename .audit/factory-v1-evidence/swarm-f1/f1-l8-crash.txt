@@ -1,0 +1,25 @@
+# f1-l8 crash test, sha bf860b6b1307b29b5e2f24a1a231ba86c3268b8f, TOOL_FACTORY_HOME=/private/tmp/lanes/f1-8/home
+$ sh atoms/transcribe/test/make-long-fixture.sh long/long.aiff  -> duration 608.453832 s, 26836910 bytes
+$ (python Popen start_new_session) atoms/transcribe/bin/transcribe file long/long.aiff --json ; sleep 2; killpg SIGKILL
+leader pid 14735 pgid 14735
+  PID  PPID  PGID COMMAND
+14735 14733 14735 uv run --quiet --script /private/tmp/lanes/f1-8/atoms/transcribe/bin/../src/transcribe.py file /private/tmp/lanes/f1-8/long/long.aiff --json
+14739 14735 14735 /Users/victor/.cache/uv/environments-v2/transcribe-d17d985e6269a5f4/bin/python /private/tmp/lanes/f1-8/atoms/transcribe/bin/../src/transcribe.py file /private/tmp/lanes/f1-8/long/long.aiff --json
+
+rc -9
+  PID  PPID  PGID COMMAND
+
+$ find home (after kill): home/transcribe/cache (empty dir), home/transcribe/tmp (empty dir); files in cache=0, tmp=0; run1 stdout/stderr empty
+$ atoms/transcribe/bin/transcribe file long/long.aiff --json   (rerun)
+exit code 0, wall 37.4s; stdout head:
+{"source": "/private/tmp/lanes/f1-8/long/long.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "victor tool factory architecture a personal monorepo of tools victor can use right away build from small atomic parts he reuses across tools this document has two part
+segments: 88
+$ find home after rerun:
+/private/tmp/lanes/f1-8/home
+/private/tmp/lanes/f1-8/home/runs.jsonl
+/private/tmp/lanes/f1-8/home/transcribe
+/private/tmp/lanes/f1-8/home/transcribe/cache
+/private/tmp/lanes/f1-8/home/transcribe/tmp
+/private/tmp/lanes/f1-8/home/transcribe/cache/d72afb88e38794cdfde11a98edfef9165750daa5c787f41b3091dc3e0b097be8-whispercpp-large-v3-turbo-q5_0-auto.json
+sha256 of fixture: d72afb88e38794cdfde11a98edfef9165750daa5c787f41b3091dc3e0b097be8 (matches cache filename prefix d72afb88...)
+stray transcribe processes after: 0

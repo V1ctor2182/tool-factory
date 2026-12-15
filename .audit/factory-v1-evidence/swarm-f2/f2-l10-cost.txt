@@ -1,0 +1,4 @@
+head 6fc6ca479c887000cd039dc4bf8bf5bdc64745fa
+digest line after lane 2:
+{"type":"atom","name":"digest","verb":"make","kind":"model","startedAt":"2026-10-25T22:00:57Z","ms":2944,"ok":true,"cacheHit":false,"costUsd":0.0053872,"caller":"youtube"}
+costUsd > 0: true, caller: youtube

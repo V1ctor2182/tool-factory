@@ -1,0 +1,31 @@
+$ STUB_REPLY=text TOOL_FACTORY_BUDGET_USD=3 digest make --transcript t.json --json
+{"error": {"code": "model_error", "message": "claude exited 1: Error: boom"}}
+exit 1 | cap passed: 0.250000 | logged costUsd: 0.25
+$ STUB_REPLY=nocost TOOL_FACTORY_BUDGET_USD=3 digest make --transcript t.json --json
+{"error": {"code": "model_error", "message": "claude returned no digest: boom"}}
+exit 1 | cap passed: 0.250000 | logged costUsd: 0.25
+$ STUB_REPLY=over TOOL_FACTORY_BUDGET_USD=3 digest make --transcript t.json --json
+{"error": {"code": "budget_exceeded", "message": "The call reached its $0.2500 cap."}}
+exit 1 | cap passed: 0.250000 | logged costUsd: 0.26
+$ STUB_REPLY=ok TOOL_FACTORY_BUDGET_USD=nan digest make --transcript t.json --json
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: nan"}}
+exit 1 | cap passed: claude not called | logged costUsd: 0.0
+$ STUB_REPLY=ok TOOL_FACTORY_BUDGET_USD=inf digest make --transcript t.json --json
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: inf"}}
+exit 1 | cap passed: claude not called | logged costUsd: 0.0
+$ STUB_REPLY=ok TOOL_FACTORY_BUDGET_USD=-1 digest make --transcript t.json --json
+{"error": {"code": "invalid_args", "message": "TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: -1"}}
+exit 1 | cap passed: claude not called | logged costUsd: 0.0
+$ STUB_REPLY=ok TOOL_FACTORY_BUDGET_USD=3 digest make --transcript t.json --json
+{"source": "fixtures/factory.json", "transcriptPath": "/private/tmp/lanes/f2r2-11/home-stub/t.json", "model": "sonnet", "summary": "s", "chapters": [{"start": 0, "title": "t"}], "keyPoints": ["k"], "costUsd": 0.01, "cacheHit": false}
+exit 0 | cap passed: 0.250000 | logged costUsd: 0.01
+$ STUB_REPLY=ok TOOL_FACTORY_BUDGET_USD=nan digest make --transcript t.json --json
+{"source": "fixtures/factory.json", "transcriptPath": "/private/tmp/lanes/f2r2-11/home-stub/t.json", "model": "sonnet", "summary": "s", "chapters": [{"start": 0, "title": "t"}], "keyPoints": ["k"], "costUsd": 0.0, "cacheHit": true}
+exit 0 | cap passed: claude not called | logged costUsd: 0.0
+--- budget spent: total logged 0.77
+$ STUB_REPLY=ok TOOL_FACTORY_BUDGET_USD=0.52 digest make --transcript t.json --json
+{"error": {"code": "budget_exceeded", "message": "Model spend today is $0.7700 of the $0.5200 budget. Set TOOL_FACTORY_BUDGET_USD to raise it."}}
+exit 1 | cap passed: claude not called | logged costUsd: 0.0
+$ STUB_REPLY=ok TOOL_FACTORY_BUDGET_USD=0.52 digest make --transcript t.json --json
+{"error": {"code": "budget_exceeded", "message": "Model spend today is $0.7700 of the $0.5200 budget. Set TOOL_FACTORY_BUDGET_USD to raise it."}}
+exit 1 | cap passed: claude not called | logged costUsd: 0.0

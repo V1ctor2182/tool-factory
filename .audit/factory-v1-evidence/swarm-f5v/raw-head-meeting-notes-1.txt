@@ -1,0 +1,6 @@
+load: 19:40  up 2 days,  7:29, 2 users, load averages: 3.83 3.67 3.48
+exit 0
+meeting-notes: digest make --transcript /private/tmp/lanes/f5-13-home-head-meeting-notes-1/meeting-notes/transcripts/6fef9947d73f90073575d4dfd66e7a01.json
+real 20.62
+user 2.10
+sys 0.73

@@ -1,0 +1,2 @@
+which ffmpeg under restricted PATH:
+exit 1

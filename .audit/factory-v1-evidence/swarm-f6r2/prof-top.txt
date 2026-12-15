@@ -1,0 +1,9 @@
+13.8 ms spawnSync node:internal/child_process:1144
+11.5 ms (program) :-1
+3.8 ms  lib/runs.mjs:27
+3.7 ms compileForInternalLoader bootstrap/realm:382
+2.6 ms compileSourceTextModule esm/utils:316
+2.2 ms  lib/status.mjs:20
+1.3 ms open :-1
+1.3 ms normalizeSpawnArguments node:child_process:583
+total 53.0

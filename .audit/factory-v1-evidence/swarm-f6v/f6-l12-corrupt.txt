@@ -1,0 +1,23 @@
+$ (runs.jsonl plus one corrupt line 14) node factory/bin/factory.mjs status --json
+{"logLines":null,"calls":{"runs":0,"failed":0},"budget":{"capUsd":3,"spentTodayUsd":null},"problems":[{"path":"/private/tmp/lanes/f6-12-home/runs.jsonl","message":"/private/tmp/lanes/f6-12-home/runs.jsonl line 14 is not JSON, so today's spend is unknown"}],"yt":{"runs":0,"spentUsd":0},"digest":{"runs":0,"spentUsd":0}}
+exit 1
+--- stderr
+$ node factory/bin/factory.mjs status (text)
+name           type  kind       health  runs 7d  failed  median  spent 7d  uses or used by                                          links
+youtube        tool  pipeline   ok      0        0               $0.0000   find-url captions download transcribe frames see digest  into:/private/tmp/lanes/f6-12-proj bin:/private/tmp/lanes/f6-12-bin/youtube
+podcast        tool  pipeline   ok      0        0               $0.0000   find-url download transcribe digest
+meeting-notes  tool  pipeline   ok      0        0               $0.0000   transcribe digest
+writing-style  tool  skill      ok      0        0               $0.0000
+captions       atom  transform  ok      0        0               $0.0000   youtube
+digest         atom  model      ok      0        0               $0.0000   youtube podcast meeting-notes                            global:/private/tmp/lanes/f6-12-skills/digest
+download       atom  transform  ok      0        0               $0.0000   youtube podcast
+find-url       atom  observe    ok      0        0               $0.0000   youtube podcast
+frames         atom  transform  ok      0        0               $0.0000   youtube
+see            atom  model      ok      0        0               $0.0000   youtube
+transcribe     atom  transform  ok      0        0               $0.0000   youtube podcast meeting-notes
+
+budget: unknown spent today of $3.00
+external: art-desk at ~/victor/art-desk
+external: vh-personal at ~/victor/vibehub-personal
+invalid /private/tmp/lanes/f6-12-home/runs.jsonl: /private/tmp/lanes/f6-12-home/runs.jsonl line 14 is not JSON, so today's spend is unknown
+exit 1

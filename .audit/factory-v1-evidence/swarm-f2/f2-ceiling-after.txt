@@ -1,0 +1,2 @@
+FAIL digest: a cache hit read the budget
+exit 1

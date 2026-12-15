@@ -1,0 +1,6 @@
+$ tools/youtube/run not-a-url --json
+--- stdout
+{"error": {"code": "invalid_source", "message": "Not an http or https URL: not-a-url"}}
+--- stderr
+youtube: captions get not-a-url
+--- exit 1

@@ -1,0 +1,19 @@
+head 6d6044b7769e39339e4e37978fbce9401a8044a5
+before: session folders 3, real run log lines 2
+exit 0
+after: session folders 4, real run log lines 2
+run log:
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:56:05Z","ms":2143,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":"youtube"}
+reply:
+**Summary:** This is "Me at the zoo," an 18-second clip. The speaker stands in front of the elephants at a zoo. They say the cool thing about elephants is their really, really long trunks. Then they say that's pretty much all there is to say.
+
+**Chapters:**
+- 0:01: Introduction in front of the elephants
+- 0:05: The long trunks
+- 0:14: A noise, then the sign-off at 0:16
+
+I got the transcript from the video's captions.
+cost 0.12859399999999999
+stderr:
+data home: /private/tmp/swarm-f2/owner-r1/l8-home
+project: /private/tmp/youtube-skill-89goHf

@@ -1,0 +1,33 @@
+$ python3 -I docs/decisions/0001-whisper-backend/score.py /private/tmp/f1-bench/ref.txt run1/transcript-1.json run1/transcript-2.json run2/transcript-1.json run2/transcript-2.json f1r1/bench/*.json
+/private/tmp/f1-bench/run1/transcript-1.json	1607	93.1
+/private/tmp/f1-bench/run1/transcript-2.json	1607	87.9
+/private/tmp/f1-bench/run2/transcript-1.json	1607	93.1
+/private/tmp/f1-bench/run2/transcript-2.json	1607	93.9
+/private/tmp/f1r1/bench/faster-whisper-1.json	1607	93.1
+/private/tmp/f1r1/bench/whisper-cpp-1.json	1607	93.9
+exit=0
+$ autojunk=True variant
+/private/tmp/f1-bench/run1/transcript-1.json 92.7
+/private/tmp/f1-bench/run1/transcript-2.json 87.3
+/private/tmp/f1-bench/run2/transcript-2.json 93.8
+$ cmp ref.txt f1r1 ten.txt
+same
+$ word count tr tokens
+    1655 /private/tmp/f1-bench/ref.txt
+aiff-same
+-rw-r--r--@ 1 victor  wheel  26836910 Oct 25 16:11 /private/tmp/f1-bench/check.aiff
+-rw-r--r--@ 1 victor  wheel  26836910 Oct 25 16:20 /private/tmp/f1-bench/ref.aiff
+$ cat f1r1 times/err
+round	backend	real_s	user_s
+1	faster-whisper small	73.44	261.63
+1	whisper.cpp large-v3-turbo-q5_0	30.72	4.84
+real 73.44
+user 261.63
+sys 26.81
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999842)
+ggml_metal_free: deallocating
+real 30.72
+user 4.84
+sys 0.64
+608.453832

@@ -1,0 +1,12 @@
+$ sh atoms/captions/test/test.sh
+PASS captions
+$ sh atoms/download/test/test.sh
+PASS download
+$ sh atoms/transcribe/test/test.sh
+PASS transcribe
+$ sh atoms/digest/test/test.sh
+PASS digest
+$ sh tools/youtube/test/test.sh
+PASS youtube
+$ uv run --with pytest pytest -q kit/py/test
+4 passed in 0.03s

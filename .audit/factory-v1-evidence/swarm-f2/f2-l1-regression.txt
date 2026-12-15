@@ -1,0 +1,6 @@
+$ captions get jNQXAC9IVRw --json at F1 tip dc40416 and at the F2 head, then diff without cacheHit
+identical apart from cacheHit
+--- F1 tip run log ---
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:31:52Z","ms":2294,"ok":true,"cacheHit":false}
+--- head run log ---
+{"type":"atom","name":"captions","verb":"get","kind":"transform","startedAt":"2026-10-25T21:31:54Z","ms":1315,"ok":true,"cacheHit":false,"costUsd":0.0,"caller":null}

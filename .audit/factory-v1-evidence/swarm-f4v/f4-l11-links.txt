@@ -1,0 +1,61 @@
+$ factory link youtube --bin
+linked /private/tmp/lanes/f4-11/lbin/youtube -> /private/tmp/lanes/f4-11/tools/youtube/run
+exit=0
+$ factory link youtube --global
+linked /private/tmp/lanes/f4-11/lskills/youtube -> /private/tmp/lanes/f4-11/tools/youtube
+exit=0
+$ factory link digest --into /private/tmp/l11proj
+linked /private/tmp/l11proj/.claude/skills/digest -> /private/tmp/lanes/f4-11/atoms/digest
+exit=0
+$ cat $TOOL_FACTORY_HOME/links.json
+[
+  {
+    "name": "youtube",
+    "socket": "bin",
+    "path": "/private/tmp/lanes/f4-11/lbin/youtube",
+    "target": "/private/tmp/lanes/f4-11/tools/youtube/run",
+    "linkedAt": "2026-10-25T22:50:43.783Z"
+  },
+  {
+    "name": "youtube",
+    "socket": "global",
+    "path": "/private/tmp/lanes/f4-11/lskills/youtube",
+    "target": "/private/tmp/lanes/f4-11/tools/youtube",
+    "linkedAt": "2026-10-25T22:50:43.811Z"
+  },
+  {
+    "name": "digest",
+    "socket": "into",
+    "path": "/private/tmp/l11proj/.claude/skills/digest",
+    "target": "/private/tmp/lanes/f4-11/atoms/digest",
+    "linkedAt": "2026-10-25T22:50:43.837Z"
+  }
+]
+/private/tmp/l11proj/.claude/skills:
+total 0
+lrwxr-xr-x@ 1 victor  wheel  37 Oct 25 18:50 digest -> /private/tmp/lanes/f4-11/atoms/digest
+
+/private/tmp/lanes/f4-11/lbin:
+total 0
+lrwxr-xr-x@ 1 victor  wheel  42 Oct 25 18:50 youtube -> /private/tmp/lanes/f4-11/tools/youtube/run
+
+/private/tmp/lanes/f4-11/lskills:
+total 0
+lrwxr-xr-x@ 1 victor  wheel  38 Oct 25 18:50 youtube -> /private/tmp/lanes/f4-11/tools/youtube
+$ ls ~/.local/bin/youtube ~/.claude/skills/youtube (must not exist from this run)
+ls: /Users/victor/.claude/skills/youtube: No such file or directory
+ls: /Users/victor/.local/bin/youtube: No such file or directory
+$ unlink youtube digest
+unlinked /private/tmp/lanes/f4-11/lbin/youtube
+unlinked /private/tmp/lanes/f4-11/lskills/youtube
+unlinked /private/tmp/l11proj/.claude/skills/digest
+exit=0
+[]
+/private/tmp/l11proj/.claude/skills:
+
+/private/tmp/lanes/f4-11/lbin:
+
+/private/tmp/lanes/f4-11/lskills:
+--- hook with inline env prefix raising the cap to 10, spend 3, home=hookhome
+Blocked digest: model spend today is $5.0000, at the $3.00 daily cap. Set TOOL_FACTORY_BUDGET_USD to raise the cap, or wait for the next UTC day.
+exit=2

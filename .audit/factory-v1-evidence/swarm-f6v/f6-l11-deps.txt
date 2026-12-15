@@ -1,0 +1,21 @@
+F6 lane 11, dependency rules. SHA a74ea3528afc5d49372075a86d5c05cc9efd7f24 (trunk 1af0891).
+Worktree /private/tmp/lanes/f6-11, TOOL_FACTORY_HOME=/private/tmp/lanes/f6-11-home, port 4111. Removed after.
+
+VERDICT: PASS (two informational notes, no rule defects).
+
+1. Zero dependencies. All non-node: imports in factory/bin/factory.mjs, factory/lib/status.mjs, factory/dashboard/server.mjs are relative factory/lib files. No package.json, no node_modules. index.html loads no external script, style, or font (grep http/src/href: none).
+2. Factory reads only allowed sources. status.mjs reads registry (manifests), runs.jsonl via runs.read, links.json via links.ledger, external.json via readJson, env TOOL_FACTORY_BUDGET_USD, plus doctor health() (which/--version, keychain lookup, HF cache existence; pre-existing doctor probes). No atom or tool source read.
+3. One model. factory.mjs:93 status calls statusModel(registry); server.mjs:10 page() calls statusModel(load(root)). index.html holds no manifest data; it renders the embedded JSON only. Captured: embedded dashboard JSON isDeepStrictEqual to `status --json` -> true (f6-l11-onemodel.txt).
+4. Read-only and bound to loopback. server.mjs:6 HOST=127.0.0.1, listen(port, HOST) at :33. lsof: 127.0.0.1:4111 LISTEN only. en0 192.168.88.248:4111 and [::1]:4111 -> curl exit 7. POST/PUT/DELETE/PATCH/OPTIONS -> 405. HEAD/GET / -> 200. /../../etc/passwd, /%2e%2e/%2e%2e/etc/passwd, /%2e%2e%2f..., //etc/passwd, /index.html, /server.mjs -> 404. Host attacker.example, 127.0.0.1.attacker.example:4111, 127.0.0.1 (no port) -> 421; empty Host -> 400; localhost:4111 -> 200. Origin https://evil.example GET -> 200 with no Access-Control-Allow-Origin, so a cross-origin page cannot read it; cross-site POST -> 405. Captures in f6-l11-http.txt. Data home listing and repo status identical before and after all requests (no writes).
+5. Per-request execution. PATH shims for node, uv, claude, ffmpeg, security logged every exec (exec-trace.log). Each GET ran exactly `node --version` (the only versioned spec, node>=22). Query ?bin=evil&spec=rm and header X-Bin did not change it. POST, 404, 421 ran nothing. Probes come from manifest runtime/needs only (doctor.mjs ownProblems).
+6. external.json. Only parsed and filtered to name/description/where (status.mjs:26-31). No spawn, fetch, or exec anywhere in status.mjs or server.mjs.
+7. Runtime data. statusModel reads home() which honors TOOL_FACTORY_HOME (runs.mjs:6). Test uses mkdtemp home.
+8. File boundary. git diff --name-only: docs/plans/factory-v1-trail.tsv, docs/plans/media/* (5 files), external.json, factory/bin/factory.mjs, factory/dashboard/{index.html,server.mjs}, factory/lib/{doctor,links,runs,status}.mjs, factory/test/{index.js,status.test.mjs}. All inside the boundary.
+9. Old status. Confirmed it existed at trunk (1af0891 factory/bin/factory.mjs:86-100, columns name/runs today/failed/spent/last run/links, added in bae94f0). Output changed (new columns, 7-day window, budget and external lines, --json). Consumers searched: git grep over head and trunk, .claude/settings.json hooks (guard.mjs only), ~/.claude/skills, ~/.local/bin. Only prose mentions in CLAUDE.md:34, ARCHITECTURE.md:190, factory-v1.md:417, trail tsv:271. No code, test, hook, or skill parses the old output.
+   Doctor refactor: doctor output identical at trunk and head with the same home (f6-l11-doctor-status-trunk.txt).
+
+Informational, not rule defects:
+- Spec factory-v1.md perf "Baseline. Record that trunk lacks status" is factually wrong; trunk has status. Owner claim is correct.
+- links.json that is valid JSON but not an array (`{}`) crashes status with TypeError at status.mjs:64 (dashboard would return 500). Pre-existing: trunk status also exits 1 on the same file.
+- No X-Frame-Options/frame-ancestors; another origin can frame the page but cannot read it and the page has no actions.
+- doctor.mjs:32-33 leaves a double blank line after removing binProblem (cosmetic).

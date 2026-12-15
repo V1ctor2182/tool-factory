@@ -1,0 +1,168 @@
+(note: list exit codes below are tail's, not factory's; see list exit check: invalid manifest -> list exit 1)
+### observe-caches: observe atom find-url builds a Cache
+$ (cd copy) printf '
+from factory_kit.cache import Cache
+c = Cache("find-url")
+' >> atoms/find-url/src/find-url.py
+$ node factory/bin/factory.mjs test --rules
+FAIL rule kind-decides-caching: atoms/find-url/src/find-url.py:129: find-url is an observe atom, which is never cached, but it builds a Cache.
+exit=1
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+### observe-alias: observe atom find-url builds Cache via alias
+$ (cd copy) printf '
+from factory_kit.cache import Cache as C
+c = C("find-url")
+' >> atoms/find-url/src/find-url.py
+$ node factory/bin/factory.mjs test --rules
+FAIL rule kind-decides-caching: atoms/find-url/src/find-url.py:129: find-url is an observe atom, which is never cached, but it builds a Cache.
+exit=1
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+### transform-nocache: transform atom frames builds no Cache
+$ (cd copy) sed -i '' 's/Cache("frames")/None/' atoms/frames/src/frames.py; grep -n 'Cache' atoms/frames/src/frames.py
+14:from factory_kit.cache import Cache
+$ node factory/bin/factory.mjs test --rules
+FAIL rule kind-decides-caching: atoms/frames: frames is a transform atom, cached by content, but no source builds a Cache.
+exit=1
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+### model-nocache: model atom see builds no Cache
+$ (cd copy) sed -i '' 's/Cache("see")/None/' atoms/see/src/see.py
+$ node factory/bin/factory.mjs test --rules
+FAIL rule kind-decides-caching: atoms/see: see is a model atom, cached by input, model, and prompt, but no source builds a Cache.
+exit=1
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+### transform-paid: transform atom frames lists needs.paid
+$ (cd copy) jq '.needs.paid=["claude"]' atoms/frames/manifest.json > m && mv m atoms/frames/manifest.json
+$ node factory/bin/factory.mjs test --rules
+FAIL rule kind-decides-cost: atoms/frames/manifest.json: frames is a transform atom, which is free, but needs.paid lists claude.
+exit=1
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+### transform-model: transform atom frames imports kit model adapter
+$ (cd copy) sed -i '' 's/from factory_kit import cli, paths/from factory_kit import cli, paths, model/' atoms/frames/src/frames.py
+$ node factory/bin/factory.mjs test --rules
+FAIL rule declare-binaries: kit/py/src/factory_kit/model.py:85: frames runs claude, which needs.bin in atoms/frames/manifest.json does not declare.
+FAIL rule kind-decides-cost: atoms/frames: frames is a transform atom, which is free, but it imports the kit's model adapter.
+exit=1
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+### model-nopaid: model atom digest with empty needs.paid
+$ (cd copy) jq '.needs.paid=[]' atoms/digest/manifest.json > m && mv m atoms/digest/manifest.json
+$ node factory/bin/factory.mjs test --rules
+FAIL rule kind-decides-cost: atoms/digest/manifest.json: digest is a model atom, but needs.paid is empty.
+exit=1
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+### model-noadapter: model atom digest without kit model import
+$ (cd copy) sed -i '' 's/from factory_kit import cli, model/from factory_kit import cli/' atoms/digest/src/digest.py
+$ node factory/bin/factory.mjs test --rules
+FAIL rule kind-decides-cost: atoms/digest: digest is a model atom, but no source imports the kit's model adapter.
+exit=1
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+### observe-model: observe atom find-url imports model adapter
+$ (cd copy) sed -i '' 's/from factory_kit import cli, paths/from factory_kit import cli, paths, model/' atoms/find-url/src/find-url.py
+$ node factory/bin/factory.mjs test --rules
+FAIL rule declare-binaries: kit/py/src/factory_kit/model.py:85: find-url runs claude, which needs.bin in atoms/find-url/manifest.json does not declare.
+FAIL rule kind-decides-cost: atoms/find-url: find-url is an observe atom, which is free, but it imports the kit's model adapter.
+exit=1
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+### act-atom: plant an act atom that caches, is paid, imports model
+$ (cd copy) rsync -a atoms/frames/ atoms/clicker/; jq '.name="clicker"|.kind="act"|.needs.paid=["claude"]' atoms/frames/manifest.json > atoms/clicker/manifest.json; mv atoms/clicker/bin/frames atoms/clicker/bin/clicker; sed -i '' 's/from factory_kit import cli, paths/from factory_kit import cli, paths, model/' atoms/clicker/src/frames.py
+$ node factory/bin/factory.mjs test --rules
+FAIL rule atoms-import-only-kit: atoms/clicker/src/frames.py:43: atom clicker calls atom frames. Atoms import the kit, never each other.
+FAIL rule atoms-import-only-kit: atoms/clicker/src/frames.py:46: atom clicker calls atom frames. Atoms import the kit, never each other.
+FAIL rule atoms-import-only-kit: atoms/clicker/src/frames.py:52: atom clicker calls atom frames. Atoms import the kit, never each other.
+FAIL rule declare-binaries: kit/py/src/factory_kit/model.py:85: clicker runs claude, which needs.bin in atoms/clicker/manifest.json does not declare.
+FAIL rule kind-decides-caching: atoms/clicker/src/frames.py:43: clicker is an act atom, which is never cached, but it builds a Cache.
+FAIL rule cli-contract: atoms/clicker/bin/frames: the entry is missing or not executable.
+exit=1
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+### skill-tool: tool youtube kind=skill without runtime
+$ (cd copy) jq '.kind="skill"|del(.runtime)' tools/youtube/manifest.json > m && mv m tools/youtube/manifest.json
+$ node factory/bin/factory.mjs test --rules
+PASS rules
+exit=0
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+### skill-tool-entry: skill tool keeps entry and verbs, drops runtime
+$ (cd copy) jq '.kind="skill"|del(.runtime)|.uses=[]' tools/youtube/manifest.json > m && mv m tools/youtube/manifest.json; jq -c '{kind,entry,verbs:(.verbs|length),uses}' tools/youtube/manifest.json
+{"kind":"skill","entry":"run","verbs":3,"uses":[]}
+$ node factory/bin/factory.mjs test --rules
+FAIL rule tools-call-only-uses: tools/youtube/run:56: tool youtube calls atom captions, which its uses does not list.
+FAIL rule tools-call-only-uses: tools/youtube/run:129: tool youtube calls atom digest, which its uses does not list.
+FAIL rule tools-call-only-uses: tools/youtube/run:136: tool youtube calls atom digest, which its uses does not list.
+FAIL rule tools-call-only-uses: tools/youtube/run:155: tool youtube calls atom digest, which its uses does not list.
+FAIL rule tools-call-only-uses: tools/youtube/run:61: tool youtube calls atom download, which its uses does not list.
+FAIL rule tools-call-only-uses: tools/youtube/run:97: tool youtube calls atom download, which its uses does not list.
+FAIL rule tools-call-only-uses: tools/youtube/run:83: tool youtube calls atom find-url, which its uses does not list.
+FAIL rule tools-call-only-uses: tools/youtube/run:99: tool youtube calls atom frames, which its uses does not list.
+FAIL rule tools-call-only-uses: tools/youtube/run:101: tool youtube calls atom see, which its uses does not list.
+FAIL rule tools-call-only-uses: tools/youtube/run:63: tool youtube calls atom transcribe, which its uses does not list.
+exit=1
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+
+### pipeline-noskillmd: pipeline tool youtube without SKILL.md
+$ (cd copy) rm tools/youtube/SKILL.md
+$ node factory/bin/factory.mjs test --rules
+PASS rules
+exit=0
+$ node factory/bin/factory.mjs list
+frames      atom  transform  alpha
+see         atom  model      alpha
+transcribe  atom  transform  alpha
+exit=0
+

@@ -1,0 +1,44 @@
+$ tools/meeting-notes/run transcript hello.aiff --json
+exit 0
+{"source": "/private/tmp/lanes/f5-11/atoms/transcribe/test/fixtures/hello.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "Hello from the Tool Factory.", "segments": [{"start": 0.0, "end": 1.24, "text": "Hello from the Tool Factory."}], "cacheHit": false}
+check exit 0
+$ PATH=stub tools/meeting-notes/run get hello.aiff --json
+exit 0
+{"source": "/private/tmp/lanes/f5-11/atoms/transcribe/test/fixtures/hello.aiff", "transcriptPath": "/private/tmp/lanes/f5-11-home/meeting-notes/transcripts/4496e3667986f1319e5b54787ee44c71.json", "model": "sonnet", "summary": "A greeting.", "chapters": [{"start": 0, "title": "Greeting"}], "keyPoints": ["Hello."], "costUsd": 0, "cacheHit": false}
+check exit 0
+$ tools/meeting-notes/run nosuch.wav --json
+meeting-notes: transcribe file /nope.wav
+{"error": {"code": "invalid_source", "message": "No such file: /nope.wav"}}
+exit 1
+$ tools/meeting-notes/run get --json (missing arg)
+{"error": {"code": "invalid_args", "message": "the following arguments are required: path"}}
+exit 1
+$ tools/meeting-notes/run transcript x --bogus --json
+{"error": {"code": "invalid_args", "message": "unrecognized arguments: --bogus"}}
+exit 1
+$ tools/podcast/run --json (no args)
+{"error": {"code": "invalid_args", "message": "the following arguments are required: input"}}
+exit 1
+$ tools/podcast/run search words --limit abc --json
+{"error": {"code": "invalid_args", "message": "argument --limit: invalid int value: 'abc'"}}
+exit 1
+$ tools/podcast/run ftp://x/y --json
+podcast: download get ftp://x/y --audio
+{"error": {"code": "invalid_source", "message": "Not an http or https URL: ftp://x/y"}}
+exit 1
+$ find data home
+/private/tmp/lanes/f5-11-home
+/private/tmp/lanes/f5-11-home/digest
+/private/tmp/lanes/f5-11-home/digest/cache
+/private/tmp/lanes/f5-11-home/digest/cache/24f6ac5c8dbd8df333c3d84cf75b2e1893963990bbbe04483a6a36e2064fe393-sonnet-c3fe87b5051be86b.json
+/private/tmp/lanes/f5-11-home/digest/tmp
+/private/tmp/lanes/f5-11-home/meeting-notes
+/private/tmp/lanes/f5-11-home/meeting-notes/transcripts
+/private/tmp/lanes/f5-11-home/meeting-notes/transcripts/4496e3667986f1319e5b54787ee44c71.json
+/private/tmp/lanes/f5-11-home/runs.jsonl
+/private/tmp/lanes/f5-11-home/transcribe
+/private/tmp/lanes/f5-11-home/transcribe/cache
+/private/tmp/lanes/f5-11-home/transcribe/cache/de1cd07a2fd7ad17ec4121797ac516848aac9550b352e29baf1b540d6c99b0c3-whispercpp-large-v3-turbo-q5_0-auto.json
+/private/tmp/lanes/f5-11-home/transcribe/tmp
+$ git status --porcelain --ignored (worktree)
+exit 0

@@ -1,0 +1,55 @@
+Lane 12 (kinds table) notes. SHA bf860b6b1307b29b5e2f24a1a231ba86c3268b8f, read-only via git show. No worktree.
+
+VERDICT: ISSUES (atoms' kind, cache keys, manifests and contracts are right; the gaps are in test literalness, decision reproducibility, and the self-run captures)
+
+== Kind per manifest
+captions/manifest.json:4, download/manifest.json:4, transcribe/manifest.json:4 all "kind": "transform". OK.
+
+== Manifest fields (ARCHITECTURE.md "The manifest")
+All three carry name, description, type, kind, status, runtime, entry, contract, verbs[name, description, input schema, output], needs{bin,secrets,paid}, adapters. No uses/model (correct for transform atoms). OK.
+needs: captions/download bin ["node"] matches kit/py/src/factory_kit/ytdlp.py:75 js_runtimes node. transcribe bin [] matches PyAV + pywhispercpp wheels (no ffmpeg). OK.
+
+== Cache keys
+transcribe: transcribe.py:78 key = sha256(file)-whispercpp-model-(language|auto). Includes file hash, model, language. OK.
+download: ytdlp.py:82 key = extractor_key-id, + variant=kind (download.py:36, ytdlp.py:64). Includes extractor and id. OK.
+captions: ytdlp.py:82 extractor_key-id + variant=lang (captions.py:47). Keyed by video identity and language, not a hash of caption content. Matches its manifest text; acceptable reading of "by content" for a URL input.
+Cache forever: no TTL anywhere (cache.py). OK.
+ISSUE (small): captions parse is uncached (manifest.json:26 "Not cached"; captions.py:50-56). The kinds table says transform caches by content, forever.
+ISSUE (small): download cache usability is only Path.is_file (download.py:38). A truncated or replaced file still hits.
+
+== Tests vs "a literal expected output"
+captions test.sh:17-22 literal first segment + full diff vs expected/jNQXAC9IVRw.en.json. OK.
+transcribe test.sh:18-26 normalized text, full JSON diff vs expected/hello.json, SRT cmp. OK.
+ISSUE: download test.sh:28-38 checks schema, cacheHit, path and file bytes (cmp), but never asserts the media record literally (extractor, id, kind, title, durationSec). --video is never tested.
+ISSUE (small): no unit test covers a captions get cache hit, or transcribe keying on language (auto vs --language en giving separate entries).
+
+== Output contracts vs code
+captions _transcript (captions.py:30-37) + cli cacheHit (cli.py:68) = transcript.schema required set. OK.
+transcribe _whisper (transcribe.py:63-70) = transcript schema. OK.
+download fetch (download.py:23-31) + cacheHit = media.schema required set, additionalProperties false. OK.
+srt verb: --json is transcript, text mode is SRT (transcribe.py:106). Matches manifest:27. OK.
+
+== Decision file docs/decisions/0001-whisper-backend.md vs /private/tmp/f1-bench
+Reproduced from run1/results.tsv, run2/results.tsv:
+ fw small medians 64.60 (range 63.71-74.18), 65.63 (65.19-66.75). Matches lines 31, 38.
+ wcpp small 16.53 (16.46-16.63). Matches line 32 after rounding. wcpp turbo 30.73 (30.55-30.99). Matches line 39.
+ cached ranges and all cacheHit false/true. Match lines 25, 31-39. Load 3.90-6.73 matches line 21.
+ Word match 93.1 / 87.9 / 93.1 / 93.9 on 1607 source words reproduce exactly (wordmatch.py, norm2) only with punctuation replaced by spaces and SequenceMatcher(autojunk=False). Default SequenceMatcher gives 92.7 / 87.3 / 93.8. The scoring script is not in the repo or the bench dir. Line 41 does not name these settings.
+ Stability: run1/transcript-2 == wc-ctx.json (small) and run2/transcript-2 == wc-turbo.json (turbo), fields other than source/cacheHit. Confirms line 51's 608 s claim.
+ t.err: 16.53 real, 5.51 user. Confirms line 46 for small.
+ISSUE: line 46 "4.8 in 30.4". Raw wc-turbo.err shows real 30.46, user 4.81, so it rounds to 30.5.
+ISSUE: line 45 faster-whisper 264.8 s user / 66.1 s wall, and the thread probe 14.7/16.1/21.3 s, have no raw capture. threads.py exists with no output. wc-4.err and wc-8.err are pywhispercpp runs on short.wav (byte-identical, 9.28/2.43 s), not faster-whisper thread counts.
+ISSUE: line 51 "three cold srt runs gave the same bytes" has no raw capture.
+ISSUE: Reproduce (lines 60-67). make-long-fixture.sh regenerates audio with say on every run, and the audio is not byte-stable. Self-run ten.aiff is 26836868 B / 608.4529 s; bench ref.aiff is 26836910 B / 608.4538 s. The default model's transcript differs (86 vs 88 segments, 1622 vs 1630 words; word match 94.0 vs 93.9). The words file from head ARCHITECTURE.md == ref.txt (cmp), so text is stable and audio is not. 481fa3d exists only on the PR branch. Round 1 cannot be repeated by the given command (no --model passthrough in bench.sh), and the doc says so.
+Claim check: 65.6/30.7 = 2.1x, "twice as fast" OK. 64.6/16.5 = 3.9x, "four times" OK. 93.1-87.9 = 5.2 pts, "about five" OK. Turbo +0.8 pts on one synthetic-voice fixture backs "slightly more", which is as weak as the doc words it. The decision follows from the speed numbers.
+Plan deviation (noted, permitted): factory-v1.md F1 build box names faster-whisper with av<19. The decision replaces it.
+
+== Self-run captures /private/tmp/swarm-f1-self
+All: no capture records the SHA. /private/tmp/lanes/f1-self no longer exists, so the SHA under test cannot be confirmed.
+L1: ISSUE. The pass rule says record that trunk has no atoms. The capture has no trunk step. The head result passes (exit 0, normalized text).
+L2: passes on content (method captions, 6 segments). The validation command is not shown, only "ok -- validation done".
+L3, L4, L5, L7: show what the rule needs. L5 ffprobe 19.06 s, second cacheHit true.
+L6: ISSUE. The transcribe command line and its env are not in the capture. "which ffmpeg: [ffmpeg not found]" is a label, not the raw output of which. uvonly/ holds only a uv symlink (verified).
+L8: ISSUE. The killed command and the 2 s delay are not shown, only exit 143. home/runs.jsonl shows the hello cache entry hit at 20:43:57 (srt) and then missed at 20:45:37 (L6 file, cacheHit false). So the transcribe cache was wiped between lanes, and the capture does not record it. "entries after rerun: 1" does not say whether it counts entries for that file or all entries.
+L9: ISSUE. The commands are not shown and the $TOOL_FACTORY_HOME value is not printed. The listing (both de1cd.. hello and c40b.. ten entries) does not match the home now, which holds only de1cd... ~/.local/share/tool-factory does not exist (checked by me), which supports "all output under the home".
+L10: passes. stderr proves proxy 127.0.0.1:9. network_error, exit 1, only runs.jsonl in the home.

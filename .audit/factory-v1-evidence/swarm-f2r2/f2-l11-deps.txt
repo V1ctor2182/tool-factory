@@ -1,0 +1,28 @@
+F2 round 2, lane 11, dependency rules. Head e2e88915ae3c67044f22b1931da69a2a6c403863, base 3fab5b9d940a1edb361a6e9ba2a5489a6c1d9baa.
+Verdict: ISSUES (one gate: trail evidence SHAs; two small CLI/budget edge defects). Everything else PASS.
+
+PASS
+- Tool calls only atom CLIs in uses. tools/youtube/run:30-31 bin_of builds atoms/<name>/bin/<name>; callers at :51 captions, :56 download, :58 transcribe, :117/:118 digest. uses = captions, download, transcribe, digest (manifest.json:10). No atom or kit import (run:6-12 stdlib only, deps []).
+- digest imports stdlib + factory_kit (cli, paths, cache) only (digest.py:7-16); reads contracts/digest.schema.json (allowed: atoms may use contracts).
+- Kit change is plumbing. cli.py:15-18 AtomError.cost_usd; :42-58 x-flag keeps required true and makes it a required flag; :77,:81,:95 costUsd in run record; runs.py:8 caller from TOOL_FACTORY_CALLER. No domain names. F1 unchanged: --help of all 5 F1 verbs identical base vs head, error stdout identical, run log gains only costUsd:0.0 and caller:null (f2-l11-f1-help-diff.txt). F1 tests captions/download/transcribe PASS at head; kit pytest 7 passed.
+- Declarations: digest needs bin claude, paid claude (atoms/digest/manifest.json:25). Tool calls no binary itself. No secrets.
+- Runtime data: digest cache/tmp via paths.atom_dir (cache.py, digest.py:81 cwd under home); tool transcripts under $HOME/youtube/transcripts (run:17,:63). skill-form.sh:7 temp data home, :14 --no-session-persistence and CLAUDE_CODE_DISABLE_AUTO_MEMORY=1. One live run ($0.12): no new ~/.claude/projects folder, no new ~/.claude.json project key, real runs.jsonl unchanged at 4 lines, lane log shows captions only, no digest (f2-l11-skill-form.txt). The 4th old folder -private-tmp-youtube-skill-89goHf (memory/ only, 17:56) predates 734441b (17:57) which added the env var.
+- Budget before model call: digest.py:110-119 cache, then budget/ceiling parse, then spent check, then _claude(min(budget-spent, ceiling)). Stub probes: non-JSON and no-cost replies log 0.25 cap; error_max_budget logs reported 0.26; nan/inf/-1 -> invalid_args, claude not called; cache hit with nan budget succeeds; over budget refuses without calling (f2-l11-budget-probes.txt).
+- Round 1 fixes 1-5 hold: two verbs get->digest, transcript->transcript (tools/youtube/manifest.json:12-35), test asserts each against its manifest contract (test.sh:15-23,44); x-flag required (atoms/digest/manifest.json:18-20); spend-unknown charged (digest.py:86,93,96-97); finite budget (digest.py:60-68); skill form isolated.
+- File boundary: diff touches only atoms/digest, tools/youtube, contracts/digest.schema.json, kit/py, docs/plans/media, docs/plans/factory-v1-trail.tsv.
+
+ISSUES
+1. (gate) Round 1 fix 6 regressed at this head. The head commits were rewritten at 18:07 onto 3fab5b9, and the trail cites none of the 21 head commits. Every F2 SHA it cites is not an ancestor of e2e8891, including the superseding rows. Patch-id map (git patch-id --stable):
+   row 76,100 9bc0cb2/9a9e6be -> 03c3211; rows 96,101 f1aecff/0dbe726 -> 8343437; rows 85,102 0fd10a5/c260e58 -> 4a315cf; rows 88,89,103 02fc7bc/5785ec6 -> f429523; row 99 410566f -> d5603cb; row 104 cfdedfc -> 0494d96; row 105 f185a94 -> 8497de2; row 106 18b4f17 -> d569bc9; row 107 6d6044b -> 6564ae6, d5d6b50 -> 734441b; row 109 6fc6ca4 -> c9edabd; row 114 0ecca15 -> 2c76ceb; row 115 499c9f5 -> 4637a3f, 260f537 -> 02f67e2; row 117 70333d8 -> 1ea7036. (ad3097a rows 37,57 is F1-era and has no head match.)
+2. (small) CLI contract: tools/youtube/run:120 catches only AtomFailed. An OSError from save() (run:63-66) or a KeyError leaves stdout empty under --json with a traceback. Repro: data home where youtube is a file, run get <zoo> --json -> exit 1, empty stdout (f2-l11-tool-uncaught.txt). Rule 6 wants {"error":{"code":"internal",...}}.
+3. (small) digest.py:113 accepts TOOL_FACTORY_CALL_BUDGET_USD=0 and still calls claude with --max-budget-usd 0.000000; likewise when budget-spent rounds below 0.0000005 (digest.py:72). Stub run exited 0 and logged the stub's 0.011 (f2-l11-zero-ceiling.txt). A zero cap should refuse with budget_exceeded rather than rely on claude's post-turn check.
+
+FOLLOW-UPS (ARCHITECTURE drift, not gates)
+- Manifest table "contract: the shape every verb returns" and Rule 1 "one contract each" vs youtube top-level contract digest with a transcript verb (tools/youtube/manifest.json:9,34). Per-verb output is the truth now.
+- Part 2 youtube manifest example: 7 uses, one get verb with a digest boolean; head has 4 uses and get + transcript. digest example lacks x-flag; has imageNotes/length.
+- x-flag is not described in the manifest section.
+- Kit table and kinds table put budget in kit model + PreToolUse hook; F2 has it inline (F3/F4 per plan). Storage table lists budget.json; spend is derived from runs.jsonl.
+- Tool writes youtube/transcripts/ into the data home; storage table only names atom output.
+- Tool needs.paid is [] although get triggers a paid call through digest; MCP/dashboard derive paid only per atom.
+- tools/youtube/run:17 duplicates kit paths.home() resolution (tools may not import the kit), drift risk.
+- Test-time deps uvx check-jsonschema and jq are not declared anywhere.

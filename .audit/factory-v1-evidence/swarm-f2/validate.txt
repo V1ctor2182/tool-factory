@@ -1,0 +1,5 @@
+$ uv run --with jsonschema (validate digest + transcript)
+digest valid
+transcript valid, method whisper
+chapters sorted True max 98
+exit 0

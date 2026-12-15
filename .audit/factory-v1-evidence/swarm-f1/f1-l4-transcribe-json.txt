@@ -1,0 +1,5 @@
+$ atoms/transcribe/bin/transcribe file /nonexistent.wav --json
+--- stdout
+{"error": {"code": "invalid_source", "message": "No such file: /nonexistent.wav"}}
+--- stderr
+--- exit 1

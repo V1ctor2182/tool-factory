@@ -4,14 +4,115 @@
     {
       "name": "dashboard",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["factory/bin/factory.mjs", "dashboard", "--port", "4100"],
+      "runtimeArgs": [
+        "factory/bin/factory.mjs",
+        "dashboard",
+        "--port",
+        "4100"
+      ],
       "port": 4100
+    },
+    {
+      "name": "dashboard-4101",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "factory/bin/factory.mjs",
+        "dashboard",
+        "--port",
+        "4101"
+      ],
+      "port": 4101
     },
     {
       "name": "victor-ui-preview",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "/Users/victor/victor/victor-ui", "run", "preview:dev", "--", "--port", "5173", "--strictPort"],
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/victor/victor/victor-ui",
+        "run",
+        "preview:dev",
+        "--",
+        "--port",
+        "5173",
+        "--strictPort"
+      ],
       "port": 5173
+    },
+    {
+      "name": "motion-study",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4300",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "docs/research/motion-study"
+      ],
+      "port": 4300
+    },
+    {
+      "name": "loadbench-proto",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4200",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/private/tmp/claude-501/-Users-victor-victor-victor-studio/998123e5-a0f8-418f-bb6b-2b259403f7e2/scratchpad/loadbench"
+      ],
+      "port": 4200
+    },
+    {
+      "name": "gsap-clone",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4400",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/Users/victor/.local/share/tool-factory/microservices/site-clone/gsap/clone"
+      ],
+      "port": 4400
+    },
+    {
+      "name": "helix-portfolio",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4500",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "docs/research/helix-portfolio"
+      ],
+      "port": 4500
+    },
+    {
+      "name": "perspective-illusion",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4700", "--bind", "127.0.0.1", "--directory", "docs/research/perspective-illusion"],
+      "port": 4700
+    },
+    {
+      "name": "lic-courier",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4600",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "/private/tmp/claude-501/-Users-victor-victor-victor-studio/2ca34fc3-3573-4a54-aad3-3da4c50dcbbd/scratchpad/lic"
+      ],
+      "port": 4600
     }
   ]
 }

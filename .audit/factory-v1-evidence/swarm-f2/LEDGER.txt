@@ -1,0 +1,15 @@
+L9 report empty; root read captures: invalid_source PASS, no-arg invalid_args PASS; https://example.com -> internal KeyError 'id' from atoms/captions/src/captions.py:102 (F1 defect, reached through F2)
+L2 PASS digest accurate, cost 0.0063
+download get https://example.com -> invalid_source (OK); so the KeyError is captions-only (process=False path)
+L1 PASS
+L5 PASS
+L10 PASS all 10 run-log fields
+L4 PASS cached 0.53s
+L6 PASS cost 0.0056
+L8 PASS with --allowedTools grant (headless default denies Skill); cost 0.13 per session
+L0 PASS gates
+L3 PASS rule; F1 defect: transcribe last segment end 158.28s > media 131.98s, unclamped (whisper hallucinated 'Thank you.' on trailing silence)
+L11 ISSUES: --no-digest returns transcript under a digest contract; digest manifest lacks required transcript (kit cli positional coupling); unlogged spend on timeout/non-JSON; skill-form.sh persists sessions in ~/.claude and uses default data home; ARCH drift (carry); budget-in-digest, render.py, run --no-digest skill form dismissed
+L7 PASS budget_exceeded no spend; finding: TOOL_FACTORY_BUDGET_USD=nan/inf parse, bypassing the gate (nan -> model_error)
+L13 perf PASS cold 6.6s cached 0.38s digest 0.0054
+L12 ISSUES: media recorded on old base, video rendered not screen-captured, nan/inf budget, doc drift

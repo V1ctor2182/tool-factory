@@ -1,0 +1,13 @@
+$ runs.jsonl: {"startedAt":"2026-10-25T01:00:00Z","costUsd":1} {"startedAt":"2026-10-25T01:00:00Z","costUsd":"2"} 
+$ echo {Bash: digest make x} | node factory/hooks/guard.mjs
+file:///private/tmp/lanes/f4r2-11/factory/hooks/guard.mjs:30
+        `Blocked ${entry.name}: model spend today is $${spent.toFixed(4)}, at the $${cap.toFixed(2)} daily cap. To raise the cap, export TOOL_FACTORY_BUDGET_USD in the shell that starts Claude Code, or wait for the next UTC day.`,
+                                                              ^
+
+TypeError: spent.toFixed is not a function
+
+Node.js v24.20.0
+exit=1
+$ runs.jsonl: {"startedAt":"2026-10-25T01:00:00Z","costUsd":1} 5 
+$ echo {Bash: digest make x} | node factory/hooks/guard.mjs
+exit=0

@@ -1,0 +1,5 @@
+$ uv run --with jsonschema python -I -c validate(stdout, contracts/transcript.schema.json)
+Installed 6 packages in 9ms
+errors: 0
+VALID
+exit=0

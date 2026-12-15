@@ -1,0 +1,39 @@
+SHA: bf860b6b1307b29b5e2f24a1a231ba86c3268b8f
+$ uvx yt-dlp --list-subs https://www.youtube.com/watch?v=7VE8U3Z_av8
+exit 1
+--stdout
+[youtube] Extracting URL: https://www.youtube.com/watch?v=7VE8U3Z_av8
+[youtube] 7VE8U3Z_av8: Downloading webpage
+[youtube] 7VE8U3Z_av8: Downloading visionos player API JSON
+--stderr
+WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See  https://github.com/yt-dlp/yt-dlp/wiki/EJS  for details on installing one
+ERROR: [youtube] 7VE8U3Z_av8: This video is not available
+
+$ uvx yt-dlp --simulate --print '%(availability)s|%(title)s|%(duration)s' https://www.youtube.com/watch?v=7VE8U3Z_av8
+WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See  https://github.com/yt-dlp/yt-dlp/wiki/EJS  for details on installing one
+ERROR: [youtube] 7VE8U3Z_av8: This video is not available
+exit 1
+
+$ atoms/captions/bin/captions get https://www.youtube.com/watch?v=7VE8U3Z_av8 --json
+--stdout
+{"error": {"code": "no_captions", "message": "No en captions for https://www.youtube.com/watch?v=7VE8U3Z_av8"}}
+--stderr
+exit 1
+
+=== control: known-good video, same yt-dlp
+$ uvx yt-dlp --list-subs https://www.youtube.com/watch?v=jNQXAC9IVRw (head)
+[youtube] Extracting URL: https://www.youtube.com/watch?v=jNQXAC9IVRw
+[youtube] jNQXAC9IVRw: Downloading webpage
+[youtube] jNQXAC9IVRw: Downloading visionos player API JSON
+[youtube] jNQXAC9IVRw: Downloading m3u8 information
+[info] Available automatic captions for jNQXAC9IVRw:
+Language   Name                               Formats
+en                                            vtt
+de                                            vtt
+ab-en      Abkhazian from English             vtt, srt, ttml, srv3, srv2, srv1, json3
+aa-en      Afar from English                  vtt, srt, ttml, srv3, srv2, srv1, json3
+af-en      Afrikaans from English             vtt, srt, ttml, srv3, srv2, srv1, json3
+ak-en      Akan from English                  vtt, srt, ttml, srv3, srv2, srv1, json3
+
+=== oembed
+oembed http 200

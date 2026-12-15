@@ -1,0 +1,7 @@
+$ sh atoms/transcribe/test/test.sh
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999759)
+ggml_metal_free: deallocating
+ggml_metal_free: deallocating
+PASS transcribe
+exit=0

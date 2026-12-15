@@ -1,0 +1,11 @@
+=== base run 3  ===
+uptime: 18:44  up 2 days,  6:33, 2 users, load averages: 2.59 2.77 2.82
+exit: 0
+real 4.90
+user 1.32
+sys 0.27
+bytes stdout:      773
+runs.jsonl: /private/tmp/lanes/f3-13-home-base-3/runs.jsonl
+{"atom":"captions","verb":"get","ms":1339,"costUsd":0.0,"cached":null,"ok":true,"code":null}
+{"atom":"digest","verb":"make","ms":3172,"costUsd":0.0051452,"cached":null,"ok":true,"code":null}
+costUsd sum: 0.0051452

@@ -1,0 +1,36 @@
+✖ an act atom is left out of tools/list and tools/call refuses it (47.212916ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 94.138417
+
+✖ failing tests:
+
+test at factory/test/mcp.test.mjs:99:1
+✖ an act atom is left out of tools/list and tools/call refuses it (47.212916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   'find-url_search',
+  +   'find-url_list',
+  +   'find-url_parse',
+      'captions_get',
+      'captions_parse'
+    ]
+  
+      at TestContext.<anonymous> (file:///Users/victor/victor/victor-studio/.claude/worktrees/f4/factory/test/mcp.test.mjs:107:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'find-url_search', 'find-url_list', 'find-url_parse', 'captions_get', 'captions_parse' ],
+    expected: [ 'captions_get', 'captions_parse' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

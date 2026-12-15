@@ -1,0 +1,34 @@
+$ node factory/bin/factory.mjs mcp youtube transcribe digest < req.ndjson
+exit 0
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"tools":{}},"serverInfo":{"name":"factory youtube transcribe digest","version":"1"}}}
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"name":"youtube_get","description":"Digest of one video URL, with the path of its saved transcript inside. Makes one paid model call unless the digest is cached, and one more with --visual.","inputSchema":{"type":"object","properties":{"input":{"type":"string","description":"Video URL on any site yt-dlp supports."},"visual":{"type":"boolean","description":"Also download the video, pick key frames, and describe them with the see atom, a paid model call. The digest then has a visual field."}},"required":["input"]}},{"name":"youtube_transcript","descrip
+{"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"Invalid arguments: / lacks transcript"}],"isError":true}}
+STDERR
+
+--- 1999
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{}},"serverInfo":{"name":"factory youtube transcribe digest","version":"1"}}}
+exit 0
+--- tool names
+youtube_get
+youtube_transcript
+youtube_search
+transcribe_file
+transcribe_srt
+digest_make
+--- schema diffs
+youtube_get schema MATCH
+youtube_transcript schema MATCH
+youtube_search schema MATCH
+transcribe_file schema MATCH
+transcribe_srt schema MATCH
+digest_make schema MATCH
+--- verb counts
+tools/youtube 3
+atoms/transcribe 2
+atoms/digest 1
+6
+--- digest_make reply
+{"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"Invalid arguments: / lacks transcript"}],"isError":true}}
+--- runs log
+bfs: error: home: No such file or directory.
+ls: home: No such file or directory

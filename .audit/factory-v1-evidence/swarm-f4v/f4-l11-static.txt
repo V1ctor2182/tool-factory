@@ -1,0 +1,23 @@
+$ git diff --name-only 02c513f HEAD
+.claude/settings.json
+contracts/service.schema.json
+docs/plans/factory-v1-trail.tsv
+factory/bin/factory.mjs
+factory/hooks/budget.mjs
+factory/lib/doctor.mjs
+factory/lib/links.mjs
+factory/lib/manifest.mjs
+factory/lib/mcp.mjs
+factory/lib/registry.mjs
+factory/lib/rules.mjs
+factory/lib/runs.mjs
+factory/test/index.js
+factory/test/mcp.test.mjs
+factory/test/rules.test.mjs
+$ non-node imports in factory/
+(none) exit=1
+$ package.json anywhere
+$ mcp.mjs:33
+      tools: [...byName.values()].map(({ name, verb }) => ({ name, description: verb.description, inputSchema: verb.input })),
+$ ls .claude
+settings.json

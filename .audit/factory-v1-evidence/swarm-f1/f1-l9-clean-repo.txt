@@ -1,0 +1,50 @@
+$ atoms/captions/bin/captions get https://www.youtube.com/watch?v=jNQXAC9IVRw --json
+--stdout
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "method": "captions", "language": "en", "model": null, "text": "All right, so here we are, in front of the elephants the cool thing about these guys is that they have really... really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to say", "segments": [{"start": 1.2, "end": 3.36, "text": "All right, so here we are, in front of the elephants"}, {"start": 5.32, "end": 7.97, "text": "the cool thing about these guys is that they have really..."}, {"start": 7.97, "end": 12.62, "text": "really really long trunks"}, {"start": 12.62, "end": 14.37, "text": "and that's cool"}, {"start": 14.42, "end": 15.73, "text": "(baaaaaaaaaaahhh!!)"}, {"start": 16.88, "end": 18.88, "text": "and that's pretty much all there is to say"}], "cacheHit": false}
+--stderr
+--exit 0
+
+$ atoms/download/bin/download get https://www.youtube.com/watch?v=jNQXAC9IVRw --audio --json
+--stdout
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "path": "/private/tmp/lanes/f1-9/home/download/files/Youtube-jNQXAC9IVRw-audio.m4a", "kind": "audio", "extractor": "Youtube", "id": "jNQXAC9IVRw", "title": "Me at the zoo", "durationSec": 19, "cacheHit": false}
+--stderr
+--exit 0
+
+$ bash -c true
+--stdout
+--stderr
+--exit 0
+
+$ atoms/transcribe/bin/transcribe file /private/tmp/lanes/f1-9/home/download/files/Youtube-jNQXAC9IVRw-audio.m4a --json
+--stdout
+{"source": "/private/tmp/lanes/f1-9/home/download/files/Youtube-jNQXAC9IVRw-audio.m4a", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "Alright, so here we are, one of the elephants. The cool thing about these guys is that they have really, really, really long fronts, and that's cool. And that's pretty much all there is to say.", "segments": [{"start": 1.0, "end": 5.0, "text": "Alright, so here we are, one of the elephants."}, {"start": 5.0, "end": 14.0, "text": "The cool thing about these guys is that they have really, really, really long fronts, and that's cool."}, {"start": 17.0, "end": 19.0, "text": "And that's pretty much all there is to say."}], "cacheHit": false}
+--stderr
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999642)
+ggml_metal_free: deallocating
+--exit 0
+
+$ atoms/transcribe/bin/transcribe srt atoms/transcribe/test/fixtures/hello.aiff --json
+--stdout
+{"source": "/private/tmp/lanes/f1-9/atoms/transcribe/test/fixtures/hello.aiff", "method": "whisper", "language": "en", "model": "large-v3-turbo-q5_0", "text": "Hello from the Tool Factory.", "segments": [{"start": 0.0, "end": 1.24, "text": "Hello from the Tool Factory."}], "cacheHit": false}
+--stderr
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999759)
+ggml_metal_free: deallocating
+--exit 0
+
+$ git status --porcelain --ignored
+?? home/
+--exit 0
+$ find $TOOL_FACTORY_HOME -type f | head -50
+/private/tmp/lanes/f1-9/home/runs.jsonl
+/private/tmp/lanes/f1-9/home/captions/cache/Youtube-jNQXAC9IVRw-en.json
+/private/tmp/lanes/f1-9/home/download/cache/Youtube-jNQXAC9IVRw-audio.json
+/private/tmp/lanes/f1-9/home/download/files/Youtube-jNQXAC9IVRw-audio.m4a
+/private/tmp/lanes/f1-9/home/transcribe/cache/b3922f929354c54e0c7705b97ce1c7c653471ccbdae74fcb72fe6d20c1f773f8-whispercpp-large-v3-turbo-q5_0-auto.json
+/private/tmp/lanes/f1-9/home/transcribe/cache/de1cd07a2fd7ad17ec4121797ac516848aac9550b352e29baf1b540d6c99b0c3-whispercpp-large-v3-turbo-q5_0-auto.json
+$ default home
+ls: /Users/victor/.local/share/tool-factory: No such file or directory
+# note: only "?? home/" is the TOOL_FACTORY_HOME the brief placed inside the worktree; no ignored entries, no other paths. Default home ~/.local/share/tool-factory absent before and after.

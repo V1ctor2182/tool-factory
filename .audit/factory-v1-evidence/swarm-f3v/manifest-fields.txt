@@ -1,0 +1,8 @@
+$ grep -n -i -e image -e visual atoms/digest/test/test.sh
+exit=1
+$ jq manifest fields
+atoms/find-url: ["adapters","contract","description","entry","kind","name","needs","runtime","status","type","verbs"] verbs: [{"name":"search","output":"url-list"},{"name":"list","output":"url-list"},{"name":"parse","output":"url-list"}]
+atoms/frames: ["adapters","contract","description","entry","kind","name","needs","runtime","status","type","verbs"] verbs: [{"name":"get","output":"frame-set"}]
+atoms/see: ["adapters","contract","description","entry","kind","model","name","needs","runtime","status","type","verbs"] verbs: [{"name":"describe","output":"image-notes"}]
+atoms/digest: ["adapters","contract","description","entry","kind","model","name","needs","runtime","status","type","verbs"] verbs: [{"name":"make","output":"digest"}]
+tools/youtube: ["adapters","contract","description","entry","kind","name","needs","runtime","status","type","uses","verbs"] verbs: [{"name":"get","output":"digest"},{"name":"transcript","output":"transcript"},{"name":"search","output":"digest-list"}]

@@ -1,0 +1,20 @@
+F1 lane 11, dependency rules. SHA bf860b6b1307b29b5e2f24a1a231ba86c3268b8f. Verdict: ISSUES.
+Captures: f1-l11-captions-xdg.txt, f1-l11-download-xdg.txt, f1-l11-cli-contract.txt, f1-l11-no-node.txt (same dir).
+
+PASS checks
+- Atom imports: captions.py:10-11 (cli, ytdlp, cache), download.py:9-10 (cli, paths, ytdlp, cache), transcribe.py:9-11,15-16,31-32,43-44 (cli, cache, hash, av, numpy, huggingface_hub, pywhispercpp). No atom imports another atom. No subprocess spawns anywhere.
+- Kit core modules stdlib only: cache.py, cli.py, hash.py, paths.py, runs.py.
+- Kit users: cli 3 atoms, cache 3, paths via cache/runs + download.py:40, runs via cli.py:88, ytdlp 2 (captions.py:47, download.py:33).
+- Data home: every file written lands under TOOL_FACTORY_HOME (runs.jsonl, <atom>/cache, download/files, <atom>/tmp). XDG_CACHE_HOME stayed empty for captions, download, transcribe.
+- CLI contract: success = 1 JSON line on stdout, logs on stderr, exit 0. 6 error probes = 1 line {"error":{"code","message"}}, exit 1; without --json the error goes to stderr only.
+- File boundary: 40 paths, all inside the allowed set. README.md diff is the research link fix only. No stale research/ links.
+
+ISSUES
+1. Rule 7: hash.py has one atom user (transcribe.py:11,78). captions and download key on extractor+id. ARCHITECTURE.md Build order step 1 says "cli, paths, cache, and hash are born here, since three atoms need them", which is false for hash at this head. The plan lists hash.py by name, so this is a spec/rule conflict.
+2. Kit uses a public library: ytdlp.py:5-7 imports yt_dlp, and pyproject.toml:8-9 adds the extra ytdlp = ["yt-dlp[default]"]. ARCHITECTURE "Who may use what" allows the kit only "Standard library, the model backend". ytdlp.py is also missing from the plan F1 file list and from the ARCHITECTURE kit module table, and it holds atom policy (http-only URL check :59-61, playlist rejection :80-81, error-code mapping :29-39, cache-key scheme :17,82). Two real users, so rule 7 passes. Whether this counts as domain logic is a judgment call.
+3. needs.bin ["node"] is incomplete (captions/manifest.json:38, download/manifest.json:26; ytdlp.py:75). yt-dlp's NodeJsRuntime needs node >= 22 (_jsruntime.py:118). With PATH=/usr/bin:/bin:/opt/homebrew/bin, node 20.20.2 is on PATH, so a presence check passes, but yt-dlp logged "No supported JavaScript runtime could be found" and kept going without one, with possibly missing formats.
+4. Model weights are undeclared in transcribe/manifest.json:40 ("needs": bin [], secrets [], paid []). The first run downloads ggml-large-v3-turbo-q5_0.bin, 574,041,195 bytes, from huggingface.co (transcribe.py:35). Every uncached run contacts the HF Hub: the stderr warning "sending unauthenticated requests to the HF Hub" showed even for README.md. The weights are fetched before the input is validated (transcribe.py:46-47). Rule 5's categories (bin, secrets, paid) have no slot for them, so factory doctor cannot check them. Only SKILL.md:18 mentions them.
+5. Undeclared direct import: transcribe.py:16 imports numpy, but the script deps at :3 do not list it. It arrives only as a transitive dependency.
+6. Private API of a public library: transcribe.py:43,62 use _pywhispercpp and whisper._ctx. The pin pywhispercpp>=1.5,<2 limits the risk.
+7. Small: transcribe raises network_error (transcribe.py:37), but SKILL.md:20 documents only invalid_source and invalid_args.
+Risk, not proven: ytdlp.py:69-77 does not set cachedir, so yt-dlp may write to ~/.cache/yt-dlp when it decodes YouTube signatures. ~/.cache/yt-dlp/youtube-sigfuncs/* is dated 2026-10-25 15:51, but my runs with XDG_CACHE_HOME redirected wrote nothing there.

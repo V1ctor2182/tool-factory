@@ -1,0 +1,3 @@
+$ uv run --with jsonschema python -I -c validate
+VALID
+exit 0

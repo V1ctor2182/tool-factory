@@ -1,0 +1,73 @@
+### plain
+cmd: atoms/digest/bin/digest make --transcript x.json
+exit=2
+stdout: 
+stderr: Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. To raise the cap, export TOOL_FACTORY_BUDGET_USD in the shell that starts Claude Code, or wait for the next UTC day.
+
+### dq
+cmd: "atoms/digest/bin/digest" make --transcript x.json
+exit=2
+stdout: 
+stderr: Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. To raise the cap, export TOOL_FACTORY_BUDGET_USD in the shell that starts Claude Code, or wait for the next UTC day.
+
+### sq
+cmd: 'atoms/digest/bin/digest' make --transcript x.json
+exit=2
+stdout: 
+stderr: Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. To raise the cap, export TOOL_FACTORY_BUDGET_USD in the shell that starts Claude Code, or wait for the next UTC day.
+
+### factoryrun
+cmd: node factory/bin/factory.mjs run digest make --transcript x.json
+exit=2
+stdout: 
+stderr: Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. To raise the cap, export TOOL_FACTORY_BUDGET_USD in the shell that starts Claude Code, or wait for the next UTC day.
+
+### factoryrun2
+cmd: factory run digest make --transcript x.json
+exit=2
+stdout: 
+stderr: Blocked digest: model spend today is $3.0000, at the $3.00 daily cap. To raise the cap, export TOOL_FACTORY_BUDGET_USD in the shell that starts Claude Code, or wait for the next UTC day.
+
+### nonmodel
+cmd: atoms/transcribe/bin/transcribe run x
+exit=0
+stdout: 
+stderr: 
+
+### nonmodel2
+cmd: atoms/frames/bin/frames list x
+exit=0
+stdout: 
+stderr: 
+
+### undercap
+cmd: atoms/digest/bin/digest make --transcript x.json
+exit=0
+stdout: 
+stderr: 
+
+### corrupt
+cmd: atoms/digest/bin/digest make --transcript x.json
+exit=2
+stdout: 
+stderr: Blocked digest: /private/tmp/lanes/f4r2-10/home/runs.jsonl line 2 is not JSON, so today's spend is unknown
+
+### budget=0x10
+cmd: atoms/digest/bin/digest make --transcript x.json
+exit=2
+stdout: 
+stderr: Blocked digest: TOOL_FACTORY_BUDGET_USD is not a finite number of dollars, 0 or more: 0x10
+
+### budget=1_000
+cmd: atoms/digest/bin/digest make --transcript x.json
+exit=0
+stdout: 
+stderr: 
+
+### act find-url (temp copy, kind act)
+exit=0
+stdout: {"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"find-url is an act atom, so every run needs your confirmation."}}
+stderr: 
+
+### act: non-act call in same copy
+exit=0

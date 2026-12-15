@@ -1,0 +1,4 @@
+captions-path: ok -- validation done
+valid
+whisper-path: ok -- validation done
+valid

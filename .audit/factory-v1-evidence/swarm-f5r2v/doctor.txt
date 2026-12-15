@@ -1,0 +1,12 @@
+ok  meeting-notes
+ok  podcast
+ok  writing-style
+ok  youtube
+ok  captions
+ok  digest         paid: claude
+ok  download
+ok  find-url
+ok  frames
+ok  see            paid: claude
+ok  transcribe     downloads on first use: huggingface.co/ggerganov/whisper.cpp ggml-<model>.bin for each other --model <model>
+ok  budget         spent $0.0000 of the $3.00 daily cap today

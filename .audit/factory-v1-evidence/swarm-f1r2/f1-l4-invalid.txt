@@ -1,0 +1,5 @@
+$ atoms/captions/bin/captions get not-a-url --json
+--stdout
+{"error": {"code": "invalid_source", "message": "Not an http or https URL: not-a-url"}}
+--stderr
+--exit 1

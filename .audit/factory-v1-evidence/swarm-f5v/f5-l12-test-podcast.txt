@@ -1,0 +1,3 @@
+$ sh tools/podcast/test/test.sh
+PASS podcast
+exit 0

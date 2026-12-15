@@ -1,0 +1,4 @@
+CMD: sh atoms/captions/test/test.sh
+PASS captions
+sh atoms/$a/test/test.sh  2.62s user 0.35s system 32% cpu 9.224 total
+EXIT: 0

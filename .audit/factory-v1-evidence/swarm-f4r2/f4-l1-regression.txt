@@ -1,0 +1,80 @@
+=== [F3] atoms/captions/test/test.sh
+PASS captions
+exit=0
+=== [F3] atoms/digest/test/test.sh
+PASS digest
+exit=0
+=== [F3] atoms/download/test/test.sh
+PASS download
+exit=0
+=== [F3] atoms/find-url/test/test.sh
+PASS find-url
+exit=0
+=== [F3] atoms/frames/test/test.sh
+PASS frames
+exit=0
+=== [F3] atoms/see/test/test.sh
+PASS see
+exit=0
+=== [F3] atoms/transcribe/test/test.sh
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999759)
+ggml_metal_free: deallocating
+ggml_metal_free: deallocating
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999769)
+ggml_metal_free: deallocating
+PASS transcribe
+exit=0
+=== [F3] tools/youtube/test/test.sh
+PASS youtube routing
+PASS youtube
+exit=0
+=== [HEAD] atoms/captions/test/test.sh
+PASS captions
+exit=0
+=== [HEAD] atoms/digest/test/test.sh
+PASS digest
+exit=0
+=== [HEAD] atoms/download/test/test.sh
+PASS download
+exit=0
+=== [HEAD] atoms/find-url/test/test.sh
+PASS find-url
+exit=0
+=== [HEAD] atoms/frames/test/test.sh
+PASS frames
+exit=0
+=== [HEAD] atoms/see/test/test.sh
+PASS see
+exit=0
+=== [HEAD] atoms/transcribe/test/test.sh
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999759)
+ggml_metal_free: deallocating
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ggml_metal_free: deallocating
+whisper_lang_id: unknown language 'auto'
+whisper_full_with_state: auto-detected language: en (p = 0.999769)
+ggml_metal_free: deallocating
+PASS transcribe
+exit=0
+=== [HEAD] tools/youtube/test/test.sh
+PASS youtube routing
+PASS youtube
+exit=0
+=== factory test (head)
+PASS rules
+PASS atoms/download/test/test.sh in 3.3 s
+PASS factory/test in 3.6 s
+PASS atoms/captions/test/test.sh in 3.7 s
+PASS atoms/frames/test/test.sh in 0.5 s
+PASS atoms/find-url/test/test.sh in 2.1 s
+PASS atoms/see/test/test.sh in 2.7 s
+PASS tools/youtube/test/test.sh in 7.6 s
+PASS atoms/digest/test/test.sh in 10.1 s
+PASS atoms/transcribe/test/test.sh in 8.4 s
+exit=0

@@ -1,0 +1,3 @@
+$ git diff 6d0d3ee... -- atoms/
+exit 0
+       0

@@ -1,0 +1,20 @@
+✔ a corrupt run-log line is skipped and reported, and today's spend stays unknown (57.0195ms)
+✔ a run log that cannot be read leaves every count unknown, not zero (54.481ms)
+✔ the dashboard serves the same model on 127.0.0.1 and refuses writes, framing, and other hosts (94.6555ms)
+✔ a links.json that is not an array is reported, and every row shows its links as unknown (118.366542ms)
+ℹ tests 87
+ℹ suites 0
+ℹ pass 87
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8223.153542
+PASS atoms/find-url/test/test.sh in 2.2 s
+PASS atoms/frames/test/test.sh in 0.7 s
+PASS tools/youtube/test/test.sh in 14.9 s
+PASS atoms/digest/test/test.sh in 11.4 s
+PASS atoms/see/test/test.sh in 3.2 s
+PASS tools/meeting-notes/test/test.sh in 22.8 s
+PASS tools/podcast/test/test.sh in 25.4 s
+PASS atoms/transcribe/test/test.sh in 13.3 s

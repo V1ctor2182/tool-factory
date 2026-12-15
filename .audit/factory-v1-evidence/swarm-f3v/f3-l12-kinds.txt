@@ -1,0 +1,11 @@
+Lane 12, kinds table. SHA 02c513f95574b9d22e42bf986339125ecc190685 vs base 06ea273. Verdict ISSUES (2 small, 1 note).
+
+find-url (observe): PASS. manifest.json:4 kind observe. src/find-url.py has no Cache import; every verb returns cacheHit False (95,106,115). Only cache is yt-dlp's own cachedir (74), not results. Two parse runs both cacheHit false, no find-url/ dir written (find-url-nocache.txt). test.sh: schema on recorded fixture plus literal first item. test PASS (free-tests.txt).
+frames (transform): PASS. kind transform manifest.json:4. key = file sha256 + threshold (frames.py:42). test asserts literal times [0,2] (test.sh:20), cache hit on 2nd run, rewrite on missing file. test PASS.
+see (model): PASS. kind model, model block claude-cli/haiku/prompts/see.md (manifest.json:10). key = image sha256 + fingerprint(model + sha(prompt+schema)) (see.py:24,45; kit model.py:30-32). Stub claude probe: 2nd call cache hit, prompt edit -> new key haiku-3821970c..., miss; --model haiku passed (see-cache-stub.txt). test asserts schema plus FACTORY/ATOMS facts (test.sh:25-29).
+digest (model): code PASS. key hashes text that embeds formatted image notes (digest.py:68-70). Stub probe: notes1 miss then hit, notes2 (text changed) miss, prompt edit miss, no-time notes invalid_source (digest-cache-stub.txt).
+  ISSUE 1: atoms/digest/test/test.sh never passes --image-notes (grep for image/visual: no match, manifest-fields.txt). The new visual input has no schema-plus-facts test, so the kinds-table test rule is unmet for it.
+youtube (pipeline): verbs get->digest, transcript->transcript, search->digest-list; routing.sh validates each against its contract and PASSES (routing.txt). run:136,142,166.
+  ISSUE 2: tools/youtube/manifest.json:9 "contract": "digest", but ARCHITECTURE.md manifest table says contract is "The shape every verb returns"; transcript and search verbs return other contracts (manifest.json:35,49). Pre-existing for transcript since F2, widened by F3's search verb.
+  NOTE: tools/youtube/manifest.json:52 needs.paid [] although get/search make paid calls via see and digest. Matches ARCHITECTURE.md example, so not a rule break.
+Manifest fields: all five carry name, description, type, kind, status, runtime, entry, contract, verbs, needs, adapters; model only on see/digest; uses only on youtube (manifest-fields.txt).

@@ -1,0 +1,7 @@
+# planted: meeting-notes calls captions, not in uses
+51:    atom("captions", "get", args.path); return atom("transcribe", "file", args.path, *(["--language", args.language] if args.language else []))
+FAIL rule tools-call-only-uses: tools/meeting-notes/run:51: tool meeting-notes calls atom captions, which its uses does not list.
+exit 1
+# planted: podcast uses lists captions but never calls it
+PASS rules
+exit 0

@@ -1,0 +1,3 @@
+$ tools/youtube/test/test.sh
+PASS youtube
+exit 0

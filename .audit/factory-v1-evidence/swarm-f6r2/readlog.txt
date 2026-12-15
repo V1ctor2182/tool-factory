@@ -1,0 +1,2 @@
+readLog ms 5.8 10000 0
+registry load ms 2.2

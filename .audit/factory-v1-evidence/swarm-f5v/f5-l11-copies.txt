@@ -1,0 +1,24 @@
+function         youtube          meeting-notes    podcast         
+AtomFailed       39787cee 4L      39787cee 4L      39787cee 4L     
+Parser           ea5718cd 3L      ea5718cd 3L      ea5718cd 3L     
+atom             7e39df40 9L      7e39df40 9L      7e39df40 9L     
+bin_of           9f1a81e1 2L      9f1a81e1 2L      9f1a81e1 2L     
+digest_args      fa8dfe24 6L      -                -               
+digest_of        -                -                0aff8cfc 6L     
+evenly           fd67a313 4L      -                -               
+flag_of          79a4b1b3 2L      79a4b1b3 2L      79a4b1b3 2L     
+get              8798be67 6L      24f762e2 7L      e8648a03 6L     
+image_notes_of   d7931ab3 10L     -                -               
+kind_of          2ce2d3d0 6L      -                -               
+log              a03dccba 2L      a03dccba 2L      a03dccba 2L     
+main             f4d0fff1 15L     f4d0fff1 15L     f4d0fff1 15L    
+parser           be0e8576 19L     ab750ef9 13L     365dd647 17L    
+save             a0c90063 7L      7fc5762e 7L      7fc5762e 7L     
+search           7fe7845c 22L     -                de7895b9 26L    
+stream_digest    0bb578d4 2L      -                -               
+timed_lines      cbf98b42 2L      cbf98b42 2L      cbf98b42 2L     
+transcript       f9d8d40e 4L      02828b73 4L      f9d8d40e 4L     
+transcript_of    0811c683 11L     bfe5c886 3L      2859b7a5 5L     
+verb_args        ce222af4 13L     a402b808 4L      8094eddf 7L     
+videos_of        e51bfd78 13L     -                -               
+lines byte-identical (modulo name) in all three: 39

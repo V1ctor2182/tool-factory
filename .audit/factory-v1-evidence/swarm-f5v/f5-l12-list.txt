@@ -1,0 +1,25 @@
+$ factory list
+name           type  kind       status  uses
+meeting-notes  tool  pipeline   alpha   transcribe digest
+podcast        tool  pipeline   alpha   find-url download transcribe digest
+writing-style  tool  skill      alpha
+youtube        tool  pipeline   alpha   find-url captions download transcribe frames see digest
+captions       atom  transform  alpha
+digest         atom  model      alpha
+download       atom  transform  alpha
+find-url       atom  observe    alpha
+frames         atom  transform  alpha
+see            atom  model      alpha
+transcribe     atom  transform  alpha
+exit 0
+$ factory check rules (test --rules?)
+factory: Unknown command help.
+usage: factory <command>
+  list                      every tool and atom with its type and kind
+  status                    runs, failures, spend, and links today
+  doctor                    binaries, secrets, and budget
+  test [names...] [--rules] the rules, then factory/test and every test/test.sh
+  run <name> [args...]      run a CLI and log the call
+  link <names...> --into <project> | --global | --bin
+  unlink <names...> [--into <project> | --global | --bin]
+  mcp <names...>            stdio MCP server with one tool per verb

@@ -1,0 +1,4 @@
+youtube: captions get https://www.youtube.com/watch?v=jNQXAC9IVRw
+youtube: digest make --transcript /private/tmp/lanes/f6r2-h1/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json
+{"source": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "transcriptPath": "/private/tmp/lanes/f6r2-h1/youtube/transcripts/82087ee0d9470d2d57f04e5e51443889.json", "model": "sonnet", "summary": "The speaker stands in front of the elephants and points out that their most notable feature is their really, really long trunks. A loud elephant call is heard, and the speaker then wraps up by saying that's pretty much all there is to say.", "chapters": [{"start": 1, "title": "In front of the elephants"}, {"start": 14, "title": "Elephant call and wrap-up"}], "keyPoints": ["The speaker is standing in frtools/youtube/run "$U" --json  1.62s user 0.39s system 38% cpu 5.203 total
+head -c 600  0.00s user 0.00s system 0% cpu 5.195 total

@@ -1,0 +1,15 @@
+$ (drop) factory rules
+factory: Unknown command rules.
+usage: factory <command>
+  list                      every tool and atom with its type and kind
+  status                    runs, failures, spend, and links today
+  doctor                    binaries, secrets, and budget
+  test [names...] [--rules] the rules, then factory/test and every test/test.sh
+  run <name> [args...]      run a CLI and log the call
+  link <names...> --into <project> | --global | --bin
+  unlink <names...> [--into <project> | --global | --bin]
+  mcp <names...>            stdio MCP server with one tool per verb
+exit 2
+$ (drop) sh tools/podcast/test/test.sh
+FAIL podcast: the atoms search called are not the uses in its manifest: digest download find-url transcribe 
+exit 1
