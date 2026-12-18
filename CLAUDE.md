@@ -1,22 +1,18 @@
 # tool-factory
 
-Every prompt in this repo runs in vstack-mode. Read `~/.claude/skills/vstack-mode/SKILL.md` before the first task of a session and after any compaction, and follow how it sizes the process. Every reply, casual ones included, follows `writing-style`.
+Read `ARCHITECTURE.md` before touching `factory/`, `kit/`, `contracts/`, or any `manifest.json`: it is the design, and the rules below are its load-bearing parts.
 
-## What this repo is
-
-A personal monorepo of microservices Victor uses right away, built from atomic parts he reuses. `ARCHITECTURE.md` is the design. Part 1 covers the factory, Part 2 builds the YouTube microservice. Read it before touching `factory/`, `kit/`, `contracts/`, or any `manifest.json`.
-
-## Rules that are not negotiable here
+## Rules
 
 - A microservice lives in `microservices/<name>/` and does one job Victor recognizes. An atom lives in `atoms/<name>/` and owns one noun. Each returns one contract.
-- Microservices call atom CLIs listed in `uses`. Microservices never call other microservices or import atom code. Atoms import `kit/`, never each other.
-- An atom's `kind` decides caching, tests, cost, and guards: `transform`, `model`, `observe`, or `act`. Follow the kinds table in `ARCHITECTURE.md`.
-- `kit/` holds plumbing and the one shared model adapter. No domain logic.
-- Runtime data never enters the repo. It lives under `$TOOL_FACTORY_HOME`, default `~/.local/share/tool-factory/`.
-- Every binary, secret, and paid backend is declared in `manifest.json`.
-- `manifest.json` is the single source of truth. MCP tools, dashboard rows, and skill docs derive from it. Never hand-write a second copy of a verb's schema.
-- Code enters `factory/` or `kit/` only when a second atom needs it.
-- `act` atoms need confirmation on every run, enforced by a hook. Model spend goes through the kit's budget.
+- Microservices call only the atom CLIs listed in their `uses`, never another microservice or an atom's code, and atoms import only `kit/`, so each part can change without breaking another.
+- An atom's `kind` (`transform`, `model`, `observe` or `act`) decides its caching, tests, cost and guards, per the kinds table in `ARCHITECTURE.md`.
+- `kit/` holds plumbing and the one shared model adapter, and no domain logic, because every atom imports it.
+- Runtime data lives under `$TOOL_FACTORY_HOME` (default `~/.local/share/tool-factory/`), not in the repo.
+- Declare every binary, secret and paid backend in `manifest.json`, so `factory doctor` can check them.
+- Derive MCP tools, dashboard rows and skill docs from `manifest.json` instead of hand-writing a verb's schema, because a second copy drifts.
+- Code moves into `factory/` or `kit/` only when a second atom needs it, so shared code is never speculative.
+- `act` atoms need confirmation on every run (`factory/hooks/guard.mjs` enforces it), and model spend goes through the kit's budget, because both cost real money or change real things.
 
 ## Conventions
 
